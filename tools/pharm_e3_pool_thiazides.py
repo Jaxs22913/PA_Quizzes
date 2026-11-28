@@ -384,7 +384,7 @@ Q("Thiazide adverse effects", IO_AE, "adverse effect",
   [("Hyperuricemia",
     "Hyperuricemia leads to gout and does not explain orthostatic dizziness; this picture is volume depletion."),
    ("Hypercalcemia",
-    "Hypercalcemia does not cause orthostasis with dry mouth; this picture is volume depletion."),
+    "Hypercalcemia is not the direct explanation for orthostasis with dry mouth; this picture is volume depletion."),
    ("Photosensitivity",
     "Photosensitivity is a skin reaction to sunlight; orthostatic dizziness with dry mouth is volume depletion.")], 26),
 

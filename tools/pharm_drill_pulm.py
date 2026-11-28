@@ -299,8 +299,8 @@ dict(q="Which histamine H1 blocker is listed with diphenhydramine for anaphylaxi
 dict(q="Which anaphylaxis drug blocks inflammatory mediators at the cellular level but takes several hours to work?",
      ans="Methylprednisolone", src=("PU", 55),
      why="Corticosteroids such as methylprednisolone (intramuscular, intravenous) block inflammatory mediator production and work on all aspects, but take several hours.",
-     wrong=[("Epinephrine", "Epinephrine acts at once on alpha and beta receptors; it is the fast drug, not the one that takes hours."),
-            ("Diphenhydramine", "Diphenhydramine blocks histamine H1 receptors to relieve the cutaneous effects; it does not block mediator production."),
+     wrong=[("Epinephrine", "Epinephrine is not the drug listed as blocking inflammatory mediator production; that action, with its several-hour onset, is listed for corticosteroids such as methylprednisolone."),
+            ("Diphenhydramine", "Diphenhydramine is not listed as blocking inflammatory mediator production; the drug listed for that, taking several hours to work, is a corticosteroid such as methylprednisolone."),
             ("Albuterol", "Albuterol is a beta-2 agonist that relaxes bronchial smooth muscle, not an anti-inflammatory agent.")]),
 
 # ---- asthma bronchodilators (slides 68-87) ----
@@ -569,9 +569,9 @@ dict(q="Which smoking cessation drug inhibits the uptake of norepinephrine and d
             ("Nicotine inhaler", "The nicotine inhaler replaces nicotine itself; it is not an uptake inhibitor.")]),
 
 dict(q="Which smoking cessation drug is avoided in seizure disorders and in patients taking monoamine oxidase inhibitors?",
-     ans="Bupropion", src=("PU", 105),
+     ans="Bupropion", src=("PU", 105, 104, 106),
      why="Bupropion SR (sustained release) is avoided in seizure disorders and with monoamine oxidase inhibitors, and used with caution with tricyclic antidepressants and venlafaxine.",
-     wrong=[("Varenicline", "Varenicline's listed issues are nausea, sleep disturbance, headache and a neuropsychiatric black box warning."),
+     wrong=[("Varenicline", "Varenicline's listed issues are nausea, sleep disturbance, headache and a neuropsychiatric black box warning; the seizure and monoamine oxidase inhibitor avoidance is listed for bupropion."),
             ("Nicotine patch", "Nicotine replacement's listed caution is cardiovascular disease (tachyarrhythmias, hypertension), not seizures."),
             ("Nicotine gum", "Nicotine gum is available over the counter; its caution is cardiovascular disease, not seizures.")]),
 

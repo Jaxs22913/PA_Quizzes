@@ -64,11 +64,11 @@ dict(q="Which antiarrhythmic class blocks L-type calcium channels and slows atri
 
 # ---- class IA: quinidine ----
 dict(q="Which antiarrhythmic causes cinchonism: tinnitus, dizziness and blurred vision?",
-     ans="Quinidine", src=("AA", 11),
+     ans="Quinidine", src=("AA", 11, 12),
      why="Cinchonism (tinnitus, dizziness, blurred vision) is on quinidine's toxicity list; quinidine is the D-isomer of quinine.",
-     wrong=[("Procainamide", "Procainamide's signature effect is a lupus-like syndrome, more often in slow acetylators, not cinchonism."),
-            ("Disopyramide", "Disopyramide's toxicity is antimuscarinic effects, heart failure and torsades de pointes; cinchonism belongs to quinidine."),
-            ("Lidocaine", "Lidocaine toxicity is central nervous system toxicity with nystagmus as its early sign; cinchonism belongs to quinidine.")]),
+     wrong=[("Procainamide", "Procainamide is listed with a short duration of action, less anticholinergic activity and an active acetylated metabolite, not cinchonism."),
+            ("Disopyramide", "Disopyramide is not listed with cinchonism; cinchonism (tinnitus, dizziness, blurred vision) is on quinidine's toxicity list."),
+            ("Lidocaine", "Lidocaine is not listed with cinchonism; that toxicity, along with thrombocytopenia and torsades de pointes, is on quinidine's list.")]),
 
 dict(q="Which antiarrhythmic is the D-isomer of quinine?",
      ans="Quinidine", src=("AA", 9),
@@ -268,8 +268,8 @@ dict(q="Which beta blocker is beta-1 selective, with less bronchospasm than prop
      ans="Metoprolol", src=("AA", 29),
      why="Metoprolol is a beta-1 selective blocker similar to propranolol but with less bronchospasm; it can still cause heart failure.",
      wrong=[("Propranolol", "Propranolol is nonselective, and bronchospasm is on its toxicity list, so it is the comparison, not the answer."),
-            ("Sotalol", "Sotalol's beta-blocking activity brings bronchospasm, and it also inhibits potassium channels and causes torsades de pointes."),
-            ("Propafenone", "Propafenone's beta-adrenergic blockade causes bronchospasm; it is a class IC drug, not a beta-1 selective blocker.")]),
+            ("Sotalol", "Sotalol is not the drug listed as beta-1 selective with less bronchospasm than propranolol; the drug listed that way is metoprolol."),
+            ("Propafenone", "Propafenone is not listed as a beta-1 selective blocker; the drug listed as similar to propranolol but with less bronchospasm is metoprolol.")]),
 
 # ---- class III ----
 dict(q="Which antiarrhythmic is an analog of thyroid hormone?",
@@ -357,9 +357,9 @@ dict(q="Which antiarrhythmic causes marked QT prolongation, with torsades de poi
             ("Diltiazem", "Diltiazem's listed adverse effects are hypotension and edema, not marked QT prolongation.")]),
 
 dict(q="Which beta blocker also inhibits potassium channels?",
-     ans="Sotalol", src=("AA", 35),
-     why="Sotalol (Betapace) has beta-blocking activity and inhibits potassium channels, so it carries both class II and class III action.",
-     wrong=[("Propranolol", "Propranolol is a nonselective, membrane-stabilizing beta blocker; potassium channel inhibition belongs to sotalol."),
+     ans="Sotalol", src=("AA", 35, 29),
+     why="Sotalol (Betapace) is listed with beta-blocking activity, and it also inhibits potassium channels, which sets it apart from the other beta blockers offered.",
+     wrong=[("Propranolol", "Propranolol is a beta blocker with no potassium channel action listed; potassium channel inhibition belongs to sotalol."),
             ("Metoprolol", "Metoprolol is a beta-1 selective blocker with less bronchospasm; it does not inhibit potassium channels."),
             ("Esmolol", "Esmolol is the intravenous, short-acting beta blocker; potassium channel inhibition belongs to sotalol.")]),
 
@@ -394,10 +394,10 @@ dict(q="Which antiarrhythmic is a calcium channel blocker that suppresses the si
 
 # ---- miscellaneous ----
 dict(q="Which antiarrhythmic may stop the heart for 2 to 3 seconds?",
-     ans="Adenosine", src=("AA", 41),
+     ans="Adenosine", src=("AA", 41, 40, 29),
      why="Adenosine hyperpolarizes cells and decreases conduction velocity, and it may stop the heart for 2 to 3 seconds.",
-     wrong=[("Digoxin", "Digoxin slows atrioventricular conduction and can induce heart block, but a brief stop of the heart is listed for adenosine."),
-            ("Magnesium sulfate", "Magnesium sulfate treats torsades de pointes; its listed effects are bradycardia, flushing, headache and respiratory paralysis."),
+     wrong=[("Digoxin", "Digoxin (digitalis) is named among the miscellaneous antiarrhythmics without that effect; the 2 to 3 second stop of the heart is listed for adenosine."),
+            ("Magnesium sulfate", "Magnesium sulfate is only named among the miscellaneous agents, with no effects listed; stopping the heart for 2 to 3 seconds is adenosine's."),
             ("Esmolol", "Esmolol is the intravenous, short-acting beta blocker; stopping the heart for seconds is the adenosine effect.")]),
 
 dict(q="Which antiarrhythmic has a half-life of about 10 seconds?",
