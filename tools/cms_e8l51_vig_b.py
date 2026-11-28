@@ -202,7 +202,7 @@ V(T_CHOOSE, IO_C,
    ["Yes; give packed red cells for volume",
     "Packed red cells are not for volume expansion alone either, and his hemoglobin is not low. Tell: red cells treat low oxygen delivery.", "adjacent fact"],
    ["Yes; give cryoprecipitate for volume",
-    "Cryoprecipitate is not for volume expansion; it replaces fibrinogen in bleeding. Tell: all blood products carry this caution.", "adjacent fact"]],
+    "Cryoprecipitate is not for volume expansion; it replaces fibrinogen in bleeding. Tell: plasma, packed red cells and cryoprecipitate carry this caution.", "adjacent fact"]],
   C(33), "avoid", "avoid"),
 
 V(T_CHOOSE, IO_C,

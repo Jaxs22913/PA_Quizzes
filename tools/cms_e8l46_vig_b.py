@@ -98,7 +98,7 @@ V(T_MACRO, IO_A,
     "Oral iron treats iron deficiency, which is microcytic, with ferrous sulfate the usual preparation. Tell: her mean corpuscular volume of 108 fL is macrocytic, and her drug list points to folate.", "competing diagnosis"],
    ["Erythropoiesis-stimulating agent",
     "An erythropoiesis-stimulating agent is considered in anemia of chronic kidney disease or of chronic disease when hemoglobin is below 10 g/dL. Tell: her anemia has a direct, correctable cause, folate deficiency from methotrexate.", "confused mechanism or drug class"]],
-  CS(18, 26, 42, 49, 53), "first-line", "treatment"),
+  CS(18, 26, 42, 44, 49, 53), "first-line", "treatment"),
 
 V(T_MACRO, IO_A,
   "A 63-year-old woman with type 2 diabetes, hypertension, hyperlipidemia and gastroesophageal reflux takes metformin, amlodipine, atorvastatin and omeprazole. She has a mean corpuscular volume of 107 fL (normal 80-100 fL), hypersegmented neutrophils, a low folate level and a normal B12 level. Which of her medications is listed as a cause of folate deficiency?",

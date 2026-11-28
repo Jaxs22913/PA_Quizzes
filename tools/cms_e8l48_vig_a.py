@@ -93,7 +93,7 @@ V(T_TCP, IO_A,
     "Bleeding after mild or moderate trauma or mucosal surgery is the picture below 50,000 per microliter; at 18,000 she is already bleeding spontaneously. Tell: bleeding without any provoking event marks the lower band.", "wrong stage or severity"],
    ["Serious brain bleeding",
     "The risk of spontaneous intracranial bleeding and serious hemorrhage begins below 10,000 per microliter, and hers is 18,000. Tell: brain bleeding is the under 10,000 threshold, not the under 20,000 one.", "wrong stage or severity"]],
-  C(18), "manifestation", "classify"),
+  CS(14, 15, 18), "manifestation", "classify"),
 
 V(T_TCP, IO_A,
   "A 52-year-old woman with lymphoma and a platelet count of 45,000 per microliter (normal 150,000 or more) is scheduled for a dental extraction, which involves mucous membranes. She bruises easily but has no spontaneous bleeding. Which statement best describes her bleeding risk?",
@@ -218,7 +218,7 @@ V(T_ITP, IO_A,
 
 # ---------------------------------------------------------------- thrombotic thrombocytopenic purpura (s25-35)
 V(T_TTP, IO_A,
-  "A 38-year-old woman has two days of fever, confusion and purpura (purple skin spots). Hemoglobin is 7.4 g/dL (normal 12 to 16), platelet count 14,000 per microliter (normal 150,000 or more), creatinine 2.3 mg/dL (normal 0.6 to 1.2), lactate dehydrogenase 1,150 U/L (normal 140 to 280) and haptoglobin is undetectable (normal 30 to 200 mg/dL). The smear shows schistocytes (fragmented red blood cells). Prothrombin time and partial thromboplastin time are normal. Which is the most likely diagnosis?",
+  "A 38-year-old woman has two days of fever, confusion and purpura (purple skin spots). Hemoglobin is 7.4 g/dL (normal 12 to 16), platelet count 14,000 per microliter (normal 150,000 or more), creatinine 2.3 mg/dL (normal 0.6 to 1.2), lactate dehydrogenase 1,150 U/L (normal 140 to 280) and haptoglobin is undetectable (normal 30 to 200 mg/dL). The smear shows schistocytes (fragmented red blood cells). Prothrombin time and partial thromboplastin time are normal. She has had no diarrhea. Which is the most likely diagnosis?",
   [["Thrombotic thrombocytopenic purpura",
     "Correct. Thrombocytopenia, hemolytic anemia with fragmented red cells, kidney injury, neurologic symptoms and fever make the classic pentad, and the normal coagulation profile points to thrombotic thrombocytopenic purpura. It is a medical emergency, more common in women."],
    ["Immune thrombocytopenia",
