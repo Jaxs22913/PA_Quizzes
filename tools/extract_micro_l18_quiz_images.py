@@ -98,7 +98,13 @@ def shipped():
     held masters, so a plain run writes only what the quizzes show."""
     import json
     sets = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "micro_l18_sets.json")))
-    return {os.path.basename(q["img"]) for qs in sets.values() for q in qs if q.get("img")}
+    keep = {os.path.basename(q["img"]) for qs in sets.values() for q in qs if q.get("img")}
+    # the Exam 3 master exams (tools/micro_e3_masters_partition.py) may show a reserved picture too
+    m = os.path.join(ROOT, "Microbiology Exam 3", "master-exams.json")
+    if os.path.exists(m):
+        keep |= {os.path.basename(q["img"]) for qs in json.load(open(m)).values() for q in qs
+                 if q.get("img") and os.path.basename(q["img"]).startswith("l18-fig-")}
+    return keep
 
 
 if __name__ == "__main__":

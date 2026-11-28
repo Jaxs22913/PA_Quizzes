@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('siteTheme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));window.__paErrQ=[];['error','unhandledrejection'].forEach(function(t){addEventListener(t,function(e){var q=window.__paErrQ;if(q&&!q.done)q.push(e)})});</script>
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js" defer></script>
+
+<style>
+  html, body { overscroll-behavior-y: contain; }
+  #pull-refresh {
+    position: fixed; top: 0; left: 0; right: 0; height: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; z-index: 1000;
+  }
+  #pull-refresh svg { width: 100%; height: 44px; }
+  #pull-refresh path {
+    fill: none; stroke: #2563eb; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 420; stroke-dashoffset: 420;
+  }
+  #pull-refresh.refreshing path { animation: ekg-sweep 0.9s linear infinite; }
+  @keyframes ekg-sweep { 0% { stroke-dashoffset: 420; } 100% { stroke-dashoffset: -420; } }
+  .footer-mark-ink { stroke: #1f2937; }
+  .footer-mark-accent { stroke: #3f8a55; }
+  @media (prefers-color-scheme: dark) {
+    .footer-mark-ink { stroke: #e5e7eb; }
+    .footer-mark-accent { stroke: #c2903a; }
+  }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2K06TXC2KK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2K06TXC2KK');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microbiology Exam 3 Master Exam &mdash; Form A</title>
+<style>
+  :root{
+    --navy:#1f4d2b; --indigo:#3f8a55; --gold:#c2903a; --ice:#e8f4ea;
+    --ink:#20233a; --muted:#5b6178; --line:#dbe7e5;
+    --ok:#1f8f52; --ok-bg:#e9f7ef; --bad:#c93a3a; --bad-bg:#fdecec;
+    --card:#ffffff; --page:#f4f6fc;
+    --exam-toolbar-accent:var(--indigo);
+  }
+  *{box-sizing:border-box}
+  .hidden{display:none}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:'Segoe UI',Calibri,system-ui,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 6px 22px rgba(30,33,80,.07)}
+  header{background:linear-gradient(135deg,var(--navy),var(--indigo));color:#fff;
+    border-radius:14px;padding:26px 28px;margin-bottom:18px}
+  header h1{margin:0 0 4px;font-size:24px;letter-spacing:.2px}
+  header .sub{opacity:.92;font-size:14.5px}
+  header .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:12.5px}
+  .start{padding:26px 28px}
+  .start h2{margin:2px 0 10px;font-size:18px;color:var(--navy)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .chip{font-size:12.5px;background:var(--ice);color:var(--navy);border:1px solid var(--line);
+    padding:6px 11px;border-radius:8px}
+  .note{font-size:13px;color:var(--muted);margin:16px 0 22px}
+  .btn{cursor:pointer;border:none;border-radius:10px;font-size:15px;font-weight:600;
+    padding:13px 26px;transition:.15s;font-family:inherit}
+  .btn-primary{background:var(--indigo);color:#fff}
+  .btn-primary:hover{background:var(--navy)}
+  .btn-ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}
+  .btn-ghost:hover{background:var(--ice)}
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+  .bar{flex:1;height:9px;background:#e4e8f5;border-radius:999px;overflow:hidden}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--indigo),var(--gold));width:0;transition:width .3s}
+  .score{font-weight:600;color:var(--navy)}
+  .vs{margin:18px 0 4px}
+  .vs h3{margin:0 0 9px;font-size:15px}
+  .vsrow{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .vslab{width:44px;flex:none;font-size:13px;color:var(--muted)}
+  .vsbar{flex:1;height:12px;border-radius:7px;background:rgba(127,127,127,.16);overflow:hidden}
+  .vsbar i{display:block;height:100%;border-radius:7px;width:0;
+    transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .vsbar i.you{background:var(--navy)}
+  .vsbar i.them{background:var(--gold)}
+  .vsnum{width:44px;flex:none;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px}
+  .vsnote{font-size:12.5px;color:var(--muted);margin-top:7px}
+  @media (prefers-reduced-motion: reduce){.vsbar i{transition:none}}
+  .qbody{padding:24px 26px}
+  .qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tag{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .tag-topic{background:var(--navy);color:#fff}
+  .tag-io{background:var(--ice);color:var(--navy);border:1px solid var(--line)}
+  .qtext{font-size:17.5px;font-weight:600;margin:4px 0 18px;color:var(--ink);white-space:pre-line}
+  /* Picture-stem questions ("Guess that Disease"). The photograph IS the stem,
+     so it gets the room a stem would get; the caption carries the slide
+     citation the image is used under. theme.js arms it for click-to-enlarge
+     on its own -- the <img> is rebuilt per question, so the observer sees it. */
+  .qfig{margin:2px 0 16px;text-align:center}
+  .qfig img{max-width:100%;max-height:min(52vh,430px);width:auto;display:block;margin:0 auto;
+    border-radius:12px;border:1px solid var(--line);background:#101014;
+    box-shadow:0 6px 20px rgba(0,0,0,.14)}
+  .qfig figcaption{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+  .sq .qfig img{max-height:min(40vh,320px)}
+  .mitem .qfig{text-align:left;margin:6px 0 8px}
+  .mitem .qfig img{max-height:150px;margin:0}
+  .mitem .qfig figcaption{display:none}
+  /* Listening questions ("What is this murmur?"). The recording IS the stem, so the
+     player sits where a picture would. Native controls on purpose: they give
+     play/pause, seek and replay on every browser with no script, and preload is
+     "none" so a clip costs nothing until someone presses play. */
+  .qfig.qaudio audio{width:100%;max-width:520px;display:block;margin:0 auto;height:48px;border-radius:999px}
+  .qfig.qaudio figcaption{max-width:520px;margin-left:auto;margin-right:auto;line-height:1.45}
+  .qfig.qaudio figcaption a{color:inherit;text-decoration:underline}
+  .mitem .qfig.qaudio audio{margin:0;height:40px}
+  .mitem .qfig.qaudio figcaption{display:block}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:13px 15px;
+    font-size:15px;font-family:inherit;color:var(--ink);transition:.12s;width:100%}
+  .opt:hover:not(.locked){border-color:var(--indigo);background:var(--ice)}
+  .opt .ltr{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ice);
+    color:var(--navy);font-weight:700;font-size:13px;display:flex;align-items:center;
+    justify-content:center;border:1px solid var(--line)}
+  .opt.locked{cursor:default}
+  .opt.selected-exam{border-color:var(--indigo);background:var(--ice)}
+  .opt.selected-exam .ltr{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .ltr{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .ltr{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .opt.dim{opacity:.72}
+  .optlabel{flex:1}
+  /* Share of the class that picked each option, shown only after answering.
+     Muted by default so it never competes with the right/wrong colouring; the
+     bar underneath gives the magnitude at a glance without reading the number. */
+  .opt .pct{flex:none;margin-left:10px;font-size:.78rem;font-weight:700;
+            font-variant-numeric:tabular-nums;opacity:.75;min-width:34px;text-align:right}
+  .opt .pctbar{position:absolute;left:0;bottom:0;height:3px;border-radius:0 3px 3px 0;
+               background:currentColor;opacity:.28;transition:width .45s ease}
+  .opt{position:relative}
+  .classpicks{margin:8px 2px 0;font-size:.78rem;opacity:.7}
+  .classpicks.thin{font-style:italic}
+  .opt.crossed .optlabel{text-decoration:line-through;opacity:.55}
+  .cross-toggle{flex:0 0 22px;height:22px;border-radius:6px;display:flex;align-items:center;
+    justify-content:center;font-size:12px;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+  .cross-toggle:hover{border-color:var(--bad);color:var(--bad)}
+  .opt.crossed .cross-toggle{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .expl{margin-top:12px;border-top:1px dashed var(--line);padding-top:14px;display:none}
+  .expl.show{display:block}
+  .verdict{font-weight:700;font-size:15px;margin-bottom:8px}
+  .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+  .erow{font-size:13.5px;margin:9px 0;padding-left:22px;position:relative;color:#3a3f57;line-height:1.55}
+  .erow .mk{position:absolute;left:0;top:0;font-weight:700}
+  .erow.c .mk{color:var(--ok)} .erow.x .mk{color:var(--bad)}
+  .cite{font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic}
+  .nav{display:flex;justify-content:flex-end;padding:0 26px 24px}
+  .res{padding:28px}
+  .res h2{margin:0 0 4px;color:var(--navy)}
+  .big{display:flex;gap:26px;align-items:center;margin:16px 0 8px;flex-wrap:wrap}
+  .ring{--p:0;width:118px;height:118px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--indigo) calc(var(--p)*1%), #e4e8f5 0);
+    display:flex;align-items:center;justify-content:center}
+  .ring i{width:88px;height:88px;background:#fff;border-radius:50%;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+  .ring b{font-size:27px;color:var(--navy);line-height:1}
+  .ring s{font-size:12px;color:var(--muted);text-decoration:none;margin-top:2px}
+  .tally{font-size:15px}
+  .tally .n{font-size:21px;font-weight:700;color:var(--navy)}
+  .breakdown{margin:20px 0 8px}
+  .breakdown h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+  .brow{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:13px}
+  .brow .bname{flex:none;width:300px;color:#3a3f57;line-height:1.35}
+  .brow .bbar{flex:1;height:8px;background:#e4e8f5;border-radius:999px;overflow:hidden}
+  .brow .bbar>span{display:block;height:100%;background:var(--indigo)}
+  .brow .bpct{flex:none;width:48px;text-align:right;font-weight:600;color:var(--navy)}
+  .missed{margin-top:22px}
+  .missed h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+  .mitem{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:9px;
+    padding:12px 14px;margin:10px 0;font-size:13.5px;background:#fff}
+  .mitem .mq{font-weight:600;margin-bottom:6px}
+  .mitem .ma{margin:3px 0}
+  .mitem .ma.you{color:var(--bad)} .mitem .ma.key{color:var(--ok)}
+  .mitem .mc{color:var(--muted);font-style:italic;margin-top:6px;font-size:12.5px;line-height:1.5}
+  .perfect{background:var(--ok-bg);border:1px solid #bfe6cf;color:#1a6b3e;border-radius:10px;
+    padding:14px 16px;font-size:14.5px;margin-top:16px}
+  .resbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  @media(max-width:560px){.brow .bname{width:150px}}
+
+/* --- start-screen option rows: view switch and length box ---------------- */
+.startopt{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap;}
+.startopt-label{font-size:14px;color:var(--muted);min-width:52px;}
+.startopt-hint{font-size:12.5px;color:var(--muted);opacity:.85;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;}
+.seg-btn{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:7px 14px;font:600 13px/1 inherit;color:var(--muted);
+}
+.seg-btn.is-on{background:var(--navy);color:#fff;}
+.seg-btn:not(.is-on):hover{background:var(--ice);color:var(--navy);}
+.lenbox{
+  width:78px;padding:6px 9px;font:600 14px/1.2 inherit;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;background:var(--paper,#fff);
+}
+
+/* --- scroll view --------------------------------------------------------- */
+/* Two columns on a wide screen, one on a phone -- the palette moves from a
+   sticky rail to a collapsible strip above the questions, because a right-hand
+   rail has nowhere to live at 380px. */
+.scrollwrap{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:22px;align-items:start;}
+.scrollcol{min-width:0;}
+.sq{border-top:1px solid var(--line);padding:20px 0 4px;}
+.sq:first-child{border-top:0;padding-top:4px;}
+.sq-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+.sq-num{font:800 13px/1 inherit;color:var(--navy);letter-spacing:.02em;}
+.sq-flag{
+  appearance:none;border:1px solid var(--line);background:transparent;cursor:pointer;
+  border-radius:999px;padding:4px 10px;font:600 12px/1 inherit;color:var(--muted);
+}
+.sq-flag.flagged{background:var(--gold);border-color:var(--gold);color:#3a2c05;}
+.palette{position:sticky;top:14px;}
+.palette h4{margin:0 0 8px;font:700 12px/1 inherit;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.pal{
+  appearance:none;border:1px solid var(--line);background:transparent;cursor:pointer;
+  border-radius:7px;padding:7px 0;font:700 12.5px/1 inherit;color:var(--muted);
+}
+.pal.answered{background:var(--ice);border-color:var(--indigo);color:var(--navy);}
+.pal.flagged{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);}
+.pal.here{outline:2px solid var(--navy);outline-offset:1px;}
+.palette-foot{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5;}
+@media (max-width:820px){
+  .scrollwrap{grid-template-columns:1fr;}
+  .palette{position:static;order:-1;}
+  .palette-grid{grid-template-columns:repeat(10,1fr);}
+}
+@media (max-width:520px){ .palette-grid{grid-template-columns:repeat(8,1fr);} }
+</style>
+<!--DARK-TOKENS:BEGIN (tools/dark_tokens.py)--><style id="dark-tokens">:root[data-theme="dark"] body[data-dark="tokens"]{--navy-l:#1f4d2b;--gold-l:#c2903a;--indigo-l:#1f4d2b;--navy:#89ba92;--indigo:#509b65;--gold:#c2903a;--ice:#112917;--ink:#e5e7eb;--muted:#9aa1ac;--line:#2a2e37;--card:#191c22;--page:#0f1115;--paper:#191c22;--ok:#31974d;--ok-bg:#0c2a13;--bad:#f53c52;--bad-bg:#3c1718;--ok-l:#1f8f52;--bad-l:#c93a3a;--exam-toolbar-accent:#509b65;}:root[data-theme="light"] body[data-dark="tokens"]{--navy-t:#1f4d2b;--indigo-t:#38844f;}</style><!--DARK-TOKENS:END-->
+</head>
+<body data-dark="tokens" data-dark-kind="quiz">
+<div id="pull-refresh">
+  <svg viewBox="0 0 300 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 L120,30 L135,8 L150,52 L165,30 L300,30" vector-effect="non-scaling-stroke" />
+  </svg>
+</div>
+<div id="quiz-header-logo" style="display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 14px;">
+  <span style="flex:1;max-width:420px;height:3px;border-radius:2px;background:linear-gradient(to left, rgba(0,0,0,0.15), rgba(0,0,0,0));"></span>
+  <a href="../index.html" aria-label="Back to home" style="cursor:pointer;flex-shrink:0;display:block;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" style="width:60px;height:auto;display:block;">
+    <path class="footer-mark-ink" d="M148,171 L198,88 L218,125" fill="none" stroke-width="10"/>
+    <line class="footer-mark-ink" x1="226" y1="142" x2="248" y2="172" stroke-width="10"/>
+    <path class="footer-mark-accent" d="M 173 101 L 156 72 L 216 72 C 232 72 241 86 241 102 C 241 119 229 129 217 130 L 201 130 L 180 165" fill="none" stroke-width="12"/>
+  </svg>
+  </a>
+  <span style="flex:1;max-width:420px;height:3px;border-radius:2px;background:linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0));"></span>
+</div>
+<div class="wrap">
+  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;color:#6b7280;text-decoration:none;font-size:13.5px;font-weight:700;margin:36px 0 14px">← Back to home</a>
+  <header>
+    <h1>Microbiology &mdash; Comprehensive Master Exam</h1>
+    <div class="sub">Exam 3 &middot; Lectures 14&ndash;19 &middot; Form A</div>
+    <span class="pill">60 questions</span>
+  </header>
+
+  <div id="start" class="card start">
+    <h2>Before you begin</h2>
+    <p style="font-size:14.5px;margin:0 0 6px">Sixty questions drawn from all six lectures of the Exam 3 block, in proportion to class time rather than at random. <b>Lectures 14, 17 and 18 had three hours on the timetable and give twelve questions to every form; Lectures 15, 16 and 19 had two hours and give eight.</b> <b>Every form also carries at least one question on each item Dr. Webster put at &ldquo;know cold&rdquo; in her Exam 3 review</b>: for the Gram-negative bacilli <i>Pseudomonas</i>, <i>Francisella</i>, pertussis, <i>Legionella</i>, toxigenic versus invasive diarrhea, lactose and the coliforms, the four <i>Escherichia coli</i> types, O157:H7, <i>Proteus</i>, typhoid and the carrier, plague, <i>Haemophilus</i> and endotoxin; for the parasites <i>Entamoeba</i>, <i>Naegleria</i> and <i>Acanthamoeba</i>, <i>Giardia</i>, <i>Trichomonas</i>, <i>Trypanosoma cruzi</i>, malaria, <i>Toxoplasma</i>, <i>Cryptosporidium</i> and <i>Cyclospora</i>, what damage worms do, pinworm, <i>Trichinella</i> and why there are so few antiparasitic drugs; for the DNA viruses animal virus versus phage replication, where the envelope comes from, acute versus persistent infections, oncogenic and teratogenic viruses, the eight herpesviruses, poxviruses in the cytoplasm, when varicella zoster is contagious, Kaposi sarcoma and her chart. Dr. Fair&rsquo;s three lectures are weighted by time alone. <b>No question appears in more than one form</b>, so the five forms give you 300 distinct questions, none of them from the two Webster Review master exams. Most are the topic quizzes&rsquo; questions word for word; some come from the same question pools and appear only here. Every question cites its slide and passed an independent blind review.</p>
+    <div class="chips"><span class="chip">Gram-negative bacilli</span><span class="chip">Fungi</span><span class="chip">Food safety</span><span class="chip">Parasites</span><span class="chip">DNA viruses</span><span class="chip">RNA viruses</span></div>
+    <p class="note">Answers reveal only after you choose. Your score and a breakdown by objective appear at the end,
+      with a review of everything you missed.</p>
+    <p id="stale-note" class="note" style="display:none">This quiz&rsquo;s questions have changed since your last visit, so your unfinished attempt was cleared. Your earlier scores are kept.</p>
+    <div id="resume-banner" style="display:none;background:#fdf1e2;border:1px solid rgba(180,83,9,.2);border-radius:10px;padding:14px 16px;margin:0 0 18px">
+      <p style="margin:0 0 4px;font-weight:700;color:#9a5b0a;font-size:13px;text-transform:uppercase;letter-spacing:.03em">Progress saved</p>
+      <p id="resume-text" style="margin:0 0 12px;font-size:14.5px;color:var(--ink)"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="resumeQuiz()">Resume &rarr;</button>
+        <button class="btn btn-ghost" onclick="startExam()">Discard &amp; start over</button>
+      </div>
+    </div>
+    <div class="startopt">
+      <span class="startopt-label">View</span>
+      <div class="seg" id="view-seg" role="group" aria-label="Quiz view">
+        <button type="button" class="seg-btn is-on" data-view="paged" onclick="setView('paged')">One at a time</button>
+        <button type="button" class="seg-btn" data-view="scroll" onclick="setView('scroll')">All on a page</button>
+      </div>
+    </div>
+    <div class="startopt">
+      <span class="startopt-label">Length</span>
+      <input type="number" id="length-input" class="lenbox" min="1" step="1" aria-label="Number of questions">
+      <span class="startopt-hint" id="length-hint"></span>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 8px;cursor:pointer">
+      <input type="checkbox" id="shuffle-toggle" style="width:16px;height:16px">
+      Shuffle question order
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 8px;cursor:pointer">
+      <input type="checkbox" id="defer-feedback-toggle" style="width:16px;height:16px">
+      No feedback until you submit (review every answer at the end)
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 16px;cursor:pointer">
+      <input type="checkbox" id="hard-cutoff-toggle" style="width:16px;height:16px">
+      Hard time limit (1 minute per question)
+    </label>
+    <button class="btn btn-primary" onclick="startExam()">Start the quiz &rarr;</button>
+  </div>
+
+  <div id="quiz" class="card" style="display:none">
+    <div class="qbody">
+      <div class="topbar">
+        <span id="counter">Question 1 of 65</span>
+        <div class="bar"><span id="barfill"></span></div>
+        <span class="score" id="timerpill">00:00</span>
+        <button type="button" class="examctl-btn" id="pausebtn" onclick="pauseQuiz()">&#10074;&#10074; Pause</button>
+        <span class="score" id="scoretxt">Score 0</span>
+      </div>
+      <div id="examtoolbar" class="examtoolbar hidden">
+        <button type="button" class="examctl-btn-primary" id="flagbtn" onclick="toggleFlag()">&#9873; Flag</button>
+        <button type="button" class="examctl-btn-primary" id="navbtn" onclick="openNav()">&#9776; Questions<span id="navbadge"></span></button>
+        <button type="button" class="examctl-btn-submit" onclick="submitExam()">Submit exam →</button>
+      </div>
+      <div class="qmeta">
+        <span class="tag tag-topic" id="qtopic"></span>
+        <span class="tag tag-io" id="qio"></span>
+      </div>
+      <figure class="qfig" id="qfig" hidden></figure>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl">
+        <div class="verdict" id="verdict"></div>
+        <div id="erows"></div>
+        <div class="cite" id="cite"></div>
+      </div>
+    </div>
+    <div class="nav" style="justify-content:space-between;padding:0 26px 24px">
+      <button class="btn btn-ghost" id="prevbtn" onclick="prevQ()" disabled>&larr; Back</button>
+      <button class="btn btn-primary" id="nextbtn" style="display:none" onclick="nextQ()">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card res" style="display:none"></div>
+  <div id="resultsfoot" style="display:none;text-align:center;margin-top:6px">
+    <p style="color:var(--muted);font-size:12.5px;font-style:italic">&#9733; <a href="#" style="color:inherit;text-decoration:underline;cursor:pointer" onclick="event.preventDefault(); window.reportMistake()">If you see any mistakes, click here to report it</a> &#9733;</p>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [{"topic": "Animal virus replication", "io": "1 — Recall the steps of DNA virus replication.", "q": "Most DNA (deoxyribonucleic acid) viruses are budded off which part of the host cell?", "opts": [["The nucleus", "Correct. Most DNA (deoxyribonucleic acid) viruses are budded off the nucleus, while most RNA (ribonucleic acid) viruses multiply in and are released from the cytoplasm."], ["The cytoplasm", "Multiplying in and release from the cytoplasm describes most RNA (ribonucleic acid) viruses. Most DNA (deoxyribonucleic acid) viruses are budded off the nucleus."], ["The cell wall", "A cell wall is the bacterial layer that phage lysozyme breaches and bursts. Animal cells are drawn with a cell membrane, and most DNA (deoxyribonucleic acid) viruses are budded off the nucleus."], ["An endocytic vesicle", "An endocytic vesicle is how a virus enters: it is engulfed into a vesicle by endocytosis at penetration. Most DNA (deoxyribonucleic acid) viruses are budded off the nucleus. To tell them apart: entry, not exit."]], "c": 0, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 24 and 22 and image on Slide 23", "qid": "j2026m"}, {"topic": "Paracoccidioides", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "Which description fits paracoccidioidomycosis?", "opts": [["Commonest primary mycosis, usually mild", "Mildness is right, but rarity is reversed: the most common true fungal pathogen is Histoplasma capsulatum, cause of 'Ohio Valley fever', while Paracoccidioides causes the rarest of the primary mycoses."], ["Rarest primary mycosis, usually systemic", "Rarity is right, but severity is overstated: systemic paracoccidioidomycosis is not common. Lung or skin infections, from inhaled or inoculated spores, are usually mild and self-limiting."], ["An opportunist needing impaired defenses", "Paracoccidioides is a primary (true) fungal pathogen of rural farm workers, not an opportunist defined by impaired defenses. It causes the rarest primary mycosis, usually mild and self-limiting."], ["Rarest primary mycosis, usually mild", "Correct. Paracoccidioidomycosis, endemic in Central and South America (mainly the cool, humid soils of Brazil, Colombia, Venezuela, Argentina and Paraguay), is the rarest of the primary mycoses; systemic disease is not common, and infections are usually mild and self-limiting."]], "c": 3, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 5, 7, 26 and 37 and image on Slide 13", "qid": "lptz6p"}, {"topic": "Giardia lamblia", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Why is microscopic diagnosis of giardiasis difficult?", "opts": [["It lives only inside macrophages", "Living inside macrophages describes Leishmania and Trypanosoma cruzi in human tissues, not an intestinal flagellate. Giardia lamblia feeds in the jejunum and passes into the feces, but only intermittently, which is what hampers microscopy."], ["It is shed in feces intermittently", "Correct. Microscopic diagnosis of giardiasis is difficult because Giardia lamblia is shed in the feces intermittently, so polymerase chain reaction analysis is also used. The agent is killed by boiling, ozone and iodine."], ["It never forms a cyst", "Having no cyst is the feature of Trichomonas, which exists only as a trophozoite. Giardia lamblia does form cysts, small, compact and multinucleate; microscopy is difficult because the organism is shed in feces intermittently."], ["It keeps changing surface antigens", "Changing surface antigens (antigenic variation) is how Trypanosoma brucei evades the immune response in the blood. The obstacle to finding Giardia lamblia under the microscope is that it is shed in feces only intermittently."]], "c": 1, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 36, 39, 41, 43 and 46", "qid": "iicomb"}, {"topic": "Bordetella", "io": "2 — Describe the modes of transmission by which humans acquire Gram-negative bacilli of medical importance", "q": "What is the reservoir of Bordetella pertussis?", "opts": [["Apparently healthy carriers", "Correct: the reservoir of pertussis is apparently healthy carriers, from whom it spreads by direct contact or aerosols."], ["Rodents and their fleas", "Rodents and their fleas are the reservoir and vectors of Yersinia pestis; pertussis is carried by apparently healthy people."], ["The intestines of cattle", "Cattle intestines are the reservoir of Escherichia coli O157:H7; pertussis is carried by apparently healthy people."], ["Water cooling towers", "Cooling towers harbor Legionella; the reservoir of pertussis is apparently healthy carriers."]], "c": 0, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 30, 39, 60 and 83", "qid": "1i5z1qh"}, {"topic": "WHO priority list", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "Which pair of fungi both sit in the World Health Organization's critical priority group?", "opts": [["Candida auris and Histoplasma", "Candida auris is critical, but Histoplasma species are in the high priority group, with other Candida species, Fusarium, the eumycetoma agents and the Mucorales. The fully critical pair here is Candida albicans with Candida auris."], ["Candida albicans and Candida auris", "Correct. The critical priority group of the World Health Organization's fungal priority pathogens list is Cryptococcus neoformans, Aspergillus fumigatus, Candida albicans and Candida auris. Both Candida species named here are in it; other Candida species sit one tier lower, in the high group."], ["Aspergillus fumigatus and Fusarium", "Aspergillus fumigatus is critical (third on the list), but Fusarium species are in the high priority group, with Histoplasma and the Mucorales. Both Candida albicans and Candida auris are critical."], ["Cryptococcus neoformans and C. gattii", "Cryptococcus neoformans is critical, number one on the list, but Cryptococcus gattii is medium priority, with Coccidioides, Pneumocystis jirovecii and Paracoccidioides. The same genus does not mean the same tier."]], "c": 1, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 11, 56 and 60", "qid": "dflvvl"}, {"topic": "Vibrio", "io": "1 — Identify sources of microbial contamination in global food supply", "q": "What is the current standing of the 'R-month' rule against eating oysters, clams and mussels in May through August?", "opts": [["Uncertain, as aquaculture has advanced", "Correct. The 'R-month' rule says no oysters in May, June, July and August. Whether it still applies is uncertain (maybe, maybe not), because aquaculture practices have advanced so much that there are fewer worries about Vibrio in shellfish."], ["Still firm for shellfish every summer", "The rule is no longer firm: aquaculture practices have advanced so much that there are fewer worries, so whether it still applies is uncertain. Oysters, clams and mussels remain a foodborne route for Vibrio species."], ["Dropped, as Vibrio is not salt-tolerant", "Vibrio species are salt-tolerant and found in ocean and estuarine waters, so that cannot be the reason. The rule is uncertain because aquaculture practices have advanced so much that there are fewer worries."], ["Extended to every month of the year", "Extending it year-round reverses the trend: advanced aquaculture practices have brought fewer worries about shellfish, so even the May-to-August rule is now uncertain. Nothing points toward a stricter, all-year ban on oysters, clams and mussels."]], "c": 0, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 29", "qid": "kt29qg"}, {"topic": "Human herpesvirus 8", "io": "3 — Differentiate between oncogenic and teratogenic viruses.", "q": "Besides Kaposi sarcoma, human herpesvirus 8 may also be involved in which disorder?", "opts": [["Burkitt lymphoma", "Burkitt lymphoma, a B-cell tumor of the jaw in central African children, is the oncogenic link of Epstein-Barr virus. Human herpesvirus 8 may be involved in primary effusion lymphoma."], ["Nasopharyngeal carcinoma", "Nasopharyngeal carcinoma, a malignancy of epithelial cells tied to salt-cured foods and family history, is linked to Epstein-Barr virus. Human herpesvirus 8 may be involved in primary effusion lymphoma."], ["Hepatocellular carcinoma", "Hepatocellular carcinoma, liver cancer, is the oncogenic link of hepatitis B virus. Human herpesvirus 8 may be involved in primary effusion lymphoma, multiple myeloma and some forms of Castleman disease."], ["Primary effusion lymphoma", "Correct. Human herpesvirus 8, the Kaposi sarcoma-associated virus, may also be involved in multiple myeloma, primary effusion lymphoma and some forms of Castleman disease."]], "c": 3, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 28, 77, 83 and 87 and image on Slide 6", "qid": "1noool1"}, {"topic": "Haemophilus", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Where do some Haemophilus species live as normal colonists?", "opts": [["The large intestine", "The large intestine is the habitat of the enteric bacilli, such as Escherichia and Proteus. Haemophilus species colonize the upper respiratory tract or the vagina."], ["Soil, manure and sewage", "Soil, manure, sewage and polluted water are where Proteus and its relatives live as saprobes. Haemophilus is fastidious, sensitive to drying, and colonizes the upper airway or vagina."], ["Upper airway or vagina", "Correct: some Haemophilus species are normal colonists of the upper respiratory tract or the vagina, while others, such as Haemophilus influenzae and Haemophilus ducreyi, are virulent species."], ["Water, among amebas", "Living in water in close association with amebas describes Legionella pneumophila. Haemophilus species colonize the upper respiratory tract or the vagina instead."]], "c": 2, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 13, 39, 70 and 97", "qid": "4hlyo2"}, {"topic": "EHEC", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Why is antibiotic therapy approached with caution in enterohemorrhagic Escherichia coli infection?", "opts": [["It destroys the intestinal microvilli", "Destroying microvilli is what enteropathogenic Escherichia coli itself does; the caution with antibiotics in enterohemorrhagic infection is that they may worsen hemolytic uremic syndrome."], ["It spreads the infection to the lungs", "No spread to the lungs is described; the caution is that antibiotic therapy may exacerbate hemolytic uremic syndrome."], ["It triggers relapse from the gallbladder", "Gallbladder shedding is how chronic typhoid carriers spread Salmonella typhi; for enterohemorrhagic Escherichia coli, antibiotics may worsen hemolytic uremic syndrome."], ["It may worsen hemolytic uremic syndrome", "Correct: antibiotic therapy may exacerbate hemolytic uremic syndrome; treatment relies on dialysis, transfusions and plasmapheresis, with corticosteroids if diarrhea is not involved."]], "c": 3, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 63, 58 and 73", "qid": "qczr68"}, {"topic": "Trichomonas vaginalis", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Infection with the flagellate shown raises the risk of which further problem?", "opts": [["Liver abscess", "Liver abscesses with active trophozoites are the extraintestinal disease of Entamoeba histolytica, an ameba that moves by pseudopods rather than flagella. These flagellated, pear-shaped cells are Trichomonas vaginalis, which raises cervical cancer risk."], ["Heart muscle disease", "Heart disease follows Chagas disease, in which the heart muscle harbors masses of Trypanosoma cruzi; trypanosomes are spindle-shaped with eel-like motility. The pear-shaped flagellates here are Trichomonas vaginalis, linked to cervical cancer."], ["Cervical cancer", "Correct. The cells shown are small, pear-shaped trichomonads with flagella and an undulating membrane: Trichomonas vaginalis. Trichomoniasis raises the risk of cervical cancer, may predispose to other sexually transmitted diseases and increases transmission of human immunodeficiency virus."], ["Amebic keratitis", "Amebic keratitis is an eye infection of contact lens wearers caused by Acanthamoeba, an ameba rather than a flagellate. The pear-shaped cells with flagella and an undulating membrane are Trichomonas vaginalis, which raises the risk of cervical cancer."]], "c": 2, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 4, 21, 31, 36, 37, 44 and 49 and image on Slide 38", "img": "micro-exam-3-quiz-images/l17-fig-03.jpg", "alt": "Two stained single cells on a pale green background, each rounded to pear-shaped with a dark purple nucleus, a wavy edge along one side and thin, curling, whiplike threads at one end.", "slide": "Slide 38", "qid": "1oel73i"}, {"topic": "Parvovirus B19", "io": "5 — Compare and contrast the mode of transmission, clinical manifestations, and availability of a vaccine for DNA viruses of medical importance.", "q": "Erythema infectiosum is the fifth rash disease of childhood. Which is one of the other four?", "opts": [["Molluscum contagiosum", "Molluscum contagiosum is a poxvirus skin infection with small, smooth, waxy lesions, often in the genital area and on the thighs, not one of the childhood rash diseases. Those are chickenpox, measles, rubella and roseola."], ["Infectious mononucleosis", "Infectious mononucleosis is Epstein-Barr virus disease with sore throat, high fever, cervical lymphadenopathy and splenomegaly. The rash diseases of childhood listed with fifth disease are chickenpox, measles, rubella and roseola."], ["Roseola", "Correct. Erythema infectiosum (fifth disease, from parvovirus B19) is the fifth rash disease of childhood; the other four are chickenpox, measles, rubella and roseola. Roseola, from human herpesviruses 6 and 7, is an acute febrile disease followed by rash."], ["Infantile gastroenteritis", "Infantile gastroenteritis is an adenovirus disease of the intestinal epithelium, without a defining rash. The other four childhood rash diseases are chickenpox, measles, rubella and roseola."]], "c": 2, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 46, 81, 93 and 104 and image on Slide 6", "qid": "118hspt"}, {"topic": "Salmonella", "io": "2 — Correlate associations between contaminated foods with the increasing numbers of diagnosed food-borne illnesses and mortality worldwide", "q": "Which groups are at greatest risk from salmonellosis?", "opts": [["Pregnant women and unborn children", "Pregnant women and unborn children head the at-risk list for listeriosis, along with premature babies, elderly people and the immunocompromised. For salmonellosis the groups at greatest risk are young children and the elderly."], ["People with seawater-exposed wounds", "Wound infection from water is a route of vibriosis, caused by salt-tolerant Vibrio species in ocean and estuarine waters. The groups at greatest risk from salmonellosis are young children and the elderly."], ["Young children and the elderly", "Correct. Young children and the elderly are at greatest risk from salmonellosis, which can appear as gastroenteritis, enteric fever, septicemia, fever, shock and kidney dysfunction. Pregnant women head the at-risk list for a different organism, Listeria monocytogenes."], ["Cooks who handle raw poultry", "Handling raw poultry exposes cooks, but cooks are not the group at greatest risk; a cook can instead spread infection to others through food. Young children and the elderly are at greatest risk from salmonellosis."]], "c": 2, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 17, 23 and 29 and image on Slide 20", "qid": "tdcccv"}, {"topic": "Sporothrix", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "Which treatment is used for systemic sporotrichosis?", "opts": [["Amphotericin B and/or itraconazole", "Correct. Systemic sporotrichosis is treated with amphotericin B and/or itraconazole. Heat packs and/or super-saturated potassium iodide are the treatment given for infection of the appendages and lungs; once the disease is systemic, the drug pair is used."], ["Heat packs and/or potassium iodide", "Heat packs and/or super-saturated potassium iodide are the treatment given for sporotrichosis of the appendages and lungs. For the systemic infection asked about here, the choice is amphotericin B and/or itraconazole."], ["Pentamidine and/or co-trimoxazole", "Pentamidine, an antiprotozoal, and co-trimoxazole (trimethoprim-sulfamethoxazole), an antibacterial, treat Pneumocystis pneumonia and are not traditional antifungals. Systemic sporotrichosis is treated with the antifungals amphotericin B and/or itraconazole."], ["Topical azoles and debridement", "Topical azoles for several weeks, sometimes with debridement or ultraviolet light, treat dermatophytoses that stay in keratinized skin. A systemic fungal infection needs systemic drugs: amphotericin B and/or itraconazole for sporotrichosis."]], "c": 0, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 39, 45 and 58", "qid": "1hncri3"}, {"topic": "Poxviruses", "io": "4 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of DNA viruses of medical importance.", "q": "Poxviruses show specificity for the cytoplasm of which cells, which leads to their pustules?", "opts": [["Trigeminal ganglion cells", "The trigeminal ganglion is where herpes simplex virus type 1 lies latent after entering the fifth cranial nerve, not a target of poxviruses. Poxviruses home to the cytoplasm of epidermal cells and subcutaneous connective tissue, which is why they make skin pustules."], ["B lymphocytes", "B cells are where Epstein-Barr virus stays dormant, and Burkitt lymphoma is a B-cell malignancy linked to it. Poxviruses instead have specificity for the cytoplasm of epidermal cells and subcutaneous connective tissue, giving pocks on the skin."], ["Epidermal cells", "Correct. Poxviruses have a specificity for the cytoplasm of epidermal cells and subcutaneous connective tissue. That is what produces their eruptive skin pustules, the pocks or pox that leave scars, and it can also stimulate tumor formation."], ["Liver cells", "Liver cells are the target of hepatitis B virus, which raises the risk of hepatocellular carcinoma. Poxviruses are skin viruses: their specificity for the cytoplasm of epidermal cells and subcutaneous connective tissue produces the eruptive pustules called pocks."]], "c": 2, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 32, 75, 77, 59 and 87", "qid": "m4yace"}, {"topic": "Dermatophytes", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "A 9-year-old has the scaly patch shown, with hair lost over it. Which name fits this ringworm?", "opts": [["Tinea barbae", "Tinea barbae is ringworm of the chin and beard of adult males, contracted mainly from animals, so a child's age already argues against it. A scaly patch on the scalp with hair loss in a child is tinea capitis."], ["Tinea capitis", "Correct. Ringworm of the scalp, tinea capitis, affects the scalp and hair-bearing regions of the head; hair may be lost, and it is common in children. The child's age, the scalp location and the hair loss over the lesion all fit."], ["Tinea corporis", "Tinea corporis forms inflamed, red ring lesions anywhere on smooth skin and spreads by contact, clothing and bedding. The hair-bearing scalp of a child, with hair loss, is the territory of tinea capitis."], ["Tinea versicolor", "Tinea versicolor, despite its name, is a superficial mycosis caused by the yeast Malassezia furfur, with mild, chronic scaling and mottling of the skin. Scalp ringworm with hair loss in a child is tinea capitis, a dermatophytosis."]], "c": 1, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 44 and 49 and image on Slide 47", "img": "micro-exam-3-quiz-images/l15-fig-03.jpg", "alt": "The back of a child's head with a large gray-white scaly patch and thinned hair around it.", "slide": "Slide 47", "qid": "p4xbbs"}, {"topic": "Mucormycosis & other opportunists", "io": "2 — Describe the modes of transmission by which humans acquire fungi of medical importance", "q": "How can Fusarium reach and infect the eye?", "opts": [["From close person-to-person contact", "Most fungal infections are not communicable; person-to-person spread is the pattern of the dermatophytes and Candida, which live on the human body. Fusarium, a soil mold, reaches the eye through contaminated contact lenses."], ["Spread from the nose in diabetes", "Invasion of the nose, eyes, heart and brain in people with diabetes, leukemia or malnutrition is the pattern of mucormycosis from Rhizopus and Mucor. Fusarium reaches the eye through contaminated contact lenses."], ["Eating grain contaminated by it", "Eating grains, corn or peanuts contaminated by fungi causes mycotoxicoses such as aflatoxin poisoning, an intoxication rather than an eye infection. Fusarium infects the eye through contaminated contact lenses."], ["Through contaminated contact lenses", "Correct. Fusarium species, a mainly tropical soil mold, occasionally infect the eyes, for example through contaminated contact lenses, as well as toenails, feet and burned skin, and can result in severe disability and death."]], "c": 3, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 12, 63, 64 and 65", "qid": "1p80dad"}, {"topic": "Phages, the gut and immunity", "io": "1 — Recall the steps of DNA virus replication.", "q": "Why may phage therapy trials give relatively unpredictable results?", "opts": [["Phages infecting human cells", "The host cells of bacteriophages are bacterial cells, though phages may still affect human health. The unpredictability comes from complex phage-bacterium relationships, such as strain specificity and resistance."], ["Complex phage-bacteria relationships", "Correct. Phages are bacterial strain specific, the gut environment protects some bacteria, interactions can be antagonistic or mutualistic and may change over time through evolution. These complex relationships may explain the relative unpredictability of phage therapy trials."], ["Phages lacking strain specificity", "This reverses the fact: phages are bacterial strain specific. That specificity, along with protected bacteria and shifting interactions, is part of the complex relationships that make therapy trials unpredictable."], ["Phages lacking nucleic acid", "Every virus contains genetic material, DNA (deoxyribonucleic acid) or RNA (ribonucleic acid), and phage nucleic acids may even stimulate an immune response. Trial unpredictability stems from complex phage-bacteria relationships."]], "c": 1, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 20, 19, 13 and 9", "qid": "19yjfta"}, {"topic": "Prions", "io": "3 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of RNA viruses of medical importance.", "q": "Prion diseases were once called slow virus diseases. Which feature explains that name?", "opts": [["A slow-replicating genome", "Prions have no nucleic acid, so there is no RNA (ribonucleic acid) genome to replicate slowly. The old name reflects their extremely long incubation periods. The tell: no nucleic acid is present in prions."], ["A gradual antibody rise", "Prion agents do not elicit antibody formation at all. The slow virus label came from their extremely long incubation periods before neurodegeneration appears. The tell: no antibody forms, so none can rise."], ["Extremely long incubation", "Correct. Prion diseases are neurodegenerative with extremely long incubation periods, which is why they were once called slow virus diseases. Variant Creutzfeldt-Jakob disease may incubate for decades."], ["Slow fecal shedding", "Shedding in feces describes fecal-oral viruses such as poliovirus. Prion diseases earned the slow virus name from their extremely long incubation periods. The tell: shedding belongs to enteric viruses, not to brain disease."]], "c": 2, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 80 and 83 and image on Slide 81", "qid": "we6iay"}, {"topic": "Listeria", "io": "2 — Correlate associations between contaminated foods with the increasing numbers of diagnosed food-borne illnesses and mortality worldwide", "q": "Which ranking does Listeria monocytogenes hold among foodborne agents in the United States?", "opts": [["Leading cause of bacterial diarrheal disease", "Being a leading cause of bacterial diarrheal disease in the United States, especially in children, is the ranking of Campylobacter jejuni. Listeria monocytogenes ranks first for food-related deaths."], ["Cause of the most severe enteric fever", "The most severe enteric fever is typhoid fever, caused by Salmonella typhi, which invades the intestinal wall and spreads to the blood and lymph nodes. Listeria monocytogenes holds a different title: number one cause of food-related deaths."], ["Very common summertime food poisoner", "Being a very common food poisoning agent, especially in summertime, describes Bacillus cereus, with its rapid, self-resolving vomiting and cramps. Listeria monocytogenes is singled out as the number one cause of food-related deaths in the United States."], ["Number one cause of food-related deaths", "Correct. Listeria monocytogenes is the number one cause of food-related deaths in the United States. The groups at greatest risk for listeriosis are pregnant women, unborn children, premature babies, elderly people and immunocompromised people."]], "c": 3, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 23, 21, 17 and 28", "qid": "16vs649"}, {"topic": "Antigenic drift and shift", "io": "2 — Explain the methods RNA viruses use to alter their genetics.", "q": "Influenza's hemagglutinin and neuraminidase undergo frequent genetic changes. What effect does this have?", "opts": [["Loss of the envelope", "Influenza does not lose its envelope; finished viruses always bud off with an envelope stolen from the host cell. Changes in H and N decrease the effectiveness of the host immune response."], ["Blocked nuclear entry", "Genetic change in the spikes does not stop the genome segments from entering the nucleus, a normal step of infection. Its effect is a less effective host immune response."], ["Fewer H subtypes", "Genetic change does not reduce the subtypes; hemagglutinin has 15 different subtypes and neuraminidase 9. The effect of frequent H and N change is a less effective host immune response."], ["Less effective immunity", "Correct. Both H (hemagglutinin) and N (neuraminidase) glycoproteins frequently undergo genetic changes, thereby decreasing the effectiveness of the host immune response. These changes are antigenic drift, constant mutation, and in influenza A also antigenic shift."]], "c": 3, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 6, 7 and 9", "qid": "1h6trzi"}, {"topic": "Superficial mycoses", "io": "2 — Describe the modes of transmission by which humans acquire fungi of medical importance", "q": "Which factor may lead to white or black piedra?", "opts": [["Close contact with an infected person", "Both piedras are considered non-contagious, so close contact with an infected person is not how they arise. Person-to-person spread is a feature of the dermatophytes and Candida, which live on the human body."], ["Handling infected household animals", "Animals are the main source of tinea barbae, a dermatophytosis of the chin and beard. The piedras are non-contagious and are linked to poor hygiene, such as oily hair products and tight hats or veils."], ["Poor hygiene, such as oily hair products", "Correct. Both piedras are considered non-contagious and may result from poor personal hygiene, such as oily hair products and tight hats or veils. They are superficial mycoses of the hair shaft, and neither is common in the United States."], ["Inhaling spores from bird guano", "Spores from soil rich in bird and bat guano are inhaled in histoplasmosis, a lung infection. The piedras sit on the hair shaft and are linked to poor hygiene: oily hair products, tight hats or veils."]], "c": 2, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 12, 26, 44, 49 and 50", "qid": "wyr054"}, {"topic": "Fungi, protozoa & worms", "io": "1 — Identify sources of microbial contamination in global food supply", "q": "Which statement describes the place of fungi in food safety?", "opts": [["Rarely disease, but production and spoilage", "Correct. Fungi do not commonly cause disease, but they are associated with both food production and food spoilage: mushrooms as food, yeasts for fermenting many products, penicillin in medicine, and spoilage of bread, cereals and acidic juices."], ["The most common foodborne pathogens", "Bacteria, not fungi, are the most common foodborne pathogens. Fungi do not commonly cause disease; they matter in food production (mushrooms, yeasts for fermenting) and in spoilage of bread, cereals and acidic juices."], ["Parasites best killed by thorough cooking", "Thorough cooking is the best way to kill tapeworm, roundworm and trichinosis, the parasitic worms. Fungi do not commonly cause disease; they are associated with food production and with spoilage of bread, cereals and acidic juices."], ["Agents of mild diarrhea from drinking water", "Mild, usually self-limiting diarrhea from drinking water or uncooked produce is caused by protozoans such as Giardia and Cryptosporidium. Fungi do not commonly cause disease; they matter in food production and spoilage."]], "c": 0, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 31, 9 and 32 and image on Slide 31", "qid": "1pp00xd"}, {"topic": "Proteus & relatives", "io": "2 — Describe the modes of transmission by which humans acquire Gram-negative bacilli of medical importance", "q": "Which opportunist has multiple animal reservoirs and causes catheter-related urinary tract infections?", "opts": [["Pasteurella multocida", "Pasteurella is normal flora in animals, but it infects through animal bites and scratches, not catheters; the catheter opportunist with animal reservoirs is Providencia."], ["Klebsiella pneumoniae", "Klebsiella pneumoniae is a normal inhabitant of the human respiratory tract, known for nosocomial pneumonia; the opportunist with animal reservoirs is Providencia."], ["Providencia species", "Correct: Providencia has multiple animal reservoirs and causes nosocomial infections, urinary tract infections with catheters, and gastroenteritis."], ["Haemophilus ducreyi", "Haemophilus ducreyi causes chancroid, a sexually transmitted disease of the tropics; the catheter opportunist is Providencia."]], "c": 2, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 72, 66, 96 and 100", "qid": "19rw4fp"}, {"topic": "Acute, chronic and latent infections", "io": "2 — Compare and contrast the characteristics of a lytic viral infection versus a persistent chronic or persistent latent infection.", "q": "Herpesviruses typically establish which kind of infection?", "opts": [["Persistent chronic", "Chronic infection, detectable and slowly multiplying, is the pattern of human immunodeficiency virus and hepatitis B virus. Herpesviruses go dormant and reactivate: latent infection."], ["Acute only", "Acute infections run a rapid lytic course and end, like colds and flu. Herpesviruses begin with a lytic cycle but then persist dormant and can reactivate, a latent infection. To tell them apart: herpes recurs."], ["Teratogenic", "Teratogenic describes viruses that cross the placenta and cause developmental defects, such as rubella and cytomegalovirus; it is not an infection course. Herpesviruses establish latent infection."], ["Persistent latent", "Correct. Herpesviruses are the example of latent infection: after a lytic cycle the virus enters a dormant phase, generally not detectable and without symptoms, and can reactivate to cause recurrent infections. Its DNA (deoxyribonucleic acid) stays in the nucleus without integrating."]], "c": 3, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 26 and 28", "qid": "do8smr"}, {"topic": "Herpes simplex virus type 1", "io": "5 — Compare and contrast the mode of transmission, clinical manifestations, and availability of a vaccine for DNA viruses of medical importance.", "q": "A high school wrestler develops the clustered skin lesions shown, a herpes simplex infection common in his sport. Which measure may help prevent it?", "opts": [["Showering right after practice", "Correct. These are herpes gladiatorum, mat herpes, a skin infection common in wrestling, basketball and rugby players. It may be prevented by showering immediately after practice or games and by not sharing razors, deodorants or towels."], ["A live attenuated vaccine", "A live attenuated vaccine exists for chickenpox and shingles, from varicella zoster virus. Mat herpes is prevented by showering promptly and not sharing razors, deodorants or towels."], ["Sharing towels only with teammates", "Sharing towels, razors or deodorants is exactly what should be avoided, since herpes simplex spreads by direct exposure to secretions from lesions. Showering right after practice and keeping personal items personal are the listed measures."], ["Screening by Papanicolaou smear", "A Papanicolaou (Pap) smear is a stained specimen used to diagnose herpes infection and to screen for abnormal cervical cells; it does not prevent mat herpes. Mat herpes is prevented by showering after practice and not sharing personal items."]], "c": 0, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 59, 69 and 99 and image on Slide 62", "img": "micro-exam-3-quiz-images/l18-fig-06.jpg", "alt": "Close-up photograph of skin on a limb or shoulder covered with a cluster of small raised, fluid-filled and crusting red bumps.", "slide": "Slide 62", "qid": "y6qv4b"}, {"topic": "Pseudomonas relatives", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Which organism causes melioidosis?", "opts": [["Burkholderia cepacia", "Burkholderia cepacia is the plant pathogen and opportunist that troubles cystic fibrosis patients; melioidosis is Burkholderia pseudomallei."], ["Brucella abortus", "Brucella abortus is the cattle species that causes brucellosis (undulant fever); melioidosis is Burkholderia pseudomallei."], ["Burkholderia pseudomallei", "Correct: Burkholderia pseudomallei, from the soil and water of tropical climates, causes melioidosis: wound infections with nodules, pneumonia, septicemia, endotoxic shock and liver and brain abscesses."], ["Francisella tularensis", "Francisella tularensis causes tularemia, rabbit fever; melioidosis is Burkholderia pseudomallei."]], "c": 2, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 22, 23, 27 and 29", "qid": "18qrzg"}, {"topic": "Plasmodium", "io": "2 — Describe the modes of transmission by which humans acquire parasites of medical importance", "q": "Apart from the bite of its insect vector, by which route can a person acquire Plasmodium?", "opts": [["Eating undercooked meat", "Undercooked meat is how people acquire Sarcocystis from cattle or pigs, and raw meat is one way they acquire Toxoplasma, whose pseudocysts sit in the muscle of food animals. Plasmodium is a blood parasite passed by blood transfusion and from mother to fetus."], ["Receiving a blood transfusion", "Correct. Besides the bite of the female Anopheles mosquito, its primary vector, Plasmodium is transmitted by blood transfusions and from mother to fetus. That fits a parasite whose erythrocytic phase lives inside red blood cells, where merozoites become ring trophozoites and multiply."], ["Nasal contact with lake water", "Nasal contact with fresh water is the route of Naegleria fowleri, whose trophozoite burrows through the nasal mucosa and follows the olfactory nerve into the brain. Plasmodium lives in the blood, so apart from the mosquito it spreads by blood transfusion and from mother to fetus."], ["Swallowing oocysts in pool water", "Swallowing oocysts in recreational water is how Cryptosporidium spreads, since it can tolerate chlorine in swimming pools. Plasmodium is a blood parasite: besides the mosquito's bite, it passes by blood transfusion and from mother to fetus."]], "c": 1, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 56, 58, 64, 66, 71, 28, 29, 72 and 73", "qid": "1trsmwl"}, {"topic": "Mpox", "io": "5 — Compare and contrast the mode of transmission, clinical manifestations, and availability of a vaccine for DNA viruses of medical importance.", "q": "Mpox virus enters the body through broken skin, mucous membranes, or which other route?", "opts": [["The respiratory tract", "Correct. Mpox virus enters through broken skin, the respiratory tract or mucous membranes, by contact with infected animals or humans, their body fluids, or fomites. Fever, aches, chills, swollen lymph nodes and exhaustion follow, then the rash."], ["Intact skin", "The skin route needs a break: mpox virus enters through BROKEN skin, along with the respiratory tract and mucous membranes. Intact skin is not listed as a way in."], ["The placenta", "Crossing the placenta to cause developmental defects is the route of teratogenic viruses such as rubella and cytomegalovirus. Mpox virus enters through broken skin, mucous membranes and the respiratory tract."], ["The fifth cranial nerve", "Herpes simplex virus type 1 enters the fifth cranial nerve and lies latent in the trigeminal ganglion. Mpox virus gets into the body through broken skin, mucous membranes and the respiratory tract."]], "c": 0, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 48, 28 and 59 and image on Slide 4", "qid": "qeiexp"}, {"topic": "Entamoeba histolytica", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Outside the intestine, which organ does Entamoeba histolytica invade most commonly?", "opts": [["Lungs", "The lungs can be infected (pulmonary amebiasis), but they are not the most common site. The organ amebas most commonly invade outside the intestine is the liver, where abscesses with active trophozoites cause amebic hepatitis."], ["Brain", "The brain is on the list of organs Entamoeba histolytica can infect, yet it is not the most common; rapid brain destruction is the hallmark of Naegleria fowleri, which follows the olfactory nerve. The most common extraintestinal site is the liver."], ["Spleen", "The spleen sits with the adrenals, kidneys, skin and brain among the other organs that can be infected. Extraintestinal amebiasis most commonly invades the liver; an enlarged spleen is a feature of African sleeping sickness and systemic leishmaniasis."], ["Liver", "Correct. In extraintestinal amebiasis the amebas invade the viscera of the peritoneal cavity, most commonly the liver, where they produce abscesses with active trophozoites (amebic hepatitis). The lungs, spleen, adrenals, kidneys, skin and brain can also be infected."]], "c": 3, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 21, 29, 46 and 53", "qid": "y03959"}, {"topic": "Oncogenic and teratogenic viruses", "io": "3 — Differentiate between oncogenic and teratogenic viruses.", "q": "What does an oncogenic virus do to its host cell, unlike a teratogenic virus?", "opts": [["Crosses the placenta", "Crossing the placenta to cause developmental disturbances and permanent defects is what teratogenic viruses such as rubella do. Oncogenic viruses transform the cell to malignancy."], ["Holds it as an episome", "An episome, viral DNA (deoxyribonucleic acid) in the nucleus but not integrated, is latent herpesvirus infection. The oncogenic outcome is transformation of the cell to malignancy."], ["Transforms it to malignancy", "Correct. An oncogenic virus, always a persistent one in these examples, induces transformation of the host cell to malignancy, as with Epstein-Barr virus and Burkitt lymphoma. A teratogenic virus instead crosses the placenta and causes developmental defects."], ["Lyses it to release virus", "Lysis with release of virus is the lytic outcome of an acute infection, which kills the cell. An oncogenic virus instead transforms the cell to malignancy. To tell them apart: lysis ends in release of virus, transformation ends in malignancy."]], "c": 2, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 28 and image on Slide 27", "qid": "2v1pwr"}, {"topic": "Diagnosis", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "A yeast isolate incubated in serum for 2 to 4 hours grows short hyphal sprouts. Which identification test is this?", "opts": [["Hair infection test", "The hair infection test inoculates sterile hair with culture isolates from hair, skin and nail specimens; it does not use serum. Hyphal sprouts from yeasts in serum define the germ tube test."], ["Test for dimorphism", "Dimorphism is tested by growing an isolate at two temperatures (room temperature, 25 or 30 C, against 37 C) to show the mold and yeast forms, not by a few hours in serum. Short hyphal sprouts in serum are germ tubes."], ["Germ tube test", "Correct. Some yeasts, when incubated in serum for 2 to 4 hours, sprout tiny hyphal tubes called germ tubes. The germ tube test sits among the identification tests for isolates from blood, cerebrospinal fluid, pus and vaginal secretions, alongside differential media and biochemical and antigen tests."], ["Periodic acid-Schiff stain", "Periodic acid-Schiff is a stain used on hair, skin and nail specimens; it colors fungal elements but makes nothing sprout. Hyphal tubes from yeasts in serum define the germ tube test."]], "c": 2, "cite": "PAJ5200.Fungi of Medical importance.pptx, image on Slide 17", "qid": "1evgnp4"}, {"topic": "Escherichia coli", "io": "2 — Correlate associations between contaminated foods with the increasing numbers of diagnosed food-borne illnesses and mortality worldwide", "q": "Which kinds of Escherichia coli strains carry numerous toxins that make them harmful?", "opts": [["Spore-forming strains from soil and honey", "Spores found in soil, on plants and in honey belong to the clostridia, Gram-positive rods; they are not a kind of Escherichia coli. The toxin-carrying Escherichia coli strains are enterotoxigenic and enterohemorrhagic strains."], ["Enterotoxigenic and enterohemorrhagic strains", "Correct. Escherichia coli is not always pathogenic, but its bad strains can carry numerous toxins; enterotoxigenic and enterohemorrhagic strains are the examples. The O157:H7 serotype is one of the worst culprits in outbreaks."], ["Salt-tolerant strains from estuarine water", "Salt tolerance in ocean and estuarine waters describes Vibrio species, not harmful Escherichia coli. The bad Escherichia coli strains carrying numerous toxins are enterotoxigenic and enterohemorrhagic strains."], ["Fermenting strains used in yogurt making", "Yogurt is made with bacteria such as Lactobacillus and Streptococcus, not Escherichia coli. The harmful Escherichia coli strains carrying numerous toxins are enterotoxigenic and enterohemorrhagic strains."]], "c": 1, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 7, 15, 25 and 29", "qid": "2nlmpw"}, {"topic": "Yersinia pestis", "io": "2 — Describe the modes of transmission by which humans acquire Gram-negative bacilli of medical importance", "q": "How does an infected flea pass Yersinia pestis to a new host?", "opts": [["By injecting it from saliva glands", "The bacteria multiply in the flea's gut, not its salivary glands; they are passed on in material the blocked flea regurgitates as it bites."], ["By regurgitating while it bites", "Correct: the bacteria replicate in the flea's gut and coagulase clots the blood, blocking its esophagus; the ravenous flea bites more hosts and transmits the bacterium in regurgitated material."], ["By leaving infected feces on skin", "Plague is passed in regurgitated material during the bite, after coagulase blocks the flea's esophagus, not in its feces."], ["By laying eggs in the host's skin", "Fleas do not pass plague through eggs in the skin; the blocked, ravenous flea regurgitates the bacteria while biting."]], "c": 1, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 83 and image on Slide 84", "qid": "13yc68p"}, {"topic": "Candida", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of fungi of medical importance", "q": "Which traits make hospital outbreaks of Candida auris hard to eradicate?", "opts": [["Drug, heat and disinfectant resistance", "Correct. Candida auris is emerging as a serious cause of invasive candidiasis, with hospital outbreaks that are difficult to eradicate: it shows antifungal drug resistance, is thermoresistant and is partially resistant to common disinfectants. It was first identified in an ear infection, hence its name."], ["A capsule shown by negative stain", "An encapsulated budding yeast on negative stain is Cryptococcus neoformans, and capsules are a fungal virulence factor. Candida auris outbreaks persist because the yeast resists antifungal drugs, tolerates heat and partly resists common disinfectants."], ["Arthroconidia spread by windstorms", "Windstorms after cycles of drought and heavy rain spread Coccidioides from alkaline, salty soils in hot, semiarid climates. Candida auris is a hospital problem whose outbreaks resist eradication through drug, heat and partial disinfectant resistance."], ["Switching between mold and yeast forms", "Switching between a mold at 30 C and a yeast at 37 C is thermal dimorphism, the adaptation of the true fungal pathogens to the human host. Candida auris outbreaks persist because of drug resistance, heat tolerance and partial disinfectant resistance."]], "c": 0, "cite": "PAJ5200.Fungi of Medical importance.pptx, Slide 5, 14, 30, 52, 56 and 57", "qid": "1vbww6n"}, {"topic": "Cryptosporidium", "io": "2 — Describe the modes of transmission by which humans acquire parasites of medical importance", "q": "A swimmer develops diarrhea, vomiting and abdominal cramps after swimming in a properly chlorinated public pool. Which protozoan is the most likely cause?", "opts": [["Cryptosporidium", "Correct. Cryptosporidium is the leading cause of recreational waterborne disease and can tolerate the chlorine in swimming pools. Swallowed oocysts release sporozoites that penetrate intestinal cells, causing gastroenteritis with headache, sweating, vomiting, abdominal cramps and diarrhea."], ["Naegleria fowleri", "Naegleria fowleri inhabits unchlorinated pools, lakes and hot springs, enters through the nose and destroys the brain and spinal cord, with headache, fever, vomiting and a stiff neck. A chlorinated pool and gastroenteritis point to Cryptosporidium, which tolerates chlorine."], ["Acanthamoeba", "Acanthamoeba lives in swimming pools, hot tubs and freshwater lakes, but its diseases are amebic keratitis in contact lens wearers and granulomatous amebic encephalitis. Vomiting, cramps and diarrhea after pool water fit Cryptosporidium, which tolerates chlorine."], ["Balantidium coli", "Balantidium coli does cause diarrhea and abdominal pain, but it comes from the intestines of pigs and cattle in cyst-containing food or water, and healthy humans are resistant. Illness after a chlorinated pool fits Cryptosporidium, which tolerates chlorine."]], "c": 0, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 72, 73, 24, 29, 31 and 33", "qid": "1e3vndm"}, {"topic": "Bacillus cereus", "io": "1 — Identify sources of microbial contamination in global food supply", "q": "Which food is the diarrheal form of Bacillus cereus illness usually associated with?", "opts": [["Rice", "Rice goes with the other form: the emetic form of Bacillus cereus illness is often associated with rice. The diarrheal form is usually associated with meat, so the food is the clue to which form a person has."], ["Honey", "Honey is where clostridial spores can turn up, along with soil and plants. The diarrheal form of Bacillus cereus illness is usually associated with meat, and the emetic form with rice."], ["Oysters", "Oysters, clams and mussels carry salt-tolerant Vibrio species from ocean and estuarine waters. The diarrheal form of Bacillus cereus illness is usually associated with meat, while the emetic form follows rice."], ["Meat", "Correct. Bacillus cereus gastroenteritis is either diarrheal or emetic, and each form has its usual food: the diarrheal form is usually associated with meat, and the emetic form is often associated with rice."]], "c": 3, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 28, 25 and 29", "qid": "1x9jppc"}, {"topic": "Parasitology overview", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Which drawback do antiprotozoan drugs share as a group?", "opts": [["Toxicity and severe side effects", "Correct. Antiprotozoan drugs have toxicity problems and severe side effects. They work against eukaryotic cells (protozoa are eukaryotic parasites), and they are relatively few in comparison with antibacterial agents, so both their number and their safety are limited."], ["No activity against eukaryotic cells", "This reverses a defining feature: antiprotozoan drugs work against eukaryotic cells, which is what protozoa, single-celled animal-like microbes, are. The drawback they share is toxicity problems and severe side effects."], ["Resistance in most protozoan strains", "Drug resistance is noted for particular organisms (increasing in malaria, a small share of Trichomonas strains), not as a trait of protozoa in general. What antiprotozoan drugs share as a group is toxicity problems with severe side effects, and they are relatively few in number."], ["Loss of effect from antigenic variation", "Antigenic variation is how Trypanosoma brucei evades the host's immune response; it describes the parasite against immunity, not a property of the drugs. Antiprotozoan drugs as a group carry toxicity problems and severe side effects."]], "c": 0, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 9, 12, 14, 38, 46 and 61", "qid": "1ma5hfb"}, {"topic": "Viral structure", "io": "4 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of DNA viruses of medical importance.", "q": "Nearly all RNA (ribonucleic acid) viruses are single-stranded. Which group is the exception?", "opts": [["Parvoviruses", "Parvoviruses are DNA (deoxyribonucleic acid) viruses, and the single-stranded exception among them: nonenveloped with a single-stranded genome. The double-stranded RNA (ribonucleic acid) exception is the reoviruses."], ["Reoviruses", "Correct. All RNA (ribonucleic acid) viruses are single-stranded except for the double-stranded RNA (ribonucleic acid) reoviruses. DNA (deoxyribonucleic acid) viruses run the other way: most are double-stranded, with some single-stranded ones such as the parvoviruses."], ["Poxviruses", "Poxviruses are enveloped double-stranded DNA (deoxyribonucleic acid) viruses, not RNA (ribonucleic acid) viruses at all. Among RNA (ribonucleic acid) viruses only the reoviruses are double-stranded."], ["Adenoviruses", "Adenoviruses are nonenveloped double-stranded DNA (deoxyribonucleic acid) viruses. The RNA (ribonucleic acid) viruses are single-stranded except the reoviruses, which carry double-stranded RNA (ribonucleic acid)."]], "c": 1, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 8 and 30", "qid": "q3fhht"}, {"topic": "Trypanosoma cruzi", "io": "2 — Describe the modes of transmission by which humans acquire parasites of medical importance", "q": "Which material from the reduviid bug carries Trypanosoma cruzi into a person?", "opts": [["Its saliva", "Saliva carries Trypanosoma brucei: the saliva of an infected tsetse fly inoculates the human bloodstream. The reduviid bug passes Trypanosoma cruzi in its feces, which are inoculated into a cutaneous portal."], ["Its eggs", "Eggs passed in feces belong to the worm cycles, as when worm eggs are released into soil. Trypanosoma cruzi is a single-celled protozoan; the bug carries it in its feces, which enter through a cutaneous portal."], ["Its larvae", "Larvae that penetrate the skin belong to worms such as Strongyloides stercoralis, which then migrate to the lungs. Trypanosoma cruzi is a protozoan carried in reduviid bug feces inoculated into a cutaneous portal."], ["Its feces", "Correct. Infection occurs when reduviid (kissing) bug feces are inoculated into a cutaneous portal. Trypanosoma cruzi may also be transmitted congenitally, through transfusions or organ transplants, or by eating food contaminated with the bug's urine or feces."]], "c": 3, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 45, 49, 81 and 100", "qid": "11c0fk0"}, {"topic": "Measles", "io": "4 — Describe the modes of transmission by which humans acquire RNA viruses of medical importance.", "q": "How is measles transmitted?", "opts": [["Fecal-oral route", "The fecal-oral route spreads polio and other enteric viruses, which shed in throat and feces. Measles is very contagious through respiratory aerosols and invades the respiratory tract first."], ["Respiratory aerosols", "Correct. Measles is very contagious and is transmitted by respiratory aerosols; humans are its reservoir. The virus invades the respiratory tract, then causes fever, dry cough, conjunctivitis, Koplik spots and an erupting red rash."], ["Arthropod vectors", "Arthropod vectors such as mosquitoes, ticks, flies and gnats spread the arboviruses. Measles needs no vector: it is transmitted directly by respiratory aerosols. Tell: a vector bite is not how measles spreads."], ["Blood contact", "Blood contact, through transfusions or needle sharing, transmits hepatitis C virus. Measles spreads far more easily, by respiratory aerosols, and is very contagious. Tell: measles needs no blood exposure; air is enough."]], "c": 1, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 24, 68, 69, 44 and 43", "qid": "76znfx"}, {"topic": "Other coliforms", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "The capsule stain shows rods ringed by large capsules, from a patient with nosocomial pneumonia. Which coliform is it?", "opts": [["Citrobacter species", "Citrobacter is an opportunist of urinary tract infections and bacteremia, not known for a large capsule; that is Klebsiella pneumoniae."], ["Enterobacter species", "Enterobacter infects urinary tract, surgical wounds, spinal fluid, sputum and blood, but the large capsule belongs to Klebsiella pneumoniae."], ["Escherichia coli", "Escherichia coli is the gut coliform behind most urinary tract infections; the large capsule in nosocomial pneumonia marks Klebsiella pneumoniae."], ["Klebsiella pneumoniae", "Correct: Klebsiella pneumoniae has a large capsule, shown by a capsule stain, and is a cause of nosocomial pneumonia; it is a normal inhabitant of the respiratory tract."]], "c": 3, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 65 and 66 and image on Slide 67", "img": "micro-exam-3-quiz-images/l14-fig-04.jpg", "alt": "Capsule stain on a dark magenta background: pale rods each surrounded by a wide clear halo.", "slide": "Slide 67", "qid": "1ka2qwz"}, {"topic": "Endotoxin", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "When is endotoxin released from Gram-negative bacteria?", "opts": [["By active secretion from living cells", "Endotoxin is a structural component of the outer membrane, not a secreted product; it is freed by lysis and while the cells grow and divide."], ["On cell lysis and during rapid growth", "Correct: endotoxin is released on the lysis of Gram-negative cells, including through antibiotic therapy, and as cells grow and divide, particularly when they are rapidly proliferating."], ["When spores germinate in the tissues", "These Gram-negative bacilli are non-spore-forming; endotoxin is released when the cells lyse and as they grow and divide rapidly."], ["When the cells enter a resting phase", "Release is tied to lysis and to growth and division, particularly rapid proliferation, rather than to a resting phase."]], "c": 1, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 5 and 13", "qid": "yq5k6t"}, {"topic": "Human immunodeficiency virus", "io": "1 — Recall the steps of RNA virus replication.", "q": "Human immunodeficiency virus binds the CD4 (cluster of differentiation 4) marker on a white blood cell. What else must the cell carry for infection?", "opts": [["A co-receptor", "Correct. The virus can only infect host cells that have the required CD4 (cluster of differentiation 4) marker plus a co-receptor, such as T-helper cells. The viral gp120 (glycoprotein 120) engages both the CD4 receptor and the co-receptor before the virus fuses with the cell membrane."], ["A ciliated surface", "Cilia are what influenza A binds, on ciliated cells of the respiratory mucosa. Human immunodeficiency virus needs CD4 (cluster of differentiation 4) plus a co-receptor. Tell: the cells it targets are T-helper cells, not airway lining."], ["Glycoprotein 120 spikes", "Glycoprotein 120 (gp120) spikes sit on the virus, not the cell; they are what binds the cell's receptors. The cell must carry the CD4 (cluster of differentiation 4) marker and a co-receptor."], ["Integrase molecules", "Integrase molecules are carried inside the virion, next to reverse transcriptase and protease; integrase acts after entry. To be infected, the cell must carry the CD4 (cluster of differentiation 4) marker plus a co-receptor."]], "c": 0, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 52, 53, 58 and 12", "qid": "xosgww"}, {"topic": "Adeno-associated virus", "io": "1 — Recall the steps of DNA virus replication.", "q": "Adeno-associated virus is a defective parvovirus. What does it need to replicate in a host cell?", "opts": [["Co-infection with hepatitis B virus", "Hepatitis B virus is the partner of hepatitis D, the delta agent, whose co-infection worsens severe hepatitis B. Adeno-associated virus depends on adenovirus to replicate."], ["Co-infection with adenovirus", "Correct. Adeno-associated virus is a defective parvovirus: it cannot replicate in the host cell without adenovirus. By itself it is not known to cause disease, although co-infection with an adenovirus that causes hepatitis may make that infection more severe."], ["Co-infection with BK polyomavirus", "BK polyomavirus lies dormant in the kidney and the lining of the ureters and bladder. Adeno-associated virus, a defective parvovirus, cannot replicate without adenovirus."], ["A bacterial host cell", "Bacterial host cells are what bacteriophages infect. As a defective parvovirus, adeno-associated virus needs adenovirus present to replicate."]], "c": 1, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 13, 88, 102 and 106", "qid": "15tsrk4"}, {"topic": "Trichinella spiralis", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "After a first phase of flulike symptoms and diarrhea, which symptoms mark the second phase of trichinellosis?", "opts": [["Headache, stiff neck, nausea and vomiting", "Headache, stiff neck, nausea and vomiting are the meningitis-like symptoms of the rat lungworm, Angiostrongylus cantonensis, with eosinophils on lumbar puncture. The second phase of trichinellosis brings muscle and joint pain and shortness of breath."], ["Anal itching as females emerge to lay eggs", "Anal itching as mature females emerge from the intestine to release eggs is pinworm infection, common in children. Trichinella larvae head for muscle instead, so its second phase brings muscle and joint pain and shortness of breath."], ["Muscle and joint pain, shortness of breath", "Correct. Trichinellosis comes in two phases: first flulike symptoms and diarrhea, then muscle and joint pain, shortness of breath and pronounced eosinophilia as larvae reach muscle and form cysts. Occasional life-threatening manifestations include myocarditis, central nervous system involvement and pneumonitis."], ["Nausea, cramps and bloody diarrhea", "Nausea, cramps and bloody diarrhea, with significant blood loss and anemia, belong to hookworm infection. In trichinellosis the gut symptoms come first, as flulike illness and diarrhea; the second phase is muscle and joint pain and shortness of breath."]], "c": 2, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 94, 96, 99 and 101", "qid": "aklklf"}, {"topic": "Foodborne illness burden", "io": "4 — Correlate associations between improved laboratory analytical methods with respect to near-daily announcements of food recalls and food-related illness", "q": "Which food safety responsibility rests with the Food and Drug Administration and the United States Department of Agriculture rather than with local and state health departments?", "opts": [["Conducting food safety surveillance", "Surveillance is shared: local and state health departments, the Centers for Disease Control and Prevention and other agencies are all tasked with it. What the Food and Drug Administration and the United States Department of Agriculture add is enforcing food safety law and enacting policy."], ["Investigating illness outbreaks", "Outbreak investigation is shared with local and state health departments and the Centers for Disease Control and Prevention. What sets the Food and Drug Administration and the United States Department of Agriculture apart is law enforcement and policy enactment."], ["Enforcing food safety law and policy", "Correct. Local and state health departments, the Centers for Disease Control and Prevention, the Food and Drug Administration and the United States Department of Agriculture all conduct surveillance and investigate outbreaks, but the Food and Drug Administration and the United States Department of Agriculture are in charge of law enforcement and policy enactment."], ["Hosting the PulseNet database", "PulseNet, the database of pulsed-field gel electrophoresis patterns for microbial isolates, is run through the Centers for Disease Control and Prevention, not these two agencies. The Food and Drug Administration and the United States Department of Agriculture enforce food safety law and enact policy."]], "c": 2, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 9, 34 and 35", "qid": "l20u6s"}, {"topic": "Microbes in food production", "io": "1 — Identify sources of microbial contamination in global food supply", "q": "How does the acceptance of microbial additives differ between animal feed and human food?", "opts": [["Used in human food; slower for animal feed", "This reverses the pattern. Microbial additives are already used in animal feed; it is the human versions that are slower to be accepted, with single cell protein and similar products still being researched."], ["Used in feed; slower to be accepted for people", "Correct. Microbial additives for animal feed are already used, but human versions are slower to be accepted. Single cell protein and other bacterial or fungal products are still being researched, although the cyanobacterium Spirulina is already added to some foods in the United States."], ["Accepted equally in both feed and food", "Acceptance is not equal. Additives for animal feed are already in use, while human versions lag behind and are slower to be accepted, although Spirulina is already added to smoothies and vitamin supplement gummies."], ["Still being researched for both", "Research (for example on single cell protein) describes the human side; microbial additives for animal feed are already used. The two differ: feed has taken them up, while human versions are slower to be accepted."]], "c": 1, "cite": "PAJ5200.FoodSafety-micro.pptx, Slide 8", "qid": "bcrq51"}, {"topic": "Francisella", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Why can tularemia relapse?", "opts": [["It persists inside host cells", "Correct: the intracellular persistence of Francisella tularensis can lead to relapse."], ["Its spores survive in the soil", "Francisella forms no spores, like the other aerobic nonenteric bacilli; relapse comes from its intracellular persistence."], ["Its vaccine immunity wanes", "Waning vaccine immunity is the pattern behind rising pertussis; tularemia relapses because Francisella persists inside cells."], ["It hides in the gallbladder", "Gallbladder carriage is how chronic typhoid carriers shed Salmonella typhi; tularemia relapses because Francisella persists inside cells."]], "c": 0, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 29, 13, 36 and 73", "qid": "1gr3u9w"}, {"topic": "Toxoplasma gondii", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "This fundus photograph shows a parasitic eye lesion. Which finding is it?", "opts": [["Amebic keratitis", "Amebic keratitis is the Acanthamoeba eye infection of contact lens wearers, with eye pain, redness and irritation, and it does not typically disseminate. The lesion in this photograph lies at the back of the eye: toxoplasmosis chorioretinitis."], ["Romana's sign", "Romana's sign, or chagoma, is the local lesion of Chagas disease: a swelling of the eyelid with conjunctivitis. This photograph shows the inside of the eye rather than the lid, and the lesion is toxoplasmosis chorioretinitis."], ["Chorioretinitis", "Correct. The photograph shows the back of the eye with dark, scarred patches: toxoplasmosis chorioretinitis, an ocular manifestation. With hydrocephalus and intracranial calcifications, it is among the severe findings in a newborn infected across the placenta from a mother with toxoplasmosis."], ["A migrating eye worm", "A migrating eye worm is Loa loa, a temperature-sensitive worm that moves around and under the skin and may enter the eye; it is pulled out through a small hole in the conjunctiva. The lesion here is chorioretinitis, an ocular manifestation of toxoplasmosis."]], "c": 2, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 65, 31, 49 and 107 and image on Slide 67", "img": "micro-exam-3-quiz-images/l17-fig-09.jpg", "alt": "Color photograph of the back of the eye: the bright optic disc at the right edge, the dark central spot, and a cluster of dark pigmented and pale scarred patches below the center", "slide": "Slide 67", "qid": "162dw9c"}, {"topic": "EIEC", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Which pair of findings marks enteroinvasive Escherichia coli infection?", "opts": [["Watery diarrhea, little fever", "Diarrhea and cramping with a low-grade to no fever describe enterotoxigenic Escherichia coli; the enteroinvasive strain gives bloody diarrhea and high fever."], ["Bloody diarrhea and high fever", "Correct: it causes profuse bloody diarrhea and high fever, from inflammatory disease of the large intestine; the very young and very old are most susceptible."], ["Wasting diarrhea in infants", "The wasting form of infantile diarrhea is enteropathogenic Escherichia coli; the enteroinvasive strain gives bloody diarrhea and high fever."], ["Rose spots and sustained fever", "Rose-colored spots with a sustained fever mark typhoid fever; enteroinvasive Escherichia coli gives profuse bloody diarrhea and high fever."]], "c": 1, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 57, 56, 58 and 74", "qid": "nhjw8w"}, {"topic": "Hepatitis A", "io": "5 — Explain the principles and methods of vaccination against specific RNA viruses that infect humans.", "q": "A traveler is about to enter an area where hepatitis A is endemic. Which measure is recommended?", "opts": [["Specific antiviral drug", "No specific treatment exists for hepatitis A once the symptoms begin. Protection for a traveler entering an endemic area comes from pooled immune serum (gamma globulin) or vaccination."], ["Pooled immune globulin", "Correct. Pooled immune serum (gamma globulin) is recommended for those entering areas where hepatitis A is endemic, and an inactivated or attenuated vaccine is available. Prevention matters because there is no specific treatment once symptoms begin."], ["Oral Sabin vaccine", "The oral Sabin vaccine is an attenuated polio vaccine, no longer recommended in the United States. For hepatitis A, pooled gamma globulin is recommended for travelers to endemic areas."], ["Rehydration solution", "Rehydration and electrolyte replacement treat rotavirus diarrhea; they do not prevent infection. A traveler to a hepatitis A endemic area is advised to receive pooled immune serum (gamma globulin)."]], "c": 1, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 73, 70 and 79", "qid": "z799mc"}, {"topic": "Influenza diagnosis and prevention", "io": "6 — Differentiate between the various laboratory tests used in the diagnosis of RNA viruses that infect humans.", "q": "A clinician wants to detect influenza A antigens quickly in a pharyngeal specimen. Which test is used?", "opts": [["Rapid immunofluorescence", "Correct. Rapid immunofluorescence tests are used to detect influenza A antigens in a pharyngeal specimen. Serological testing is the other influenza test, used to screen for antibody titer rather than to find the virus's antigens."], ["Serological titer", "Serological testing screens for the patient's antibody titer, not for viral antigens in a throat specimen. Antigens in a pharyngeal specimen are detected with rapid immunofluorescence."], ["Electron microscopy", "Electron micrographs show virions such as the grainy arenaviruses, but they are not the test given for influenza. Influenza A antigens in a pharyngeal specimen are detected by rapid immunofluorescence."], ["Bacterial culture", "Bacteria matter in influenza only as secondary infections such as bacterial pneumonia; culture does not detect viral antigen. Influenza A antigens are found by rapid immunofluorescence."]], "c": 0, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 12, 13 and 17", "qid": "1nbpq93"}, {"topic": "Pseudomonas aeruginosa", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "Which infection is typical of Pseudomonas aeruginosa in an otherwise healthy person?", "opts": [["Swimmer's ear", "Correct: in healthy people it typically causes skin rashes, urinary tract infection, otitis externa (swimmer's ear) and corneal ulcers in contact lens wearers."], ["Undulant fever", "Undulant fever is brucellosis, caught from infected animals or unpasteurized dairy products; Pseudomonas aeruginosa gives healthy people otitis externa."], ["Whooping cough", "Whooping cough is pertussis, caused by Bordetella pertussis; Pseudomonas aeruginosa gives healthy people swimmer's ear, skin rashes and urinary tract infection."], ["Rabbit fever", "Rabbit fever is tularemia, caused by Francisella tularensis; Pseudomonas aeruginosa gives healthy people otitis externa."]], "c": 0, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 19, 27, 29 and 30", "qid": "147xcb5"}, {"topic": "Rabies", "io": "3 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of RNA viruses of medical importance.", "q": "The false-color electron micrograph shows a single virion with one rounded end and one flat end, like a bullet. Which disease does a virus of this shape cause?", "opts": [["Measles", "Measles is caused by morbillivirus, a paramyxovirus whose envelope carries F spikes that fuse cells. It is not described as bullet-shaped. The bullet-shaped virion is the rabies virus, a rhabdovirus."], ["Rubella", "Rubella is caused by rubivirus, a togavirus with a loose envelope like a toga, not a bullet shape. A bullet-shaped virion with one rounded and one flat end is the rhabdovirus of rabies."], ["Mumps", "Mumps virus is a paramyxovirus, with glycoprotein and F spikes that fuse cells, and it causes epidemic parotitis. The bullet-shaped virion shown is the rhabdovirus that causes rabies."], ["Rabies", "Correct. A distinctly bullet-shaped, enveloped virion is a rhabdovirus, the family of rabies virus, genus Lyssavirus. Rabies is a slow, progressive zoonotic disease spread by bites, scratches and inhaled saliva droplets of wild and domestic mammals."]], "c": 3, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 30, 19, 41 and 22 and image on Slide 32", "img": "micro-exam-3-quiz-images/l19-fig-07.jpg", "alt": "False-color electron micrograph of one yellow, oblong virion with one rounded end and one flatter end, surrounded by a pink halo on a blue background.", "slide": "Slide 32", "qid": "dhj9yo"}, {"topic": "Varicella zoster virus", "io": "4 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of DNA viruses of medical importance.", "q": "Why does shingles cause pain along a nerve pathway?", "opts": [["Destruction of myelin-making cells", "Destruction of the cells that produce myelin is progressive multifocal leukoencephalopathy, caused by JC polyomavirus in immunosuppressed patients. Shingles pain comes from inflammation of the ganglion where varicella zoster virus reactivates."], ["Swelling of cervical lymph nodes", "Cervical lymphadenopathy, with sore throat, high fever and splenomegaly, is infectious mononucleosis from Epstein-Barr virus. Shingles pain follows a nerve because the ganglion of that nerve is inflamed."], ["Ulceration of clustered vesicles", "Clusters of sensitive vesicles that ulcerate are genital herpes, from herpes simplex virus type 2. Shingles pain runs down a nerve pathway because varicella zoster virus inflames the ganglion of that nerve."], ["Inflammation of the ganglion", "Correct. In shingles, reactivated varicella zoster virus inflames the ganglion, giving pain down the nerve pathway, and vesicles appear on the skin area that nerve serves, the dermatome."]], "c": 3, "cite": "Lecture 18  Dr. Webster -  DNA viruses of medical importance.pptx, Slide 63, 69, 70, 75 and 102", "qid": "k2ff3v"}, {"topic": "Poliovirus", "io": "4 — Describe the modes of transmission by which humans acquire RNA viruses of medical importance.", "q": "By which route is poliovirus transmitted?", "opts": [["Respiratory droplets", "Droplets are named as a lesser route for rhinovirus, the common-cold picornavirus. Poliovirus is spread by the fecal-oral route; the tell is that it must survive stomach acid, which its naked capsid allows."], ["Hands and fomites", "Contaminated hands and fomites are the main way rhinovirus is acquired. Poliovirus is transmitted by the fecal-oral route, multiplying in the oropharynx and intestine and being shed in the feces."], ["Fecal-oral", "Correct. Polio is transmitted by the fecal-oral route: the virus is swallowed, adheres to mucosal cells of the oropharynx and intestine, multiplies, and is shed in throat secretions and feces. Its naked capsid survives stomach acid, which suits this route."], ["Infected nervous tissue", "Contact with infected brain tissue, cerebrospinal fluid or corneal grafts transmits the prion diseases. Poliovirus reaches the spinal cord from inside the body after it is swallowed; it is spread by the fecal-oral route."]], "c": 2, "cite": "PAJ5200.RNA viruses of Medical importance.pptx, Slide 69 and 68", "qid": "fs4v5q"}, {"topic": "Legionella", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of Gram-negative bacilli of medical importance", "q": "With which organisms does Legionella pneumophila live in water systems?", "opts": [["Fleas", "Fleas are the vectors of Yersinia pestis, not partners of Legionella; Legionella lives in close association with amebas."], ["Turtles", "Small pet turtles carry Salmonella, not Legionella; Legionella lives in water in close association with amebas."], ["Cattle", "Cattle intestines are the reservoir of Escherichia coli O157:H7; Legionella lives in water in close association with amebas."], ["Amebas", "Correct: Legionella is widely distributed in water (tap water, cooling towers, spas, ponds, air conditioning, supermarket vegetable sprayers) and lives in close association with amebas."]], "c": 3, "cite": "Lecture 14  Dr. Webster Gram Negative Bacilli of Medical Importance.pptx, Slide 39, 60, 77 and 83 and image on Slide 41", "qid": "18xzxur"}, {"topic": "Enterobius vermicularis", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Which worm disease is the most common among children in temperate zones?", "opts": [["Trichuriasis (whipworm)", "Trichuriasis has its highest incidence in the tropics, and in the United States in the South; heavy infestations can be fatal in children. The most common worm disease of children in temperate zones is enterobiasis, the pinworm or seatworm infection."], ["Enterobiasis (pinworm)", "Correct. Enterobiasis, the pinworm or seatworm infection, is the most common worm disease of children in temperate zones. It is very common in daycare, spreading by direct contact and fomites; swallowed eggs hatch in the small intestine, and females emerge to release eggs, causing anal itching."], ["Ascariasis (roundworm)", "Ascariasis, from the large intestinal roundworm Ascaris lumbricoides, has most United States cases in the southeastern states. The most common worm disease of children in temperate zones is enterobiasis, very common in daycare settings."], ["Toxocariasis (dog roundworm)", "Toxocariasis, from the dog and cat roundworms, is one of the neglected parasitic infections named by the Centers for Disease Control and Prevention, with humans as accidental hosts. The most common worm disease of children in temperate zones is enterobiasis."]], "c": 1, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 6, 10, 91, 93, 94 and 108", "qid": "1yfwq71"}, {"topic": "Helminth pathology & diagnosis", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "Which is one way helminths cause disease in their human hosts?", "opts": [["Provoking immune attack on their cuticle", "The cuticle is one of the worms' adaptations to parasitism: it protects them against immune defense rather than drawing an attack. The damage comes from worms feeding on and migrating through tissues, accumulating in organs and causing blockages, and from toxic worm secretions."], ["Multiplying inside red blood cells", "Multiplying inside red blood cells is how malaria parasites do harm: merozoites enter red cells, multiply and burst them, and Babesia also attacks red blood cells. Helminths are large multicellular animals whose damage comes from feeding on and migrating through tissues, blockages and toxic secretions."], ["Growing within the host cells they infect", "Living inside host cells describes intracellular protozoa such as Plasmodium, an obligate intracellular sporozoan. Adult helminths are large multicellular animals with specialized tissues and organs; their pathology comes from feeding on and migrating through tissues, accumulating in organs and toxic secretions."], ["Feeding on and migrating through tissues", "Correct. Helminth pathology arises from worms feeding on and migrating through tissues, from the accumulation of worms in organs, causing blockages, and from toxic worm secretions. The effects are enlargement and swelling of organs, hemorrhage, weight loss and anemia."]], "c": 3, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 56, 58, 77, 79 and 85", "qid": "3gz42"}, {"topic": "Naegleria fowleri", "io": "1 — Compare and contrast the morphology, medium, laboratory tests, biochemical reactions, diseases, clinical manifestations, methods of treatment, and prevention of parasites of medical importance", "q": "A previously healthy person develops headache, fever, vomiting and a stiff neck a few days after jet skiing on a lake, then becomes confused and starts hallucinating. How does this infection typically progress?", "opts": [["Rapid brain destruction and death", "Correct. Headache, fever, vomiting and stiff neck after lake water contact, then confusion and hallucinations, is Naegleria meningoencephalitis. It causes rapid destruction of the brain and spinal cord, with lack of balance, coma and death, and its treatment must be early."], ["Meningitis with a longer progression", "Symptoms of meningitis with a longer progression describe granulomatous amebic encephalitis from Acanthamoeba, which enters through broken skin or the nasal passages. Jet skiing followed within days by confusion and hallucinations fits the rapid destruction of Naegleria."], ["Brain symptoms only years later", "Brain symptoms years later mark the chronic Gambian form of African sleeping sickness, spread by tsetse flies. This patient's brain disease arrived within days of lake water exposure, the rapid destruction typical of Naegleria fowleri."], ["Chronic heart and brain inflammation", "Chronic inflammation of organs, especially the heart and brain, is the long-term picture of Chagas disease from Trypanosoma cruzi. Meningitis signs and hallucinations days after lake water exposure follow the rapid destruction of Naegleria fowleri."]], "c": 0, "cite": "Lecture 16 Dr. Webster Parasites of Medical Importance.pptx, Slide 28, 29, 31, 46 and 49", "qid": "bk45wu"}];
+const LTR = ["A","B","C","D","E","F","G","H"];   /* the book questions run to seven choices */
+/* The objective chip used to be built as ioLabel(q.io) unconditionally,
+   so any quiz whose stored io already began with "Objective" rendered as
+   "Objective Objective a - ...". 2,075 questions across Semester 2 did. The
+   data is fixed, but building the label here instead means a pool that stores
+   the prefix can never resurrect the bug -- and it handles the plural form
+   ("Objectives b, c & d") that a blind strip would have turned into
+   "Objective s b, c & d". */
+function ioLabel(io){
+  io = String(io == null ? "" : io).trim();
+  // A label that already opens with its own heading word is left alone: a
+  // picture-identification quiz groups by anatomical region or by disease
+  // category, and "Objective Region — Cornea" reads as a mistake.
+  return /^(objectives?|region|category|group|topic)\b/i.test(io) ? io : "Objective " + io;
+}
+let order=[], idx=0, score=0, answers=[];
+/* Running comparison against the class, filled in by showClassPicks. */
+var classCmp={sum:0,n:0}, classSeen={};
+let deferFeedback=false, flagNav=false, hardCutoff=false, cutoffMs=0, flagged=new Set(), autoSubmitTriggered=false;
+let crossedOut = {};
+function isCrossed(qi,ci){ return !!(crossedOut[qi] && crossedOut[qi].has(ci)); }
+function toggleCross(qi,ci){
+  if(!crossedOut[qi]) crossedOut[qi] = new Set();
+  const s = crossedOut[qi];
+  if(s.has(ci)) s.delete(ci); else s.add(ci);
+  saveProgress();
+}
+function addCrossToggle(b,i){
+  if(isCrossed(idx,i)) b.classList.add("crossed");
+  const x = document.createElement("span");
+  x.className = "cross-toggle";
+  x.title = "Cross out this choice";
+  x.innerHTML = "&#10005;";
+  x.onclick = (e)=>{ e.stopPropagation(); toggleCross(idx,i); renderQ(); };
+  b.appendChild(x);
+}
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+let timerAccumMs=0, timerStartedAt=null, timerInterval=null;
+function currentElapsedMs(){ return timerAccumMs + (timerStartedAt ? Date.now()-timerStartedAt : 0); }
+function fmtTime(ms){
+  let s=Math.floor(ms/1000); const h=Math.floor(s/3600); s-=h*3600;
+  const m=Math.floor(s/60); s-=m*60;
+  const pad=n=>String(n).padStart(2,"0");
+  return h>0 ? (h+":"+pad(m)+":"+pad(s)) : (pad(m)+":"+pad(s));
+}
+function updateTimerDisplay(){
+  const el=document.getElementById('timerpill'); if(!el) return;
+  if(deferFeedback && hardCutoff){
+    const remain = Math.max(0, cutoffMs - currentElapsedMs());
+    el.textContent = fmtTime(remain);
+    el.classList.toggle('danger', remain <= cutoffMs*0.2);
+    if(remain <= 0 && !autoSubmitTriggered){ autoSubmitTriggered = true; submitExam(true); }
+  } else {
+    el.textContent = fmtTime(currentElapsedMs());
+  }
+}
+function startTimerInterval(){ if(timerInterval) clearInterval(timerInterval); timerInterval=setInterval(updateTimerDisplay,1000); updateTimerDisplay(); }
+function stopTimerInterval(){ if(timerInterval){clearInterval(timerInterval); timerInterval=null;} }
+function pauseQuiz(){
+  timerAccumMs = currentElapsedMs(); timerStartedAt = null; stopTimerInterval();
+  saveProgress();
+  window.openPauseOverlay({ onResume: function(){ timerStartedAt = Date.now(); startTimerInterval(); } });
+}
+function applyExamModeUI(){
+  document.getElementById('scoretxt').classList.toggle('hidden', holdFeedback());
+  document.getElementById('examtoolbar').classList.toggle('hidden', !flagNav);
+  document.getElementById('timerpill').classList.add('examctl-timer');
+  if (flagNav && viewMode !== "scroll" && window.startExamModeTour) window.startExamModeTour();
+}
+
+const PKEY = "qp:"+location.pathname, CKEY = "qc:"+location.pathname;
+/* Saved-progress signature (2026-09-27). The saved attempt stores `order`
+   (indices into QUESTIONS) and `answers`, so after a page is re-rendered with
+   different questions a resumed attempt would land on new questions carrying
+   the old answers. QSIG is a short hash of the stems; it is saved with the
+   progress, and a saved attempt whose signature differs is discarded on load.
+   A saved attempt with NO signature predates this guard: it is discarded only
+   on pages rendered with progress_sig_strict=True (render.py), so re-rendering
+   an unchanged quiz never wipes the attempts students already have in flight.
+   Only the resumable qp: state is discarded -- never qc: (completion) or the
+   qm: missed-question records theme.js writes. */
+const PROGRESS_SIG_STRICT = false;
+const QSIG = (function(){ let h = 0x811c9dc5; const s = QUESTIONS.map(q => q.q).join("\n");
+  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return QUESTIONS.length + "-" + (h >>> 0).toString(36); })();
+let progressDiscarded = false;
+function saveProgress(){ const co={}; for(const k in crossedOut) co[k]=Array.from(crossedOut[k]); localStorage.setItem(PKEY, JSON.stringify({sig: QSIG, idx, score, answers, order, timerMs: currentElapsedMs(), deferFeedback, flagNav, hardCutoff, cutoffMs, viewMode, flagged: Array.from(flagged), crossedOut: co})); }
+function clearProgress(){ localStorage.removeItem(PKEY); }
+function loadProgress(){
+  let s; try { s = JSON.parse(localStorage.getItem(PKEY)); } catch(e){ s = null; }
+  if(!s || typeof s !== 'object') return null;
+  const stale = (s.sig === undefined || s.sig === null) ? PROGRESS_SIG_STRICT : s.sig !== QSIG;
+  if(stale){ try { localStorage.removeItem(PKEY); } catch(e){} progressDiscarded = true; return null; }
+  return s;
+}
+function markCompleted(score, total, timeMs){ localStorage.setItem(CKEY, JSON.stringify({score, total, timeMs, sig: QSIG})); }
+function saveReview(){ try{ const c=document.getElementById('results').cloneNode(true); c.querySelectorAll('button, a.btn, .result-actions').forEach(n=>n.remove()); const cur=JSON.parse(localStorage.getItem(CKEY)||'{}'); localStorage.setItem(CKEY, JSON.stringify(Object.assign(cur,{reviewHTML:c.innerHTML}))); }catch(e){} }
+
+var viewMode = 'paged';
+function setView(v){
+  viewMode = v;
+  document.querySelectorAll('#view-seg .seg-btn').forEach(function(b){
+    b.classList.toggle('is-on', b.getAttribute('data-view')===v);
+  });
+}
+
+/* Choose which questions this attempt uses.
+
+   NOT a slice. Every set on this site is built with deliberate objective
+   coverage and an even spread of correct answers across A-D; taking the first
+   N throws both away, and a student drilling 15 of 30 would get a quiz that
+   silently skips an objective or lands five answers on B.
+
+   Round-robin across objectives first, so coverage degrades as slowly as the
+   count allows. Then rebalance answer positions by swapping in questions with
+   under-represented letters where the objective mix permits. Below the number
+   of objectives, full coverage is arithmetically impossible and the sample just
+   spreads as widely as it can. */
+function pickOrder(n){
+  var all = QUESTIONS.map(function(_,i){ return i; });
+  if(!n || n >= all.length) return all;
+
+  var byIO = {};
+  all.forEach(function(i){ (byIO[QUESTIONS[i].io] = byIO[QUESTIONS[i].io] || []).push(i); });
+  Object.keys(byIO).forEach(function(k){ shuffleArray(byIO[k]); });
+
+  var ios = Object.keys(byIO); shuffleArray(ios);
+  var picked = [], r = 0;
+  while(picked.length < n){
+    var progressed = false;
+    for(var k=0;k<ios.length && picked.length<n;k++){
+      var bucket = byIO[ios[k]];
+      if(bucket.length > r){ picked.push(bucket[r]); progressed = true; }
+    }
+    if(!progressed) break;
+    r++;
+  }
+
+  /* Option count is derived, not assumed: five-option quizzes must have their E
+     keys counted here or the rebalance silently ignores them. */
+  var NOPTS = QUESTIONS.reduce(function(m,q){ return Math.max(m, q.opts.length); }, 4);
+
+  /* Answer-position rebalance. Count letters, then for each over-represented
+     letter try to swap a question out for an unpicked one with a scarce letter
+     from the SAME objective, so coverage is never traded away for balance. */
+  var chosen = {}; picked.forEach(function(i){ chosen[i]=true; });
+  function counts(){
+    var c=[]; for(var z=0;z<NOPTS;z++) c.push(0);
+    picked.forEach(function(i){ c[QUESTIONS[i].c]++; }); return c;
+  }
+  for(var pass=0; pass<40; pass++){
+    var c = counts(), hi=0, lo=0;
+    for(var L=1;L<NOPTS;L++){ if(c[L]>c[hi]) hi=L; if(c[L]<c[lo]) lo=L; }
+    if(c[hi]-c[lo] <= 1) break;
+    var swapped=false;
+    for(var p=0;p<picked.length && !swapped;p++){
+      var out = picked[p];
+      if(QUESTIONS[out].c !== hi) continue;
+      var pool = byIO[QUESTIONS[out].io] || [];
+      for(var q=0;q<pool.length;q++){
+        var cand = pool[q];
+        if(chosen[cand] || QUESTIONS[cand].c !== lo) continue;
+        picked[p]=cand; delete chosen[out]; chosen[cand]=true; swapped=true; break;
+      }
+    }
+    if(!swapped) break;
+  }
+  return picked;
+}
+
+function chosenLength(){
+  var el = document.getElementById('length-input');
+  if(!el) return QUESTIONS.length;
+  var v = parseInt(el.value, 10);
+  if(!v || v < 1) return QUESTIONS.length;
+  return Math.min(v, QUESTIONS.length);
+}
+
+/* ---- scroll view -------------------------------------------------------- */
+/* Shares all state with the paged view: same order, answers, flagged, timer and
+   saved progress. Only the presentation differs, so switching cannot desync
+   scoring. */
+function renderScroll(){
+  var quiz = document.getElementById('quiz');
+  var body = quiz.querySelector('.qbody');
+  body.innerHTML =
+    '<div class="topbar">' +
+      '<span id="counter"></span>' +
+      '<div class="bar"><span id="barfill"></span></div>' +
+      '<span class="score" id="timerpill">00:00</span>' +
+      '<button type="button" class="examctl-btn" id="pausebtn" onclick="pauseQuiz()">&#10074;&#10074; Pause</button>' +
+      '<span class="score" id="scoretxt">Score 0</span>' +
+    '</div>' +
+    '<div class="scrollwrap">' +
+      '<div class="scrollcol" id="scrollcol"></div>' +
+      '<aside class="palette"><h4>Questions</h4><div class="palette-grid" id="palgrid"></div>' +
+      '<p class="palette-foot" id="palfoot"></p>' +
+      '<button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="submitExam()">Submit &rarr;</button></aside>' +
+    '</div>';
+
+  var col = document.getElementById('scrollcol');
+  order.forEach(function(qi, i){
+    var q = QUESTIONS[qi];
+    var d = document.createElement('div');
+    d.className = 'sq'; d.id = 'sq-'+i;
+    d.innerHTML =
+      '<div class="sq-head"><span class="sq-num">Question ' + (i+1) + ' of ' + order.length + '</span>' +
+      '<button type="button" class="sq-flag" data-i="' + i + '">&#9873; Flag</button></div>' +
+      '<div class="qmeta"><span class="tag tag-topic" data-topic="' + String(q.topic).replace(/"/g,'&quot;') + '" style="display:none"></span>' +
+      '<span class="tag tag-io">' + ioLabel(q.io) + '</span></div>' +
+      figHTML(q) + '<div class="qtext"></div><div class="opts"></div>' +
+      '<div class="expl" id="sexpl-' + i + '"></div>';
+    d.querySelector('.qtext').textContent = q.q;
+    var wrap = d.querySelector('.opts');
+    q.opts.forEach(function(o, oi){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.setAttribute('data-i', oi);
+      b.innerHTML = '<span class="ltr">' + LTR[oi] + '</span><span class="optlabel">' + o[0] + '</span>';
+      b.onclick = function(){ chooseAt(i, oi); };
+      wrap.appendChild(b);
+    });
+    d.querySelector('.sq-flag').onclick = function(){ toggleFlagAt(i); };
+    col.appendChild(d);
+  });
+  buildPalette();
+  order.forEach(function(_, i){ if(answers[i]!==null) paintScrollAnswer(i); });
+  syncScrollChrome();
+}
+
+function buildPalette(){
+  var g = document.getElementById('palgrid'); if(!g) return;
+  g.innerHTML = '';
+  order.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.className = 'pal'; b.textContent = (i+1);
+    b.onclick = function(){
+      var el = document.getElementById('sq-'+i);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    g.appendChild(b);
+  });
+  paintPalette();
+}
+
+function paintPalette(){
+  var g = document.getElementById('palgrid'); if(!g) return;
+  Array.prototype.forEach.call(g.children, function(b, i){
+    b.classList.toggle('answered', answers[i]!==null);
+    b.classList.toggle('flagged', flagged.has(i));
+  });
+  var foot = document.getElementById('palfoot');
+  if(foot){
+    var left = order.length - answers.filter(function(a){ return a!==null; }).length;
+    foot.textContent = left ? left + ' unanswered' : 'All answered';
+  }
+}
+
+function syncScrollChrome(){
+  var c = document.getElementById('counter');
+  var done = answers.filter(function(a){ return a!==null; }).length;
+  if(c) c.textContent = done + ' of ' + order.length + ' answered';
+  var bf = document.getElementById('barfill');
+  if(bf) bf.style.width = (100*done/order.length) + '%';
+  var st = document.getElementById('scoretxt');
+  if(st){ st.textContent = 'Score ' + score; st.classList.toggle('hidden', holdFeedback()); }
+}
+
+function toggleFlagAt(i){
+  if(flagged.has(i)) flagged.delete(i); else flagged.add(i);
+  var btn = document.querySelector('#sq-'+i+' .sq-flag');
+  if(btn){
+    btn.classList.toggle('flagged', flagged.has(i));
+    btn.innerHTML = flagged.has(i) ? '&#9873; Flagged' : '&#9873; Flag';
+  }
+  paintPalette(); saveProgress();
+}
+
+/* Answering from the scroll view. Mirrors choose() but targets a given index
+   rather than the current one, since every question is on screen at once. */
+function holdFeedback(){
+  // "All on a page" is the exam-style layout -- it has a Submit button and a
+  // question palette -- so it always holds grading until submit, whether or not
+  // Exam Mode is on. Grading live while showing a Submit button was incoherent,
+  // and locking the answer meant you could not revise before submitting.
+  return deferFeedback || viewMode === 'scroll';
+}
+
+function chooseAt(i, oi){
+  if(!holdFeedback() && answers[i]!==null) return;
+  var q = QUESTIONS[order[i]];
+  var first = answers[i]===null;
+  answers[i] = oi;
+  if(!holdFeedback() && first && oi===q.c) score++;
+  paintScrollAnswer(i);
+  paintPalette(); syncScrollChrome(); saveProgress();
+  if(!holdFeedback() && typeof recordAnswerStat === 'function'){
+    try{ recordAnswerStat(oi===q.c); }catch(e){}
+  }
+}
+
+function paintScrollAnswer(i){
+  // Scroll topic reveal. It must follow holdFeedback(), NOT merely "has been
+  // answered". In this view grading is deferred to Submit, so revealing the
+  // condition name the moment a choice is made would hand over the answer while
+  // the choice can still be changed -- the same defect one click later.
+  if(!holdFeedback() && answers[i]!==null){
+    var _c=document.getElementById('sq-'+i);
+    if(_c){ var _t=_c.querySelector('.tag-topic');
+      if(_t && _t.getAttribute('data-topic')){ _t.textContent=_t.getAttribute('data-topic');
+        _t.style.display=''; } }
+  }
+  var d = document.getElementById('sq-'+i); if(!d) return;
+  var q = QUESTIONS[order[i]], a = answers[i];
+  Array.prototype.forEach.call(d.querySelectorAll('.opt'), function(b, oi){
+    b.classList.remove('selected-exam','correct','wrong');
+    if(holdFeedback()){ if(a===oi) b.classList.add('selected-exam'); return; }
+    if(a===null) return;
+    if(oi===q.c) b.classList.add('correct');
+    else if(oi===a) b.classList.add('wrong');
+  });
+  var ex = document.getElementById('sexpl-'+i);
+  if(ex && !holdFeedback() && a!==null){
+    ex.innerHTML = '<b>' + (a===q.c ? 'Correct.' : 'Not quite.') + '</b> ' +
+                   q.opts[q.c][1] + ' <span class="cite">' + q.cite + '</span>';
+    ex.classList.add('show');
+  }
+}
+
+(function(){
+  var el = document.getElementById('length-input');
+  if(el){
+    el.value = QUESTIONS.length;
+    el.max = QUESTIONS.length;
+    var hint = document.getElementById('length-hint');
+    if(hint) hint.textContent = 'of ' + QUESTIONS.length + ' \u00b7 sampled to keep objectives covered';
+  }
+})();
+function startExam(){
+  clearProgress();
+  document.getElementById('resume-banner').style.display='none';
+  document.getElementById('resultsfoot').style.display='none';
+  order = pickOrder(chosenLength());
+  if(document.getElementById('shuffle-toggle') && document.getElementById('shuffle-toggle').checked) shuffleArray(order);
+  deferFeedback = !!(document.getElementById('defer-feedback-toggle') && document.getElementById('defer-feedback-toggle').checked);
+  flagNav = true;   // standard on every quiz since 2026-08-19
+  hardCutoff = deferFeedback && !!(document.getElementById('hard-cutoff-toggle') && document.getElementById('hard-cutoff-toggle').checked);
+  cutoffMs = hardCutoff ? order.length*60000 : 0;
+  idx=0; score=0; answers=new Array(order.length).fill(null);
+  flagged = new Set(); autoSubmitTriggered = false; crossedOut = {};
+  applyExamModeUI();
+  timerAccumMs=0; timerStartedAt=Date.now(); startTimerInterval();
+  document.getElementById('start').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  if(viewMode==='scroll') renderScroll(); else renderQ();
+}
+
+function resumeQuiz(){
+  const saved = loadProgress();
+  if(!saved) return;
+  order = (saved.order && saved.order.length) ? saved.order : QUESTIONS.map((_,i)=>i);
+  idx = saved.idx; score = saved.score; answers = saved.answers;
+  timerAccumMs = saved.timerMs || 0; timerStartedAt = Date.now(); startTimerInterval();
+  deferFeedback = !!saved.deferFeedback; flagNav = !!saved.flagNav; hardCutoff = !!saved.hardCutoff; cutoffMs = saved.cutoffMs || 0;
+  flagged = new Set(saved.flagged || []); autoSubmitTriggered = false;
+  crossedOut = {}; for(const k in (saved.crossedOut||{})) crossedOut[k] = new Set(saved.crossedOut[k]);
+  applyExamModeUI();
+  document.getElementById('resume-banner').style.display='none';
+  document.getElementById('resultsfoot').style.display='none';
+  document.getElementById('start').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  if(saved.viewMode) setView(saved.viewMode);
+  if(viewMode==='scroll') renderScroll(); else renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+(function checkForSavedProgress(){
+  const saved = loadProgress();
+  if(progressDiscarded){ const n = document.getElementById('stale-note'); if(n) n.style.display = 'block'; }
+  if(!saved) return;
+  document.getElementById('resume-text').textContent = 'Question '+(saved.idx+1)+' of '+((saved.order && saved.order.length) || QUESTIONS.length)+' — Score: '+saved.score;
+  document.getElementById('resume-banner').style.display='block';
+})();
+
+/* Markup for a question's picture, or '' when it has none. Kept in one place
+   because the same figure has to appear in three renderers: the live question
+   card, the Exam Mode scroll column, and the end-of-quiz review. */
+function audioFigHTML(q){
+  var label = String(q.alt || 'Recording for this question').replace(/"/g,'&quot;');
+  var cap = q.credit ? '<figcaption>' + q.credit + '</figcaption>' : '';
+  return '<figure class="qfig qaudio"><audio controls preload="none" aria-label="' + label +
+         '" src="' + q.audio + '"></audio>' + cap + '</figure>';
+}
+function figHTML(q){
+  if(q && q.audio) return audioFigHTML(q);
+  if(!q || !q.img) return '';
+  var alt = String(q.alt || '').replace(/"/g,'&quot;');
+  var cap = q.slide ? '<figcaption>' + q.slide + '</figcaption>' : '';
+  return '<figure class="qfig"><img src="' + q.img + '" alt="' + alt +
+         '" loading="lazy" decoding="async">' + cap + '</figure>';
+}
+
+function renderQ(){
+  const q = QUESTIONS[order[idx]];
+  document.getElementById('counter').textContent = `Question ${idx+1} of ${order.length}`;
+  document.getElementById('barfill').style.width = (100*idx/order.length)+'%';
+  document.getElementById('scoretxt').textContent = `Score ${score}`;
+  // The topic names the condition, so showing it above an unanswered stem
+  // hands over the answer. Hidden while the question is live; revealed with
+  // the explanation, where it is useful for looking the condition up.
+  var _tp = document.getElementById('qtopic');
+  _tp.textContent = ''; _tp.style.display = 'none';
+  /* The class-picks note is a sibling of #opts, so clearing #opts.innerHTML
+     below does not touch it. Without this it outlived the question it belonged
+     to and sat under later, unanswered stems. */
+  var _cp0 = document.getElementById('classpicks');
+  if(_cp0 && _cp0.parentNode) _cp0.parentNode.removeChild(_cp0);
+  document.getElementById('qio').textContent = ioLabel(q.io);
+  document.getElementById('qtext').textContent = q.q;
+  var _fig = document.getElementById('qfig');
+  if(_fig){
+    // Replaced rather than re-src'd so theme.js's MutationObserver arms the new
+    // <img> for click-to-enlarge; swapping src on a live node fires nothing.
+    _fig.innerHTML = '';
+    _fig.classList.toggle('qaudio', !!q.audio);
+    if(q.audio){
+      _fig.innerHTML = audioFigHTML(q).replace(/^<figure[^>]*>|<\/figure>$/g, '');
+      _fig.hidden = false;
+    } else if(q.img){
+      var _im = document.createElement('img');
+      _im.src = q.img; _im.alt = q.alt || ''; _im.decoding = 'async';
+      _fig.appendChild(_im);
+      if(q.slide){
+        var _cp = document.createElement('figcaption');
+        _cp.textContent = q.slide; _fig.appendChild(_cp);
+      }
+      _fig.hidden = false;
+    } else {
+      _fig.hidden = true;
+    }
+  }
+  document.getElementById('prevbtn').disabled = (idx===0);
+
+  if(flagNav){
+    document.getElementById('flagbtn').classList.toggle('flagged', flagged.has(idx));
+    document.getElementById('flagbtn').innerHTML = flagged.has(idx) ? '&#9873; Flagged' : '&#9873; Flag';
+    document.getElementById("navbadge").textContent = (order.length-answers.filter(a=>a!==null).length) > 0 ? " \u00b7 " + (order.length-answers.filter(a=>a!==null).length) + " left" : "";
+  }
+  if(deferFeedback){
+    const wrap=document.getElementById('opts'); wrap.innerHTML='';
+    q.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.setAttribute('data-i',i);
+      if(answers[idx]===i) b.classList.add('selected-exam');
+      b.innerHTML=`<span class="ltr">${LTR[i]}</span><span class="optlabel">${o[0]}</span>`;
+      b.onclick=()=>choose(i);
+      addCrossToggle(b,i);
+      wrap.appendChild(b);
+    });
+    document.getElementById('expl').classList.remove('show');
+    document.getElementById('nextbtn').style.display='inline-block';
+    document.getElementById('nextbtn').textContent = (idx===order.length-1)?'Submit exam \u2192':'Next \u2192';
+    return;
+  }
+
+  const wrap=document.getElementById('opts'); wrap.innerHTML='';
+  const isAnswered = answers[idx]!==null;
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.setAttribute('data-i',i);
+    b.innerHTML=`<span class="ltr">${LTR[i]}</span><span class="optlabel">${o[0]}</span>`;
+    b.onclick=()=>choose(i);
+    if(!isAnswered) addCrossToggle(b,i);
+    wrap.appendChild(b);
+  });
+  document.getElementById('nextbtn').textContent = (idx===order.length-1)?'See results \u2192':'Next \u2192';
+  if(isAnswered){
+    revealAnswer(answers[idx], false);
+  } else {
+    document.getElementById('expl').classList.remove('show');
+    document.getElementById('nextbtn').style.display='none';
+  }
+}
+
+/* Stable per-question id for the class response distribution. Keyed on the
+   stem, not its position, so re-rendering or reshuffling a form keeps the
+   counts attached to the right question. Scoped by quiz slug so a hash
+   collision would have to happen inside a single 65-question file. */
+function _quizSlug(){
+  var parts = decodeURIComponent(location.pathname).split('/').filter(Boolean);
+  var rel = parts.slice(-2).join('/').replace(/\.html$/i,'');
+  return rel.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+}
+var _SLUG = _quizSlug();
+function qidFor(q){
+  /* Prefer the id stored on the question. It IS the hash this code used to
+     compute, frozen when it was written, so every response recorded so far
+     keeps matching -- but it no longer moves when a stem is reworded. Rewriting
+     the Pharmacology stems silently orphaned 286 of the 670 live documents,
+     and those questions restarted at zero with nothing to show it. */
+  if(q && q.qid) return _SLUG + '__' + q.qid;
+  var t = q && q.q ? q.q : '', h = 2166136261;
+  for(var i=0;i<t.length;i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return _SLUG + '__' + h.toString(36);
+}
+
+/* Render "what the class picked" onto the option rows. Own answer included, so
+   the numbers move the moment you answer rather than after a refresh. */
+function showClassPicks(q, sel){
+  if(!window.ClassStats || !ClassStats.getPicks) return;
+  var qid = qidFor(q), n = q.opts.length;
+  var counted = false;
+  try{ counted = ClassStats.recordPick(qid, sel, n); }catch(e){}
+  ClassStats.getPicks(qid).then(function(d){
+    /* Async: the user may have moved on before this landed, and painting then
+       puts percentages under a stem they have not answered. */
+    if(QUESTIONS[order[idx]] !== q || answers[idx] === null) return;
+    var c=[], total=0;
+    for(var i=0;i<n;i++){ var v=(d && +d['c'+i]) || 0; c.push(v); total+=v; }
+    /* Bank how the REST of the class did on this one, before our own answer is
+       folded in below -- comparing yourself against a number you are inside of
+       flatters you on every question you got right. Counted once per question
+       even if it is revisited. */
+    if(total > 0 && !classSeen[qid]){
+      classSeen[qid] = 1;
+      classCmp.sum += (c[q.c] || 0) / total;
+      classCmp.n++;
+    }
+    if(counted){ c[sel]+=1; total+=1; }          // our own write may not have landed yet
+    if(!total) return;
+    document.querySelectorAll('#opts .opt').forEach(function(el){
+      var i=+el.getAttribute('data-i');
+      if(i<0||i>=n||el.querySelector('.pct')) return;
+      var pct = Math.round(c[i]/total*100);
+      var lab=document.createElement('span'); lab.className='pct'; lab.textContent=pct+'%';
+      el.appendChild(lab);
+      var bar=document.createElement('span'); bar.className='pctbar'; bar.style.width='0';
+      el.appendChild(bar);
+      requestAnimationFrame(function(){ bar.style.width = pct + '%'; });
+    });
+    var host=document.getElementById('opts');
+    if(host && !document.getElementById('classpicks')){
+      var note=document.createElement('div'); note.id='classpicks';
+      note.className='classpicks' + (total<5 ? ' thin' : '');
+      note.textContent = total<5
+        ? 'What the class picked \u2014 only ' + total + (total===1?' response':' responses') + ' so far.'
+        : 'What the class picked \u2014 ' + total + ' responses.';
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+  });
+}
+
+function choose(sel){
+  const q = QUESTIONS[order[idx]];
+  if(deferFeedback){
+    answers[idx]=sel;
+    saveProgress();
+    renderQ();
+    return;
+  }
+  if(answers[idx]!==null) return;
+  answers[idx]=sel;
+  if(sel===q.c) score++;
+  if(window.trackAnswerStreak) window.trackAnswerStreak(sel===q.c);
+  saveProgress();
+  revealAnswer(sel, true);
+}
+
+function revealAnswer(sel, scroll){
+  const q = QUESTIONS[order[idx]];
+  const correct=q.c;
+  document.getElementById('scoretxt').textContent = `Score ${score}`;
+  document.querySelectorAll('#opts .opt').forEach(el=>{
+    const i=+el.getAttribute('data-i');
+    el.classList.add('locked');
+    if(i===correct) el.classList.add('correct');
+    else if(i===sel) el.classList.add('wrong');
+    else el.classList.add('dim');
+    el.onclick=null;
+    const ct=el.querySelector('.cross-toggle'); if(ct) ct.remove();
+  });
+  const v=document.getElementById('verdict');
+  if(sel===correct){ v.className='verdict ok'; v.textContent='Correct.'; }
+  else { v.className='verdict bad'; v.textContent='Not quite \u2014 the correct answer is '+LTR[correct]+'.'; }
+  const rows=document.getElementById('erows'); rows.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const r=document.createElement('div');
+    const isC=(i===correct);
+    r.className='erow '+(isC?'c':'x');
+    r.innerHTML=`<span class="mk">${isC?'\u2713':'\u2717'}</span><b>${LTR[i]}.</b> ${o[1]}`;
+    rows.appendChild(r);
+  });
+  var _tp2 = document.getElementById('qtopic');
+  if(_tp2){ _tp2.textContent = q.topic; _tp2.style.display = ''; }
+  document.getElementById('cite').textContent='Source: '+q.cite;
+  try{ showClassPicks(q, sel); }catch(e){}
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nextbtn').style.display='inline-block';
+  if(scroll) document.getElementById('nextbtn').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function prevQ(){
+  if(idx===0) return;
+  idx--;
+  saveProgress();
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleFlag(){
+  if(flagged.has(idx)) flagged.delete(idx); else flagged.add(idx);
+  saveProgress();
+  renderQ();
+}
+
+function openNav(){
+  window.openQuestionNav({
+    total: order.length,
+    current: idx,
+    getStatus: function(i){ return { answered: answers[i]!==null, flagged: flagged.has(i) }; },
+    onJump: function(i){ idx = i; saveProgress(); renderQ(); window.scrollTo({top:0,behavior:'smooth'}); },
+    onSubmit: function(){ submitExam(); }
+  });
+}
+
+function submitExam(auto){
+  if(!auto){
+    const unanswered = order.length - answers.filter(a=>a!==null).length;
+    if(unanswered > 0){
+      if(!confirm(unanswered+" question"+(unanswered>1?"s":"")+" unanswered. Submit anyway?")) return;
+    }
+  }
+  showResults();
+}
+
+function nextQ(){
+  if(idx<order.length-1){ idx++; saveProgress(); renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else submitExam();
+}
+function examReviewHTML(){
+  let out = '';
+  order.forEach((qi, i)=>{
+    const q = QUESTIONS[qi];
+    const a = answers[i];
+    const isCorrect = (a !== null && a === q.c);
+    const you = a===null ? '\u2014 (not answered)' : LTR[a]+'. '+q.opts[a][0];
+    out += `<div class="mitem"${isCorrect?' style="border-left-color:var(--ok)"':''}>
+      <div class="mq">Q${i+1}. ${q.q}</div>
+      ${figHTML(q)}
+      <div class="ma ${isCorrect?'key':'you'}">Your answer: ${you}</div>
+      ${isCorrect ? '' : `<div class="ma key"><b>Correct:</b> ${LTR[q.c]}. ${q.opts[q.c][0]}</div>`}
+      <div class="mc">${q.opts[q.c][1]} &middot; ${q.cite}</div>
+    </div>`;
+  });
+  return `<div class="missed"><h3>Full review \u2014 every question</h3>${out}</div>`;
+}
+/* "You vs the class", shown only when enough of the questions you saw have been
+   answered by other people. Below that it is noise: one classmate's single
+   answer is not an average. */
+function classCompareHTML(pct){
+  if(classCmp.n < 5) return '';
+  var cls = Math.round(classCmp.sum / classCmp.n * 100);
+  var diff = pct - cls;
+  var verdict = diff > 4 ? 'ahead of the class' : (diff < -4 ? 'behind the class' : 'right about the class average');
+  return '<div class="vs">' +
+    '<h3>You vs the class</h3>' +
+    '<div class="vsrow"><span class="vslab">You</span>' +
+      '<span class="vsbar"><i class="you" style="width:' + pct + '%"></i></span>' +
+      '<span class="vsnum">' + pct + '%</span></div>' +
+    '<div class="vsrow"><span class="vslab">Class</span>' +
+      '<span class="vsbar"><i class="them" style="width:' + cls + '%"></i></span>' +
+      '<span class="vsnum">' + cls + '%</span></div>' +
+    '<div class="vsnote">You are <b>' + verdict + '</b> on the ' + classCmp.n +
+      ' question' + (classCmp.n===1?'':'s') + ' others have also answered.</div>' +
+  '</div>';
+}
+
+function showResults(){
+  stopTimerInterval();
+  const finalMs=currentElapsedMs();
+  if(holdFeedback()) score = answers.reduce((acc,a,i)=> acc + ((a!==null && a===QUESTIONS[order[i]].c) ? 1 : 0), 0);
+  clearProgress();
+  markCompleted(score, QUESTIONS.length, finalMs);
+  document.getElementById('quiz').style.display='none';
+  const pct=Math.round(100*score/QUESTIONS.length);
+  const stat={};
+  QUESTIONS.forEach(q=>{
+    const k=q.io; if(!stat[k]) stat[k]={c:0,n:0};
+    stat[k].n++;
+  });
+  answers.forEach((a,i)=>{
+    const q=QUESTIONS[order[i]];
+    if(a===q.c) stat[q.io].c++;
+  });
+  let brows='';
+  Object.keys(stat).sort().forEach(k=>{
+    const s=stat[k]; const p=Math.round(100*s.c/s.n);
+    brows+=`<div class="brow"><span class="bname">${k}</span>
+      <span class="bbar"><span style="width:${p}%"></span></span>
+      <span class="bpct">${s.c}/${s.n}</span></div>`;
+  });
+  let missed='';
+  answers.forEach((a,i)=>{
+    const q=QUESTIONS[order[i]];
+    if(a!==q.c){
+      const you = a===null?'\u2014 (skipped)':LTR[a]+'. '+q.opts[a][0];
+      missed+=`<div class="mitem">
+        <div class="mq">Q${i+1}. ${q.q}</div>
+        ${figHTML(q)}
+        <div class="ma you"><b>Your answer:</b> ${you}</div>
+        <div class="ma key"><b>Correct:</b> ${LTR[q.c]}. ${q.opts[q.c][0]}</div>
+        <div class="mc">${q.opts[q.c][1]} &middot; ${q.cite}</div>
+      </div>`;
+    }
+  });
+  const missCount=QUESTIONS.length-score;
+  const missBlock = holdFeedback() ? examReviewHTML() : missCount===0
+    ? `<div class="perfect">Perfect score \u2014 every question correct.</div>`
+    : `<div class="missed"><h3>Review of missed questions (${missCount})</h3>${missed}</div>`;
+  const r=document.getElementById('results');
+  r.innerHTML=`
+    <h2>Your results</h2>
+    <div class="big">
+      <div class="ring" style="--p:${pct}"><i><b>${pct}%</b><s>${score}/${QUESTIONS.length}</s></i></div>
+      <div class="tally">
+        <div><span class="n">${score}</span> correct &nbsp;&middot;&nbsp; <span class="n">${missCount}</span> missed</div>
+        <div style="color:var(--muted);font-size:13.5px;margin-top:4px">out of ${QUESTIONS.length} questions</div>
+        <div style="color:var(--muted);font-size:13.5px;margin-top:4px">Time: ${fmtTime(finalMs)}</div>
+      </div>
+    </div>
+    ${classCompareHTML(pct)}
+    <div class="breakdown"><h3>Performance by objective</h3>${brows}</div>
+    ${missBlock}
+    <div class="resbtns">
+      <button class="btn btn-primary" onclick="startExam()">Restart quiz</button>
+      <a class="btn btn-ghost" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">\u2190 Back to Homepage</a>
+    </div>`;
+  r.style.display='block';
+  document.getElementById('resultsfoot').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  saveReview();
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(document.getElementById('quiz').style.display==='none') return;
+  const k=e.key;
+  if(k==='ArrowLeft'){ e.preventDefault(); prevQ(); return; }
+  if(flagNav && k.toLowerCase()==='f'){ e.preventDefault(); toggleFlag(); return; }
+  if(deferFeedback){
+    if(k==='ArrowRight' || k==='Enter'){ e.preventDefault(); nextQ(); return; }
+    const map={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'a':0,'b':1,'c':2,'d':3,'e':4};
+    const i=map[k.toLowerCase()];
+    if(i!==undefined && i<QUESTIONS[order[idx]].opts.length){ e.preventDefault(); choose(i); }
+    return;
+  }
+  if(answers[idx]===null){
+    const map={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'a':0,'b':1,'c':2,'d':3,'e':4};
+    const i=map[k.toLowerCase()];
+    if(i!==undefined && i<QUESTIONS[order[idx]].opts.length){ e.preventDefault(); choose(i); }
+  } else if(k==='Enter' || k==='ArrowRight'){ e.preventDefault(); nextQ(); }
+});
+</script>
+<script>
+(function () {
+  var indicator = document.getElementById("pull-refresh");
+  var path = indicator.querySelector("path");
+  var pathLength = 420;
+  var threshold = 70;
+  var maxPull = 90;
+  var startY = 0;
+  var pulling = false;
+  var refreshing = false;
+
+  document.addEventListener("touchstart", function (e) {
+    if (window.scrollY === 0 && !refreshing) {
+      startY = e.touches[0].clientY;
+      pulling = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (e) {
+    if (!pulling || refreshing) return;
+    var delta = e.touches[0].clientY - startY;
+    if (delta > 0) {
+      var dist = Math.min(delta * 0.5, maxPull);
+      indicator.style.height = dist + "px";
+      var progress = Math.min(dist / threshold, 1);
+      path.style.strokeDashoffset = pathLength * (1 - progress);
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchend", function () {
+    if (!pulling || refreshing) return;
+    pulling = false;
+    var currentHeight = parseInt(indicator.style.height || "0", 10);
+    if (currentHeight >= threshold * 0.5) {
+      refreshing = true;
+      indicator.style.height = maxPull + "px";
+      indicator.classList.add("refreshing");
+      setTimeout(function () { location.reload(); }, 500);
+    } else {
+      indicator.style.height = "0px";
+      path.style.strokeDashoffset = pathLength;
+    }
+  });
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    function showSWUpdateBanner() {
+      if (document.getElementById("sw-update-banner")) return;
+      const bar = document.createElement("div");
+      bar.id = "sw-update-banner";
+      bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:4000;background:#2563eb;color:#fff;text-align:center;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:10px 16px;";
+      bar.innerHTML = "A new version of this site is available. <button style=\"margin-left:10px;background:#fff;color:#2563eb;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:13px;\">Refresh</button>";
+      bar.querySelector("button").addEventListener("click", () => location.reload());
+      document.body.prepend(bar);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController) showSWUpdateBanner();
+    });
+    window.addEventListener("load", () => { navigator.serviceWorker.register("../sw.js").catch(() => {}); });
+  }
+</script>
+</body>
+</html>
