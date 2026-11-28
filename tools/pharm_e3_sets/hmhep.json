@@ -1,0 +1,731 @@
+{
+ "hmhep1": [
+  {
+   "topic": "Monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "Why is the activated partial thromboplastin time (aPTT) NOT used to follow enoxaparin?",
+   "opts": [
+    [
+     "Enoxaparin is monitored with the INR",
+     "The international normalized ratio (INR) is the warfarin test. Enoxaparin needs no routine monitoring, and when needed the anti-factor Xa assay is used, because it has no effect on the aPTT (activated partial thromboplastin time).",
+     "adjacent fact"
+    ],
+    [
+     "Enoxaparin raises the aPTT too much",
+     "That reverses the problem: enoxaparin has no effect on the aPTT (activated partial thromboplastin time), which is why the test cannot follow it. The anti-factor Xa assay is used when monitoring is needed.",
+     "reversed direction or value"
+    ],
+    [
+     "Enoxaparin is given by mouth",
+     "Enoxaparin, a low molecular weight heparin, is given subcutaneously, not orally. It is not followed with the aPTT (activated partial thromboplastin time) because it has no effect on that test.",
+     "adjacent fact"
+    ],
+    [
+     "Enoxaparin has no effect on the aPTT",
+     "Correct. Low molecular weight heparins such as enoxaparin have no effect on the activated partial thromboplastin time (aPTT), and monitoring is not done routinely; an anti-factor Xa assay is used in renal failure and at extremes of weight."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 41"
+  },
+  {
+   "topic": "Low molecular weight heparin",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "A patient going home on enoxaparin after hip surgery asks how it is given. What is the correct teaching?",
+   "opts": [
+    [
+     "A tablet taken with food",
+     "Enoxaparin is not an oral drug; the oral anticoagulants are warfarin, dabigatran, rivaroxaban, apixaban and edoxaban. Enoxaparin is given as a subcutaneous injection, without routine laboratory monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "A continuous intravenous drip",
+     "A continuous intravenous infusion, adjusted by the activated partial thromboplastin time, describes unfractionated heparin in the hospital. Enoxaparin is given as a subcutaneous injection and needs no routine monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "A subcutaneous injection",
+     "Correct. Low molecular weight heparin such as enoxaparin is given subcutaneously as a fixed or weight-adjusted dose, and routine monitoring is not needed, which makes it practical outside the hospital."
+    ],
+    [
+     "An intramuscular injection",
+     "Intramuscular injection is not a route for low molecular weight heparin. Enoxaparin is given as a subcutaneous injection, and outside renal failure or extremes of weight it needs no routine monitoring.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 41"
+  },
+  {
+   "topic": "Fondaparinux",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "What is fondaparinux?",
+   "opts": [
+    [
+     "A low molecular weight heparin fragment",
+     "Low molecular weight heparins are chemically or enzymatically derived heparin fragments, such as enoxaparin. Fondaparinux is synthetic, a pentasaccharide that selectively inhibits factor Xa.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "An oral direct thrombin inhibitor",
+     "The oral direct thrombin inhibitor is dabigatran, reversed by idarucizumab. Fondaparinux is not oral and does not target thrombin; it is a subcutaneous, synthetic selective factor Xa inhibitor.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A modified version of factor Xa",
+     "A modified factor Xa is andexanet alfa, the reversal agent for apixaban and rivaroxaban bleeding. Fondaparinux is the opposite kind of drug: a synthetic pentasaccharide that selectively inhibits factor Xa.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A synthetic selective factor Xa inhibitor",
+     "Correct. Fondaparinux is a synthetic pentasaccharide based on the antithrombin-binding region of heparin; it is a selective factor Xa inhibitor given subcutaneously once daily, with no monitoring needed."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 42"
+  },
+  {
+   "topic": "Low molecular weight heparin",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "How does the toxicity of low molecular weight heparin compare with that of unfractionated heparin, including heparin-induced thrombocytopenia (HIT)?",
+   "opts": [
+    [
+     "More bleeding, and no HIT",
+     "Both halves are reversed: low molecular weight heparin causes LESS bleeding than unfractionated heparin, and it may still cause heparin-induced thrombocytopenia (HIT), so it is avoided after HIT until the thrombosis resolves.",
+     "reversed direction or value"
+    ],
+    [
+     "The same bleeding, with no HIT",
+     "Low molecular weight heparin is listed with less bleeding than heparin, and it may cause heparin-induced thrombocytopenia (HIT); fondaparinux is the one with a low incidence of HIT.",
+     "adjacent fact"
+    ],
+    [
+     "Less bleeding, but it may cause HIT",
+     "Correct. Low molecular weight heparin causes less bleeding than unfractionated heparin but may still cause heparin-induced thrombocytopenia (HIT), which is why it is avoided once HIT has occurred and the thrombosis has not resolved."
+    ],
+    [
+     "More bleeding, but it may cause HIT",
+     "Only the heparin-induced thrombocytopenia (HIT) half is right: low molecular weight heparin may cause HIT and is avoided after HIT until the thrombosis resolves. The bleeding half is reversed, because it is listed with LESS bleeding than unfractionated heparin.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 41, 37"
+  },
+  {
+   "topic": "Heparin's mechanism",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "Why does low molecular weight heparin have minimal effect on thrombin compared with unfractionated heparin?",
+   "opts": [
+    [
+     "It binds thrombin too tightly",
+     "Low molecular weight heparin does not bind thrombin tightly; its problem is the reverse. Its short chains lack the sequence that holds antithrombin III and thrombin together, so anti-thrombin activity is minimal.",
+     "reversed direction or value"
+    ],
+    [
+     "It does not bind antithrombin",
+     "Low molecular weight heparin still binds antithrombin III and inhibits factor Xa as well as unfractionated heparin does. What it lacks is the longer sequence that bridges antithrombin to thrombin.",
+     "adjacent fact"
+    ],
+    [
+     "It blocks vitamin K-dependent synthesis",
+     "Blocking vitamin K-dependent factor synthesis is warfarin's action. Low molecular weight heparin works through antithrombin III but is too short to bridge antithrombin and thrombin.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It cannot bridge antithrombin to thrombin",
+     "Correct. Low molecular weight heparin lacks the longer sequence needed to bind antithrombin III and thrombin together, so its effect on thrombin (IIa) is minimal, while it inhibits factor Xa to the same extent as unfractionated heparin."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 39"
+  },
+  {
+   "topic": "Unfractionated heparin in practice",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which is a listed indication for unfractionated heparin?",
+   "opts": [
+    [
+     "Pulmonary embolism",
+     "Correct. Unfractionated heparin is indicated for venous thrombosis, pulmonary embolism, myocardial infarction and coronary angioplasty, with monitoring by the activated partial thromboplastin time ratio, target 1.5-2.5."
+    ],
+    [
+     "Kidney disease anemia",
+     "Anemia of chronic kidney disease is treated with erythropoiesis stimulating agents and iron. Unfractionated heparin is indicated for venous thrombosis, pulmonary embolism, myocardial infarction and coronary angioplasty.",
+     "adjacent fact"
+    ],
+    [
+     "Dabigatran reversal",
+     "Dabigatran bleeding is reversed with idarucizumab. Unfractionated heparin is an anticoagulant indicated for venous thrombosis, pulmonary embolism, myocardial infarction and coronary angioplasty.",
+     "adjacent fact"
+    ],
+    [
+     "Heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia is caused BY heparin, which must be stopped immediately. Heparin's indications are venous thrombosis, pulmonary embolism, myocardial infarction and coronary angioplasty.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 36"
+  },
+  {
+   "topic": "Monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "What is the therapeutic activated partial thromboplastin time (aPTT) ratio for unfractionated heparin?",
+   "opts": [
+    [
+     "1.0",
+     "A ratio of 1.0 means the patient's aPTT equals the normal control, that is, no anticoagulant effect. The therapeutic aPTT (activated partial thromboplastin time) ratio for heparin is 1.5-2.5.",
+     "reversed direction or value"
+    ],
+    [
+     "1.5-2.5",
+     "Correct. The activated partial thromboplastin time (aPTT) ratio is the patient's aPTT divided by the normal control, and the therapeutic ratio is 1.5-2.5. The test depends on the reagent and instrument used."
+    ],
+    [
+     "3.0-4.0",
+     "A ratio of 3.0-4.0 is above the heparin target and implies excess anticoagulation with added bleeding risk. The therapeutic aPTT (activated partial thromboplastin time) ratio for unfractionated heparin is 1.5-2.5 times the control value.",
+     "reversed direction or value"
+    ],
+    [
+     "5.0",
+     "Five is the international normalized ratio (INR) above which vitamin K1 is given for warfarin, not an aPTT (activated partial thromboplastin time) target. The heparin target ratio is 1.5-2.5.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 36"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "On day 7 of a heparin infusion for pulmonary embolism, the platelet count drops sharply and a new thrombosis appears. What is the most likely cause?",
+   "opts": [
+    [
+     "Expected heparin bleeding",
+     "Bleeding is heparin's main toxicity, but it does not produce new thrombosis with a falling platelet count. A drop in platelets with clotting on day 7 is heparin-induced thrombocytopenia.",
+     "competing diagnosis"
+    ],
+    [
+     "Heparin-induced thrombocytopenia",
+     "Correct. Heparin-induced thrombocytopenia appears 5-10 days after heparin is started: antibodies to heparin and platelet factor 4 activate platelets, so the count falls while new clots form. Heparin must be stopped immediately."
+    ],
+    [
+     "Warfarin skin necrosis",
+     "Warfarin skin necrosis occurs in protein C or S deficiency during warfarin therapy, not on heparin alone. A platelet drop with new thrombosis 5-10 days into heparin is heparin-induced thrombocytopenia.",
+     "competing diagnosis"
+    ],
+    [
+     "Thrombotic thrombocytopenic purpura",
+     "Thrombotic thrombocytopenic purpura is a rare adverse effect listed for clopidogrel. On day 7 of heparin, a falling platelet count with new clots points to heparin-induced thrombocytopenia.",
+     "competing diagnosis"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 37"
+  },
+  {
+   "topic": "Fondaparinux",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "Fondaparinux is being considered for venous thrombosis prophylaxis. Which patient feature rules it out?",
+   "opts": [
+    [
+     "A history of heparin-induced thrombocytopenia",
+     "Fondaparinux has a LOW incidence of heparin-induced thrombocytopenia, so that history does not rule it out. The feature that does is renal failure: fondaparinux is not used in patients whose kidneys are failing.",
+     "reversed direction or value"
+    ],
+    [
+     "Renal failure",
+     "Correct. Fondaparinux, the synthetic selective factor Xa inhibitor, is not used in renal failure. It is given subcutaneously once daily, needs no monitoring and has a low incidence of heparin-induced thrombocytopenia."
+    ],
+    [
+     "Recent knee replacement",
+     "Knee and hip replacement are listed indications for fondaparinux prophylaxis, so recent knee surgery is a reason to use it, not to avoid it. The patient feature that rules it out is renal failure.",
+     "reversed direction or value"
+    ],
+    [
+     "Pulmonary embolism",
+     "Pulmonary embolism is a listed indication for fondaparinux, along with hip and knee replacement prophylaxis. The patient feature that rules it out is renal failure, in which fondaparinux is not used.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 42"
+  },
+  {
+   "topic": "Heparin's mechanism",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "How does unfractionated heparin produce its anticoagulant effect?",
+   "opts": [
+    [
+     "It blocks vitamin K epoxide reductase",
+     "Blocking vitamin K epoxide reductase is warfarin's mechanism, which lowers production of new clotting factors. Heparin instead works through antithrombin III, accelerating its inactivation of thrombin and factor Xa.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It accelerates antithrombin III",
+     "Correct. Heparin provides a platform that binds antithrombin III and thrombin together, increasing antithrombin's inhibitory activity about 1000-fold; the activated factors are inactivated and heparin is then released to act again."
+    ],
+    [
+     "It binds thrombin directly, without a cofactor",
+     "Direct binding of thrombin without antithrombin describes the direct thrombin inhibitors such as argatroban and dabigatran. Unfractionated heparin needs antithrombin III, whose activity it increases about 1000-fold.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It blocks the platelet P2Y12 receptor",
+     "P2Y12 blockade is the antiplatelet mechanism of clopidogrel, prasugrel and ticagrelor. Heparin is an anticoagulant that accelerates antithrombin III against activated clotting factors.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 33"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Heparin-induced thrombocytopenia is diagnosed and heparin is stopped. Which anticoagulant is listed to give next?",
+   "opts": [
+    [
+     "Enoxaparin",
+     "Enoxaparin is a low molecular weight heparin, which may also cause heparin-induced thrombocytopenia and is to be avoided until the thrombosis resolves. Argatroban, lepirudin or danaparoid is given instead.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Warfarin",
+     "Warfarin is to be avoided until the thrombosis of heparin-induced thrombocytopenia resolves, so it is not the drug given next. The listed choices once heparin is stopped are lepirudin, argatroban or danaparoid.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Argatroban",
+     "Correct. After heparin is discontinued, heparin-induced thrombocytopenia is treated with lepirudin, argatroban or danaparoid. Low molecular weight heparin and warfarin are avoided until the thrombosis resolves."
+    ],
+    [
+     "Protamine sulfate",
+     "Protamine sulfate reverses heparin bleeding by binding heparin; it is not an anticoagulant and does not treat the clots of heparin-induced thrombocytopenia. Argatroban, lepirudin or danaparoid is given instead.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 37"
+  },
+  {
+   "topic": "Unfractionated heparin in practice",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "A pregnant patient develops a deep vein thrombosis. Why is heparin chosen over warfarin?",
+   "opts": [
+    [
+     "Heparin does not cross the placenta",
+     "Correct. Unfractionated heparin does not cross the placenta or the blood-brain barrier and is not found in breast milk. Warfarin crosses the placenta, is contraindicated in pregnancy and causes birth defects."
+    ],
+    [
+     "Heparin is absorbed better orally",
+     "Heparin is not absorbed orally; it is given intravenously or subcutaneously, so oral absorption cannot be the reason. It is chosen in pregnancy because it does not cross the placenta, unlike warfarin, which does cross and can reach the fetus.",
+     "reversed direction or value"
+    ],
+    [
+     "Warfarin works faster in pregnancy",
+     "Warfarin's antithrombotic effect takes 5-7 days in any patient, so it is not faster, and it crosses the placenta. Heparin is chosen in pregnancy because it does not cross the placenta, so the fetus is spared exposure to the anticoagulant.",
+     "reversed direction or value"
+    ],
+    [
+     "Heparin needs no monitoring",
+     "Unfractionated heparin is monitored with the activated partial thromboplastin time (aPTT). The pregnancy advantage is that heparin does not cross the placenta, while warfarin does.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slides 35, 48"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "How does protamine sulfate reverse heparin?",
+   "opts": [
+    [
+     "It binds and neutralizes the drug",
+     "Correct. Protamine sulfate reverses heparin bleeding by binding heparin, so heparin can no longer accelerate antithrombin III against thrombin and factor Xa. It is the antidote for unfractionated heparin when major bleeding occurs."
+    ],
+    [
+     "It supplies vitamin K",
+     "Supplying vitamin K so the liver can make new clotting factors is how phytonadione reverses warfarin. Protamine sulfate works on heparin itself, binding it so that heparin can no longer accelerate antithrombin III.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It replaces clotting factors",
+     "Replacing clotting factors describes fresh frozen plasma and prothrombin complex concentrate. Protamine sulfate supplies no factors; it works by binding heparin, so heparin can no longer accelerate antithrombin III.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It is an antibody to the drug",
+     "An antibody targeted against the drug describes idarucizumab, the monoclonal antibody that reverses dabigatran. Protamine sulfate is not an antibody; it binds heparin directly so heparin can no longer accelerate antithrombin III.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 37"
+  }
+ ],
+ "hmhep2": [
+  {
+   "topic": "Low molecular weight heparin",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "Which drug is a low molecular weight heparin?",
+   "opts": [
+    [
+     "Fondaparinux",
+     "Fondaparinux is a synthetic pentasaccharide based on heparin's antithrombin-binding region, a selective factor Xa inhibitor, not a low molecular weight heparin. Enoxaparin is one.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Enoxaparin",
+     "Correct. Enoxaparin, dalteparin and tinzaparin are the low molecular weight heparins: chemically or enzymatically derived fragments about one third the size of unfractionated heparin, and the preparations are not equivalent."
+    ],
+    [
+     "Argatroban",
+     "Argatroban is a direct thrombin inhibitor used in heparin-induced thrombocytopenia and cleared by the liver. Enoxaparin, dalteparin and tinzaparin are the low molecular weight heparins.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Bivalirudin",
+     "Bivalirudin is an intravenous direct thrombin inhibitor based on hirudin, used in coronary angioplasty. The low molecular weight heparins are enoxaparin, dalteparin and tinzaparin.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 38"
+  },
+  {
+   "topic": "Monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "A patient on enoxaparin has renal failure. Which test, if any, is used to check the anticoagulant effect?",
+   "opts": [
+    [
+     "Anti-factor Xa assay",
+     "Correct. Monitoring of low molecular weight heparin is not done routinely, but an anti-factor Xa assay is used in renal failure and at extremes of weight. The dose is also reduced in renal failure and in the elderly."
+    ],
+    [
+     "Activated partial thromboplastin time",
+     "Low molecular weight heparin has no effect on the activated partial thromboplastin time, which follows unfractionated heparin. In renal failure the enoxaparin effect is checked with an anti-factor Xa assay.",
+     "adjacent fact"
+    ],
+    [
+     "International normalized ratio",
+     "The international normalized ratio, calculated from the prothrombin time, follows warfarin rather than enoxaparin. For enoxaparin in renal failure or at extremes of weight, an anti-factor Xa assay is the test used to check the effect.",
+     "adjacent fact"
+    ],
+    [
+     "No test, ever",
+     "Monitoring of low molecular weight heparin is not routine, but it is done in specific cases, renal failure and extremes of weight among them. In those patients the effect is checked with an anti-factor Xa assay rather than the aPTT.",
+     "ruled out by a stated finding"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 41"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "Summarize side effects and toxic manifestations of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "What causes heparin-induced thrombocytopenia?",
+   "opts": [
+    [
+     "Irreversible acetylation of platelet enzymes",
+     "Irreversible acetylation of cyclooxygenase is aspirin's mechanism and lowers platelet function rather than the count. Heparin-induced thrombocytopenia is caused by antibodies to heparin and platelet factor 4 that activate platelets.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Depletion of protein C",
+     "Early depletion of protein C causes the initial hypercoagulable state of warfarin. Heparin-induced thrombocytopenia is antibody driven: antibodies to heparin and platelet factor 4 activate platelets.",
+     "adjacent fact"
+    ],
+    [
+     "Antibodies to heparin and platelet factor 4",
+     "Correct. In heparin-induced thrombocytopenia, antibodies form against heparin and platelet factor 4 and activate platelets, typically 5-10 days after therapy starts. The platelets are consumed in clots, which is why thrombosis accompanies the low count."
+    ],
+    [
+     "Direct marrow suppression by heparin",
+     "Heparin is not described as suppressing the bone marrow. The thrombocytopenia comes from antibodies against heparin and platelet factor 4 that activate platelets, so the count falls while thrombosis can still occur.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 37"
+  },
+  {
+   "topic": "Heparin's mechanism",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "Antithrombin III, accelerated by unfractionated heparin, inactivates which activated factors most strongly?",
+   "opts": [
+    [
+     "Factors V and VIII",
+     "Factors V and VIII are inactivated by activated protein C (and by plasmin), not chiefly by antithrombin. Heparin-accelerated antithrombin III acts most strongly on thrombin (IIa) and then factor Xa.",
+     "adjacent fact"
+    ],
+    [
+     "Thrombin and factor Xa",
+     "Correct. Antithrombin III is a suicide substrate of activated factors in the order IIa > Xa > IXa > XIa > XIIa, so thrombin and factor Xa are inhibited most. Unfractionated heparin's ratio of factor Xa to thrombin (IIa) activity is 1 : 1."
+    ],
+    [
+     "Factors VII and IX",
+     "Factor VII is not on antithrombin's list of targets, and factor IX sits third on it, behind thrombin and factor Xa. Antithrombin III, accelerated by heparin, inhibits thrombin (IIa) and factor Xa most strongly, so those two anchor heparin's effect.",
+     "adjacent fact"
+    ],
+    [
+     "Factors XII and XI",
+     "Factors XIIa and XIa are at the bottom of antithrombin's order of inhibition (IIa > Xa > IXa > XIa > XIIa), so they are the weakest targets. The most strongly inhibited factors are at the top of that order: thrombin (IIa) and factor Xa.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 33, 39, 7, 8"
+  },
+  {
+   "topic": "Fondaparinux",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Which injectable anticoagulant is listed with a LOW incidence of heparin-induced thrombocytopenia?",
+   "opts": [
+    [
+     "Enoxaparin",
+     "Enoxaparin is a low molecular weight heparin, which may cause heparin-induced thrombocytopenia and is avoided once it occurs. The injectable listed with a low incidence is fondaparinux.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Unfractionated heparin",
+     "Unfractionated heparin is the classic cause of heparin-induced thrombocytopenia, which appears 5-10 days after it is started. Fondaparinux, a synthetic factor Xa inhibitor, is the one listed with a low incidence.",
+     "reversed direction or value"
+    ],
+    [
+     "Fondaparinux",
+     "Correct. Fondaparinux, a synthetic pentasaccharide that selectively inhibits factor Xa, has a low incidence of heparin-induced thrombocytopenia; unfractionated heparin causes it and low molecular weight heparin may cause it."
+    ],
+    [
+     "Dalteparin",
+     "Dalteparin is a low molecular weight heparin, a group that may still cause heparin-induced thrombocytopenia and is avoided once it occurs. Fondaparinux, a synthetic factor Xa inhibitor, has the low incidence.",
+     "ruled out by a stated finding"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 42, 41"
+  },
+  {
+   "topic": "Unfractionated heparin in practice",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "monitoring",
+   "q": "In which patients may the half-life of unfractionated heparin be prolonged?",
+   "opts": [
+    [
+     "Patients who eat green leafy vegetables",
+     "Green leafy vegetables supply vitamin K and decrease warfarin's action, but they do not change heparin, which works through antithrombin III. Heparin's dose-dependent half-life may be increased in cirrhosis and in renal failure.",
+     "adjacent fact"
+    ],
+    [
+     "Patients with CYP2C9 variants",
+     "CYP2C9 variants slow warfarin metabolism and cause warfarin sensitivity, a liver enzyme issue that does not apply to heparin. Heparin's dose-dependent half-life may rise in patients with cirrhosis or with renal failure.",
+     "adjacent fact"
+    ],
+    [
+     "Patients taking aspirin",
+     "Aspirin adds an antiplatelet effect on top of the anticoagulant, but it is not listed as prolonging heparin's half-life. Heparin's dose-dependent half-life may be increased in patients with cirrhosis and in renal failure.",
+     "adjacent fact"
+    ],
+    [
+     "Patients with cirrhosis or renal failure",
+     "Correct. Unfractionated heparin has a dose-dependent half-life that may be increased in cirrhosis and renal failure. It is plasma protein bound and given intravenously or subcutaneously, so these patients need closer attention."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 35"
+  },
+  {
+   "topic": "Heparin's mechanism",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "Compared with unfractionated heparin, low molecular weight heparin shows which profile of activity?",
+   "opts": [
+    [
+     "Equal anti-Xa and anti-thrombin activity",
+     "An equal, 1 : 1 Xa to IIa ratio describes unfractionated heparin, which inhibits thrombin and factor Xa about equally. Low molecular weight heparin has minimal anti-thrombin activity, so its ratio favors factor Xa, 2-4 : 1.",
+     "adjacent fact"
+    ],
+    [
+     "More anti-thrombin than anti-Xa activity",
+     "That reverses the profile. Low molecular weight heparin has a minimal effect on thrombin (IIa) while keeping full anti-Xa activity, giving a Xa to IIa ratio of 2-4 : 1, compared with 1 : 1 for unfractionated heparin.",
+     "reversed direction or value"
+    ],
+    [
+     "Anti-thrombin activity without anti-Xa",
+     "Low molecular weight heparin inhibits factor Xa to the same extent as unfractionated heparin, so it does not lack anti-Xa activity. The anti-thrombin activity is what becomes minimal, giving a Xa to IIa ratio of 2-4 : 1.",
+     "reversed direction or value"
+    ],
+    [
+     "More anti-Xa than anti-thrombin activity",
+     "Correct. Both heparins inhibit factor Xa to the same extent, but low molecular weight heparin has minimal effect on thrombin (IIa), so its Xa to IIa activity ratio is 2-4 : 1 against 1 : 1 for unfractionated heparin."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 39"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "A patient on a heparin infusion develops major bleeding. Which drug reverses heparin?",
+   "opts": [
+    [
+     "Vitamin K1 (phytonadione)",
+     "Vitamin K1 (phytonadione) reverses warfarin by giving the liver the substrate to make new clotting factors, which does nothing for heparin. Heparin is reversed with protamine sulfate, which binds the heparin molecule directly.",
+     "adjacent fact"
+    ],
+    [
+     "Idarucizumab",
+     "Idarucizumab is a monoclonal antibody against dabigatran, used for rapid reversal in dabigatran-treated patients who are bleeding. It has no action on heparin, which is reversed with protamine sulfate binding the drug.",
+     "adjacent fact"
+    ],
+    [
+     "Protamine sulfate",
+     "Correct. Bleeding is the main toxicity of unfractionated heparin (major bleeding 1-5% intravenously), and it is reversed with protamine sulfate, which binds heparin. Stopping the infusion is also part of management."
+    ],
+    [
+     "Andexanet alfa",
+     "Andexanet alfa is a modified factor Xa designed to reverse bleeding from apixaban and rivaroxaban, the oral factor Xa inhibitors. Bleeding on a heparin infusion is reversed with protamine sulfate, which binds heparin.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 37"
+  },
+  {
+   "topic": "Reversal and heparin-induced thrombocytopenia",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "In a patient with heparin-induced thrombocytopenia, which drugs should be avoided until the thrombosis resolves?",
+   "opts": [
+    [
+     "Enoxaparin and warfarin",
+     "Correct. Heparin is stopped immediately and lepirudin, argatroban or danaparoid is given; low molecular weight heparin (such as enoxaparin) and warfarin are avoided until the thrombosis resolves. Low molecular weight heparin can itself cause heparin-induced thrombocytopenia."
+    ],
+    [
+     "Lepirudin and argatroban",
+     "Lepirudin and argatroban are the treatment, not the drugs to avoid: both are direct thrombin inhibitors used in heparin-induced thrombocytopenia. Low molecular weight heparin and warfarin are avoided.",
+     "reversed direction or value"
+    ],
+    [
+     "Danaparoid and lepirudin",
+     "Danaparoid and lepirudin are on the list of drugs given for heparin-induced thrombocytopenia. The drugs to avoid until the thrombosis resolves are low molecular weight heparin and warfarin.",
+     "reversed direction or value"
+    ],
+    [
+     "Argatroban and danaparoid",
+     "Argatroban and danaparoid are the drugs given after heparin is stopped, so they are not the ones to avoid. Avoid low molecular weight heparin, such as enoxaparin, and warfarin until the thrombosis of heparin-induced thrombocytopenia resolves.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slides 37, 38"
+  },
+  {
+   "topic": "Fondaparinux",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which use is a listed indication for fondaparinux?",
+   "opts": [
+    [
+     "Coronary angioplasty with heparin",
+     "Coronary angioplasty is a use of bivalirudin, unfractionated heparin and the glycoprotein IIb/IIIa blockers. Fondaparinux is listed for knee and hip replacement, pulmonary embolism and venous thrombosis.",
+     "adjacent fact"
+    ],
+    [
+     "Knee or hip replacement",
+     "Correct. Fondaparinux is used for knee and hip replacement, pulmonary embolism and venous thrombosis. It is a once-daily subcutaneous selective factor Xa inhibitor with no monitoring and a low incidence of heparin-induced thrombocytopenia."
+    ],
+    [
+     "Reversal of factor Xa inhibitors",
+     "Reversing factor Xa inhibitors is the job of prothrombin complex concentrate and andexanet alfa; fondaparinux is itself a factor Xa inhibitor. It is used for knee or hip replacement.",
+     "reversed direction or value"
+    ],
+    [
+     "Anemia of chronic kidney disease",
+     "Anemia of chronic kidney disease is treated with erythropoiesis stimulating agents and iron. Fondaparinux is listed for knee and hip replacement, pulmonary embolism and venous thrombosis.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 42"
+  },
+  {
+   "topic": "Unfractionated heparin in practice",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "A patient asks why heparin cannot be sent home as a tablet. What is the reason?",
+   "opts": [
+    [
+     "It is not absorbed orally",
+     "Correct. Unfractionated heparin is not absorbed from the gut, so it is given intravenously (immediate onset) or subcutaneously (1-2 hour delay). The oral anticoagulants are a different group of drugs."
+    ],
+    [
+     "It crosses the placenta",
+     "Heparin does not cross the placenta or the blood-brain barrier and is not in breast milk; warfarin is the one that crosses the placenta. Heparin cannot be a tablet because it is not absorbed orally.",
+     "reversed direction or value"
+    ],
+    [
+     "It needs hepatic activation",
+     "Hepatic activation is described for clopidogrel and prasugrel, not heparin. Heparin cannot be given by mouth because it is not absorbed; it is given intravenously or subcutaneously.",
+     "adjacent fact"
+    ],
+    [
+     "It causes stomach ulcers",
+     "Peptic ulcer disease and dyspepsia are listed side effects of the NSAIDs (nonsteroidal anti-inflammatory drugs), not the reason heparin is injected. Heparin is not absorbed orally, so it is given intravenously or subcutaneously.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 35"
+  },
+  {
+   "topic": "Low molecular weight heparin",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "In which patients should the low molecular weight heparin dose be reduced?",
+   "opts": [
+    [
+     "Patients with high vitamin K intake",
+     "Vitamin K intake changes warfarin's effect, because warfarin blocks the vitamin K-dependent clotting factors; it does not alter low molecular weight heparin. Its dose is reduced in renal failure and in the elderly.",
+     "adjacent fact"
+    ],
+    [
+     "Patients with CYP2C9 variants",
+     "CYP2C9 variants affect warfarin's liver metabolism and cause warfarin sensitivity, which has no bearing on low molecular weight heparin. Its dose is reduced in renal failure and in the elderly instead.",
+     "adjacent fact"
+    ],
+    [
+     "Patients with gout",
+     "Gout matters for ticagrelor, which raises uric acid, and has no listed bearing on low molecular weight heparin dosing. The low molecular weight heparin dose is reduced in renal failure and in the elderly.",
+     "adjacent fact"
+    ],
+    [
+     "Renal failure and the elderly",
+     "Correct. Low molecular weight heparin is given subcutaneously and the dose is reduced in renal failure and in the elderly; in renal failure and extremes of weight an anti-factor Xa assay can check the effect."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 41"
+  }
+ ]
+}

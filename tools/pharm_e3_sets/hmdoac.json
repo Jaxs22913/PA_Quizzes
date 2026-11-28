@@ -1,0 +1,644 @@
+{
+ "hmdoac1": [
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "How does idarucizumab work?",
+   "opts": [
+    [
+     "It is a modified factor Xa decoy",
+     "A modified version of factor Xa is andexanet alfa, designed to reverse apixaban and rivaroxaban. Idarucizumab is a monoclonal antibody that binds dabigatran. Dabigatran inhibits thrombin, not factor Xa, so a factor Xa decoy would not reverse it.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It binds and neutralizes heparin",
+     "Binding heparin is how protamine sulfate reverses unfractionated heparin. Idarucizumab is a monoclonal antibody aimed at dabigatran. Dabigatran is a direct thrombin inhibitor that needs no antithrombin, so a heparin binder has nothing to act on.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It restores vitamin K-dependent factors",
+     "Restoring the vitamin K-dependent factors is what vitamin K1 and fresh frozen plasma do for warfarin. Idarucizumab is a monoclonal antibody that binds dabigatran.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It is an antibody that binds dabigatran",
+     "Correct. Idarucizumab is a monoclonal antibody targeted against dabigatran, so it neutralizes the drug itself. It is indicated for rapid reversal in dabigatran-treated patients needing emergency surgery or with uncontrolled bleeding."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 55"
+  },
+  {
+   "topic": "Why move beyond warfarin",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "Which oral anticoagulant inhibits thrombin directly rather than factor Xa?",
+   "opts": [
+    [
+     "Dabigatran",
+     "Correct. Dabigatran etexilate is the oral direct thrombin inhibitor: it prevents fibrinogen becoming fibrin and the activation of factors V, VIII, XI and XIII. Rivaroxaban, apixaban and edoxaban are oral factor Xa inhibitors."
+    ],
+    [
+     "Rivaroxaban",
+     "Rivaroxaban is an oral factor Xa inhibitor, reversed with prothrombin complex concentrate or andexanet alfa. The oral agent that inhibits thrombin directly is dabigatran.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Apixaban",
+     "Apixaban is an oral factor Xa inhibitor, set apart by being a P-glycoprotein substrate metabolized by cytochrome P450 3A4 (CYP3A4). Dabigatran is the oral direct thrombin inhibitor.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Edoxaban",
+     "Edoxaban is an oral factor Xa inhibitor, avoided in atrial fibrillation when kidney function is very good. Dabigatran is the oral one that inhibits thrombin directly.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slides 54, 56"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "protocol",
+   "q": "After idarucizumab reverses dabigatran, what must the team consider next?",
+   "opts": [
+    [
+     "Restart dabigatran at once",
+     "Restarting dabigatran right after reversing it for surgery or bleeding defeats the reversal. The listed step is to consider alternative anticoagulation, such as heparin, because clotting risk rises.",
+     "wrong stage or severity"
+    ],
+    [
+     "Alternative anticoagulation",
+     "Correct. Coagulation risk increases once idarucizumab is given, because the patient's protection is gone, so alternative anticoagulation such as heparin should be considered once it is safe. Heparin can be used for that."
+    ],
+    [
+     "Daily prothrombin time checks",
+     "The prothrombin time and its international normalized ratio follow warfarin, not dabigatran or its reversal. After idarucizumab, the concern is rising clotting risk, so alternative anticoagulation such as heparin is considered.",
+     "adjacent fact"
+    ],
+    [
+     "Vitamin K to finish reversal",
+     "Vitamin K reverses warfarin, not dabigatran, and idarucizumab already neutralizes the drug. What follows is rising clotting risk, so alternative anticoagulation is considered.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 55"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "Which agent reverses bleeding caused by dabigatran?",
+   "opts": [
+    [
+     "Protamine sulfate",
+     "Protamine sulfate binds heparin and reverses unfractionated heparin bleeding. Dabigatran, an oral direct thrombin inhibitor, is reversed by the antibody idarucizumab.",
+     "adjacent fact"
+    ],
+    [
+     "Phytonadione",
+     "Phytonadione (vitamin K1) reverses warfarin by letting the liver make new clotting factors. Dabigatran is reversed with idarucizumab, an antibody against the drug itself.",
+     "adjacent fact"
+    ],
+    [
+     "Idarucizumab",
+     "Correct. Idarucizumab (Praxbind) is a monoclonal antibody targeted against dabigatran, indicated for rapid reversal before emergency surgery or in uncontrolled bleeding. Coagulation risk increases once it is given, so alternative anticoagulation such as heparin is then considered."
+    ],
+    [
+     "Andexanet alfa",
+     "Andexanet alfa is a modified factor Xa designed to reverse apixaban and rivaroxaban. Dabigatran blocks thrombin, not factor Xa, and is reversed with idarucizumab.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 54, 55"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "A patient with atrial fibrillation has a creatinine clearance above 95 mL/min. Which oral anticoagulant should not be used?",
+   "opts": [
+    [
+     "Edoxaban",
+     "Correct. Edoxaban shouldn't be used in atrial fibrillation in patients whose creatinine clearance is above 95 mL/min, because of an increased risk of stroke. Kidney function that is too good is its unusual contraindication."
+    ],
+    [
+     "Apixaban",
+     "Apixaban carries no creatinine clearance ceiling; its distinguishing concern is drug interactions through P-glycoprotein and cytochrome P450 3A4. Edoxaban is the one avoided when clearance exceeds 95 mL/min.",
+     "adjacent fact"
+    ],
+    [
+     "Rivaroxaban",
+     "Rivaroxaban is renally excreted with no specific dosage adjustment and no ceiling on kidney function. Edoxaban is avoided in atrial fibrillation with creatinine clearance above 95 mL/min.",
+     "adjacent fact"
+    ],
+    [
+     "Dabigatran",
+     "Dabigatran is renally excreted and adjusted for poor kidney function, not avoided for good function. Edoxaban is avoided above 95 mL/min because of a higher stroke risk.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 58"
+  },
+  {
+   "topic": "Andexanet alfa",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "Andexanet alfa was designed to reverse bleeding caused by which drugs?",
+   "opts": [
+    [
+     "Apixaban and rivaroxaban",
+     "Correct. Andexanet alfa, a modified factor Xa, was designed to reverse bleeding due to apixaban and rivaroxaban; it is only theoretically expected to work for edoxaban. It carries a boxed warning for secondary thrombosis."
+    ],
+    [
+     "Dabigatran and argatroban",
+     "Dabigatran and argatroban inhibit thrombin directly, so a factor Xa decoy does not reverse them; dabigatran's reversal agent is idarucizumab. Andexanet alfa targets apixaban and rivaroxaban.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Warfarin and heparin",
+     "Warfarin is reversed with vitamin K1 and fresh frozen plasma, and heparin with protamine sulfate. Andexanet alfa was designed for apixaban and rivaroxaban. Neither acts by blocking factor Xa directly, so a factor Xa decoy would not reverse them.",
+     "adjacent fact"
+    ],
+    [
+     "Clopidogrel and aspirin",
+     "Clopidogrel and aspirin are antiplatelet drugs, not factor Xa inhibitors. Andexanet alfa was designed to reverse apixaban and rivaroxaban. They act on the platelet P2Y12 receptor and cyclooxygenase, which a factor Xa decoy cannot reach.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 59"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Summarize side effects and toxic manifestations of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Why should edoxaban not be used for atrial fibrillation in a patient with very good kidney function?",
+   "opts": [
+    [
+     "Bleeding risk increases",
+     "Bleeding is the shared adverse effect of every factor Xa inhibitor, not the reason edoxaban is avoided with good kidney function. The listed reason is an increased risk of stroke.",
+     "reversed direction or value"
+    ],
+    [
+     "Stroke risk increases",
+     "Correct. In atrial fibrillation with a creatinine clearance above 95 mL/min, edoxaban carries an increased risk of stroke, so it shouldn't be used. This is the point that sets it apart from the other factor Xa inhibitors."
+    ],
+    [
+     "Its reversal agent fails",
+     "Reversal is not the issue: prothrombin complex concentrate is listed for edoxaban bleeding. Edoxaban is avoided above a creatinine clearance of 95 mL/min because stroke risk increases.",
+     "adjacent fact"
+    ],
+    [
+     "It accumulates to toxic levels",
+     "Accumulation is a problem of poor kidney function, the opposite situation. With very good function, edoxaban is avoided because the stroke risk increases. For moderate impairment the edoxaban dose is reduced rather than the drug avoided.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 58"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "In which situation is idarucizumab indicated for a patient taking dabigatran?",
+   "opts": [
+    [
+     "Before every dental cleaning",
+     "Routine minor procedures are not listed; idarucizumab is for rapid reversal before emergency surgery or in uncontrolled bleeding, and clotting risk rises once it is given.",
+     "wrong stage or severity"
+    ],
+    [
+     "Emergency surgery",
+     "Correct. Idarucizumab is indicated for rapid reversal of anticoagulation in dabigatran-treated patients who need emergency surgery or who have uncontrolled bleeding. Because clotting risk rises once it is given, it is kept for those urgent situations only."
+    ],
+    [
+     "A routine level check",
+     "Dabigatran needs no routine monitoring, and idarucizumab is not part of any check. It is given for emergency surgery or uncontrolled bleeding. Giving it needlessly would only raise the patient's clotting risk.",
+     "common lay belief"
+    ],
+    [
+     "Stopping long-term therapy",
+     "Ending long-term therapy does not call for an antidote. Idarucizumab is reserved for rapid reversal before emergency surgery or in uncontrolled bleeding. Once given, it raises clotting risk, so it is never used just to finish a course.",
+     "wrong stage or severity"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 55"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with hematologic drugs",
+   "slot": "interaction",
+   "q": "Which oral factor Xa inhibitor is a P-glycoprotein substrate metabolized mainly by cytochrome P450 3A4 (CYP3A4), making drug interactions a particular concern?",
+   "opts": [
+    [
+     "Rivaroxaban",
+     "Rivaroxaban is listed as renally excreted with no specific dosage adjustment. The factor Xa inhibitor listed as a P-glycoprotein substrate and cytochrome P450 3A4 (CYP3A4) substrate is apixaban.",
+     "adjacent fact"
+    ],
+    [
+     "Edoxaban",
+     "Edoxaban's distinguishing point is that it should not be used in atrial fibrillation when creatinine clearance is above 95 mL/min. The P-glycoprotein and cytochrome P450 3A4 (CYP3A4) substrate is apixaban.",
+     "adjacent fact"
+    ],
+    [
+     "Dabigatran",
+     "Dabigatran is a direct thrombin inhibitor, not a factor Xa inhibitor, and is renally excreted and dialyzable. Apixaban is the P-glycoprotein and cytochrome P450 3A4 (CYP3A4) substrate.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Apixaban",
+     "Correct. Apixaban is a P-glycoprotein substrate metabolized mainly by cytochrome P450 3A4 (CYP3A4), so drugs that affect those pathways can raise its level and the bleeding risk. That interaction profile sets it apart within the group."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 57"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "How do rivaroxaban, apixaban and edoxaban produce their anticoagulant effect?",
+   "opts": [
+    [
+     "They inhibit thrombin directly",
+     "Direct thrombin inhibition is dabigatran's mechanism among the oral agents, and lepirudin's, bivalirudin's and argatroban's among the parenteral ones. These three inhibit factor Xa.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They antagonize vitamin K",
+     "Vitamin K antagonism is warfarin's mechanism, cutting the synthesis of factors II, VII, IX and X. These three inhibit factor Xa directly. That is why warfarin needs the international normalized ratio while these three need no routine monitoring.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They inhibit factor Xa directly",
+     "Correct. Rivaroxaban, apixaban and edoxaban are oral factor Xa inhibitors. They need no antithrombin and no routine monitoring, and their bleeding can be reversed with prothrombin complex concentrate (PCC)."
+    ],
+    [
+     "They activate antithrombin III",
+     "Activating antithrombin is how heparin and fondaparinux work, and both are injected. The oral agents rivaroxaban, apixaban and edoxaban inhibit factor Xa directly.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 56, 57, 58"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Besides bleeding, which adverse effect is listed for rivaroxaban, apixaban and edoxaban?",
+   "opts": [
+    [
+     "High blood pressure",
+     "Hypertension is listed for prasugrel and for the erythropoiesis stimulating agents. The factor Xa inhibitors list gastrointestinal upset besides bleeding. Bleeding and gastrointestinal upset are the shared listing for rivaroxaban, apixaban and edoxaban.",
+     "adjacent fact"
+    ],
+    [
+     "Shortness of breath",
+     "Dyspnea is a listed adverse effect of ticagrelor, the adenosine diphosphate receptor blocker. The oral factor Xa inhibitors list gastrointestinal upset besides bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Slow heart rate",
+     "Bradycardia is listed for tirofiban, a glycoprotein IIb/IIIa blocker. The oral factor Xa inhibitors list gastrointestinal upset besides bleeding. Tirofiban is an intravenous infusion given with heparin; the oral Xa inhibitors carry no heart-rate effect in their listing.",
+     "adjacent fact"
+    ],
+    [
+     "Gastrointestinal upset",
+     "Correct. Each oral factor Xa inhibitor lists bleeding, reversible with prothrombin complex concentrate, and gastrointestinal upset. Dabigatran's comparable listing is gastritis and dyspepsia. None of them needs routine monitoring."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 56, 57, 58"
+  }
+ ],
+ "hmdoac2": [
+  {
+   "topic": "Andexanet alfa",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "What is andexanet alfa?",
+   "opts": [
+    [
+     "An antibody against dabigatran",
+     "A monoclonal antibody against dabigatran is idarucizumab. Andexanet alfa is a modified factor Xa that reverses apixaban and rivaroxaban. Idarucizumab neutralizes the drug itself; andexanet alfa acts as a factor Xa stand-in that the inhibitors bind.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A plasma product of clotting factors",
+     "Ready-made clotting factors come in fresh frozen plasma (for serious warfarin bleeding) and prothrombin complex concentrate. Andexanet alfa is a modified version of factor Xa.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A protein that binds heparin",
+     "A protein that binds heparin is protamine sulfate, the heparin reversal agent. Andexanet alfa is a modified version of factor Xa that reverses apixaban and rivaroxaban.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A modified version of factor Xa",
+     "Correct. Andexanet alfa is a modified version of factor Xa, designed to reverse bleeding due to apixaban and rivaroxaban by giving those drugs a decoy to bind. It carries a boxed warning for secondary thrombosis."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 59"
+  },
+  {
+   "topic": "Why move beyond warfarin",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Which drawback of warfarin therapy do the newer oral anticoagulants avoid?",
+   "opts": [
+    [
+     "Oral dosing",
+     "Oral dosing is not a drawback, and the newer agents are oral too: dabigatran, rivaroxaban, apixaban and edoxaban are all taken by mouth. What they avoid is warfarin's need for frequent monitoring.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Any risk of bleeding",
+     "Bleeding remains the main adverse effect of every newer oral anticoagulant, which is why each has a reversal agent. What they avoid is warfarin's frequent monitoring.",
+     "common lay belief"
+    ],
+    [
+     "Frequent monitoring",
+     "Correct. Warfarin therapy is listed as highly diet dependent, needing frequent monitoring and carrying multiple drug interactions. Dabigatran, rivaroxaban, apixaban and edoxaban need no routine monitoring; warfarin's listed advantage is that it is easily reversible."
+    ],
+    [
+     "Need for a reversal agent",
+     "The newer agents still need reversal agents: idarucizumab for dabigatran, prothrombin complex concentrate or andexanet alfa for the factor Xa inhibitors. Their real advantage over warfarin is no routine monitoring.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 53, 54, 56, 59"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "Which laboratory follow-up does rivaroxaban need?",
+   "opts": [
+    [
+     "International normalized ratio",
+     "The international normalized ratio is how warfarin is monitored, and frequent monitoring is one of warfarin's drawbacks. Rivaroxaban needs no routine monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "Activated partial thromboplastin time",
+     "The activated partial thromboplastin time follows unfractionated heparin and the parenteral direct thrombin inhibitors. Rivaroxaban needs no routine monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "No routine monitoring",
+     "Correct. Like apixaban, edoxaban and dabigatran, rivaroxaban needs no routine monitoring, unlike warfarin (international normalized ratio) or unfractionated heparin (activated partial thromboplastin time)."
+    ],
+    [
+     "Anti-factor Xa assay",
+     "The anti-factor Xa assay is used for low molecular weight heparin in renal failure or at extremes of weight. Rivaroxaban, though it blocks factor Xa, needs no routine monitoring.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 56"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "monitoring",
+   "q": "Which property is listed for dabigatran?",
+   "opts": [
+    [
+     "It is metabolized by cytochrome P450 3A4",
+     "Metabolism by cytochrome P450 3A4 (CYP3A4) is a property of apixaban, which is also a P-glycoprotein substrate. Dabigatran is listed as renally excreted and dialyzable, and it requires dose adjustment for creatinine clearance.",
+     "adjacent fact"
+    ],
+    [
+     "It is monitored by the international normalized ratio",
+     "The international normalized ratio (INR) is how warfarin is monitored. Dabigatran needs no routine monitoring, and it is listed as renally excreted and dialyzable. Frequent monitoring is one of the listed drawbacks of warfarin therapy.",
+     "adjacent fact"
+    ],
+    [
+     "It is cleared by the liver",
+     "Hepatic clearance belongs to argatroban among the direct thrombin inhibitors. Dabigatran is listed as renally excreted and dialyzable. The parenteral direct thrombin inhibitors differ: lepirudin and bivalirudin are renally excreted, argatroban hepatically.",
+     "reversed direction or value"
+    ],
+    [
+     "It is removed by dialysis",
+     "Correct. Dabigatran is listed as renally excreted and dialyzable, and it requires dose adjustment for creatinine clearance. It is an oral direct thrombin inhibitor that needs no routine monitoring, and its bleeding is reversed with idarucizumab."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 54, 43"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "physiology",
+   "q": "How is rivaroxaban handled by the body?",
+   "opts": [
+    [
+     "Hepatic excretion, used in renal failure",
+     "Hepatic excretion is listed for argatroban, a direct thrombin inhibitor used in heparin-induced thrombocytopenia, not for rivaroxaban. Rivaroxaban is renally excreted, with no specific dosage adjustment listed.",
+     "adjacent fact"
+    ],
+    [
+     "Renal excretion, no specific dose adjustment",
+     "Correct. Rivaroxaban is renally excreted, but no specific dosage adjustment is listed for it. Dabigatran, also renally excreted, is dialyzable and does need adjustment for creatinine clearance. Apixaban is the one metabolized mainly by cytochrome P450 3A4."
+    ],
+    [
+     "Renal excretion, removed by dialysis",
+     "Being renally excreted and dialyzable is listed for dabigatran. Rivaroxaban is renally excreted with no specific dosage adjustment listed. Dabigatran is also the one that needs adjustment for creatinine clearance; rivaroxaban needs none listed.",
+     "adjacent fact"
+    ],
+    [
+     "P-glycoprotein and cytochrome P450 3A4 metabolism",
+     "Being a P-glycoprotein substrate metabolized mainly by cytochrome P450 3A4 (CYP3A4) is what sets apixaban apart. Rivaroxaban is renally excreted, with no specific dosage adjustment listed.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 56, 54, 57, 43"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Which adverse reaction is listed for idarucizumab?",
+   "opts": [
+    [
+     "Anaphylaxis",
+     "Correct. Anaphylaxis is listed among idarucizumab's adverse reactions, with hypokalemia, delirium and constipation. Idarucizumab is a monoclonal antibody against dabigatran, indicated for rapid reversal of its anticoagulation for emergency surgery or uncontrolled bleeding."
+    ],
+    [
+     "Hyperkalemia",
+     "The potassium problem listed for idarucizumab is the opposite, hypokalemia, not hyperkalemia. Its listed reactions are anaphylaxis, hypokalemia, delirium and constipation, and coagulation risk increases once it is given.",
+     "reversed direction or value"
+    ],
+    [
+     "Skin necrosis",
+     "Skin necrosis belongs to warfarin in protein C or S deficiency. Idarucizumab's listed reactions are anaphylaxis, hypokalemia, delirium and constipation; it is a monoclonal antibody targeted against dabigatran.",
+     "adjacent fact"
+    ],
+    [
+     "Hemorrhagic cystitis",
+     "Hemorrhagic cystitis is a toxicity of the chemotherapy metabolite acrolein, not of a reversal agent. Idarucizumab's listed reactions are anaphylaxis, hypokalemia, delirium and constipation.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 55"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which set of uses is listed for each of rivaroxaban, apixaban and edoxaban?",
+   "opts": [
+    [
+     "Heparin-induced thrombocytopenia, angioplasty, acute coronary events",
+     "Heparin-induced thrombocytopenia belongs to lepirudin and argatroban, and angioplasty and acute coronary events to bivalirudin and the glycoprotein IIb/IIIa blockers. The oral Xa inhibitors list deep vein thrombosis, pulmonary embolism and atrial fibrillation.",
+     "adjacent fact"
+    ],
+    [
+     "Deep vein thrombosis, pulmonary embolism, atrial fibrillation",
+     "Correct. Each oral factor Xa inhibitor lists deep vein thrombosis, atrial fibrillation and pulmonary embolism, the same uses as dabigatran. None needs routine monitoring. Their bleeding is reversed with prothrombin complex concentrate or andexanet alfa."
+    ],
+    [
+     "Stroke, myocardial infarction, peripheral artery disease",
+     "Preventing stroke, myocardial infarction and peripheral artery disease are the listed indications of the adenosine diphosphate receptor blockers. The oral Xa inhibitors list deep vein thrombosis, pulmonary embolism and atrial fibrillation.",
+     "adjacent fact"
+    ],
+    [
+     "Knee replacement, hip replacement, renal failure",
+     "Knee and hip replacement are listed for fondaparinux, which is not used in renal failure. The oral factor Xa inhibitors list deep vein thrombosis, pulmonary embolism and atrial fibrillation.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 56, 57, 58"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Besides bleeding, which adverse reaction is listed for dabigatran?",
+   "opts": [
+    [
+     "Increased uric acid",
+     "Increased uric acid is a listed adverse effect of ticagrelor, the adenosine diphosphate receptor blocker. Dabigatran's non-bleeding reaction is gastritis and dyspepsia.",
+     "adjacent fact"
+    ],
+    [
+     "Gastritis and dyspepsia",
+     "Correct. Dabigatran's listed adverse reactions are bleeding (reversed with idarucizumab) and gastritis and dyspepsia. The factor Xa inhibitors list bleeding and gastrointestinal upset. Dabigatran is also renally excreted and dialyzable."
+    ],
+    [
+     "Skin necrosis",
+     "Skin necrosis is a warfarin toxicity in protein C or S deficiency. Dabigatran's listed non-bleeding reaction is gastritis and dyspepsia. Dabigatran acts on thrombin directly rather than through vitamin K, so the protein C problem behind warfarin necrosis does not arise.",
+     "adjacent fact"
+    ],
+    [
+     "Thrombocytopenia",
+     "Thrombocytopenia is listed for heparin (heparin-induced thrombocytopenia) and the glycoprotein IIb/IIIa blockers. Dabigatran lists gastritis and dyspepsia besides bleeding.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 54"
+  },
+  {
+   "topic": "Andexanet alfa",
+   "io": "Summarize side effects and toxic manifestations of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "What is the boxed warning for andexanet alfa?",
+   "opts": [
+    [
+     "Secondary thrombosis",
+     "Correct. Andexanet alfa carries a boxed warning for secondary thrombosis: myocardial infarction, ischemic stroke, venous thromboembolism and death. Once the factor Xa inhibitor is reversed, the patient is left unprotected."
+    ],
+    [
+     "Uncontrolled bleeding",
+     "Andexanet alfa is given to stop bleeding on apixaban or rivaroxaban, so bleeding is not its warning. Its boxed warning is the opposite problem, secondary thrombosis.",
+     "reversed direction or value"
+    ],
+    [
+     "Increased cancer risk",
+     "An increased risk of some cancers is in the boxed warning of the erythropoiesis stimulating agents. Andexanet alfa's boxed warning is secondary thrombosis. That secondary thrombosis covers myocardial infarction, ischemic stroke, venous thromboembolism and death.",
+     "adjacent fact"
+    ],
+    [
+     "Heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia is a heparin toxicity driven by antibodies to heparin and platelet factor 4. Andexanet alfa's boxed warning is secondary thrombosis.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 59"
+  },
+  {
+   "topic": "Factor Xa inhibitors",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "A patient on rivaroxaban is bleeding. Which product is listed to reverse it?",
+   "opts": [
+    [
+     "Idarucizumab (Praxbind)",
+     "Idarucizumab is a monoclonal antibody against dabigatran and reverses only dabigatran. Rivaroxaban bleeding is reversed with prothrombin complex concentrate or andexanet alfa.",
+     "adjacent fact"
+    ],
+    [
+     "Protamine sulfate injection",
+     "Protamine sulfate binds heparin and reverses unfractionated heparin. Rivaroxaban, an oral factor Xa inhibitor, is reversed with prothrombin complex concentrate.",
+     "adjacent fact"
+    ],
+    [
+     "Prothrombin complex concentrate",
+     "Correct. Bleeding on rivaroxaban, apixaban or edoxaban can be reversed with prothrombin complex concentrate (PCC); andexanet alfa was later designed specifically for apixaban and rivaroxaban. Its boxed warning is secondary thrombosis."
+    ],
+    [
+     "Vitamin K1 (phytonadione)",
+     "Vitamin K1 reverses warfarin by letting the liver make new vitamin K-dependent factors; rivaroxaban blocks factor Xa directly, so vitamin K does not undo it. Its bleeding is reversed with prothrombin complex concentrate.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 56"
+  },
+  {
+   "topic": "Dabigatran and idarucizumab",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which use is listed for dabigatran?",
+   "opts": [
+    [
+     "Heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia is treated with the parenteral direct thrombin inhibitors lepirudin and argatroban, or danaparoid. Dabigatran's listed uses are deep vein thrombosis, pulmonary embolism and atrial fibrillation.",
+     "adjacent fact"
+    ],
+    [
+     "Anemia of chronic kidney disease",
+     "Anemia of chronic kidney disease is treated with erythropoiesis stimulating agents and iron. Dabigatran is an anticoagulant listed for atrial fibrillation, deep vein thrombosis and pulmonary embolism.",
+     "adjacent fact"
+    ],
+    [
+     "Prevention of restenosis after angioplasty",
+     "Preventing restenosis after angioplasty is listed for abciximab, given with aspirin and heparin. Dabigatran's uses are atrial fibrillation, deep vein thrombosis and pulmonary embolism.",
+     "adjacent fact"
+    ],
+    [
+     "Atrial fibrillation",
+     "Correct. Dabigatran's listed uses are deep vein thrombosis, pulmonary embolism and atrial fibrillation, the same three uses listed for the oral factor Xa inhibitors. It needs no routine monitoring. Its bleeding is reversed with idarucizumab."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 54, 26, 56, 37, 61"
+  }
+ ]
+}

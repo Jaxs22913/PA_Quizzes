@@ -1,0 +1,818 @@
+{
+ "hmwarf1": [
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "Summarize side effects and toxic manifestations of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Why can a patient be hypercoagulable during the first 24 to 48 hours of warfarin therapy?",
+   "opts": [
+    [
+     "Factor II is depleted first",
+     "Factor II (prothrombin) has the longest half-life of the group, 60 hours or more, so it falls last, not first. The early problem is that protein C, an anticoagulant, runs out within hours.",
+     "reversed direction or value"
+    ],
+    [
+     "Warfarin activates platelets",
+     "Activating platelets through antibodies to heparin and platelet factor 4 is heparin-induced thrombocytopenia, a heparin problem. Warfarin's early clotting risk is the rapid loss of protein C.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Vitamin K levels rise in reaction",
+     "Warfarin works by blocking vitamin K recycling, and nothing makes vitamin K rise in response. The early hypercoagulable state comes from protein C, with its short half-life, being depleted first.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Protein C is depleted first",
+     "Correct. Protein C, a natural anticoagulant, has a short half-life (4-6 hours, like factor VII), so warfarin removes it before the longer-lived clotting factors such as factor II fall. That gap is the early hypercoagulable state."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 47"
+  },
+  {
+   "topic": "Warfarin toxicity and reversal",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "What is the most important thing to teach a patient starting warfarin about its toxicity?",
+   "opts": [
+    [
+     "Expect orange urine and tears",
+     "Orange discoloration of tears, sweat and urine belongs to rifampin, not warfarin. The teaching point for warfarin is recognizing the signs and symptoms of bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Recognize the signs of bleeding",
+     "Correct. Bleeding is warfarin's main toxicity, and the patient should know its signs and symptoms. It occurs in fewer than 5 percent of patients in range, but the risk climbs sharply as the international normalized ratio (INR) rises."
+    ],
+    [
+     "Stop the drug if the gums swell",
+     "Gum swelling is not a listed warfarin effect, and stopping on one's own risks clots. What the patient must know are the signs and symptoms of bleeding. Bleeding occurs in fewer than 5 percent of patients in range but rises sharply above an international normalized ratio of 4, so recognizing it early matters most.",
+     "common lay belief"
+    ],
+    [
+     "Avoid eating vegetables",
+     "Vitamin K-rich vegetables lower warfarin's effect, but the point is a steady intake, not cutting vegetables out. The key safety teaching is to recognize bleeding.",
+     "common lay belief"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 52, 49"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with hematologic drugs",
+   "slot": "interaction",
+   "q": "A patient stable on warfarin starts a drug that inhibits cytochrome P450 2C9 (CYP2C9). What happens to the warfarin effect?",
+   "opts": [
+    [
+     "It decreases",
+     "A decrease follows things that add vitamin K or speed warfarin's uptake and metabolism, such as green leafy vegetables. Blocking cytochrome P450 2C9 (CYP2C9) slows S-warfarin's metabolism, so the effect rises.",
+     "reversed direction or value"
+    ],
+    [
+     "It increases",
+     "Correct. S-warfarin, the more potent enantiomer, is metabolized by cytochrome P450 2C9 (CYP2C9). An inhibitor slows its clearance, so CYP2C9 inhibition is listed among the interactions that increase warfarin's action."
+    ],
+    [
+     "It is unchanged",
+     "cytochrome P450 2C9 (CYP2C9) is the main route for S-warfarin, the enantiomer carrying most of the activity, so inhibiting it cannot be neutral. The warfarin effect increases.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "It reverses after two days",
+     "Nothing in a cytochrome P450 2C9 (CYP2C9) inhibitor makes the effect flip after a set time. As long as the inhibitor is taken, S-warfarin builds up and the warfarin effect stays increased.",
+     "common lay belief"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 49, 48"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "The parenteral direct thrombin inhibitors are based on hirudin. Where does hirudin come from?",
+   "opts": [
+    [
+     "Pig intestinal mucosa",
+     "Porcine intestinal mucosa (or bovine lung) is the source of unfractionated heparin, which works through antithrombin. Hirudin, the model for the direct thrombin inhibitors, comes from the salivary glands of the medicinal leech.",
+     "adjacent fact"
+    ],
+    [
+     "Spoiled sweet clover",
+     "Spoiled sweet clover silage held dicoumarol, the agent behind a hemorrhagic disorder in cattle that led to warfarin. Hirudin, the basis of the direct thrombin inhibitors, comes from the medicinal leech's salivary glands.",
+     "adjacent fact"
+    ],
+    [
+     "Lung mast cells",
+     "Mast cells are where heparin is found in the body, as a glycosaminoglycan. Hirudin comes from the salivary glands of the medicinal leech and blocks thrombin directly, without antithrombin.",
+     "adjacent fact"
+    ],
+    [
+     "The medicinal leech",
+     "Correct. Lepirudin, bivalirudin and argatroban are based on hirudin, a natural product from the salivary glands of the medicinal leech that inhibits thrombin directly. Nothing about them needs antithrombin, which is what separates them from heparin."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 43"
+  },
+  {
+   "topic": "Warfarin toxicity and reversal",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "A patient on warfarin has an international normalized ratio above 5 and no serious bleeding. What is given?",
+   "opts": [
+    [
+     "Phytonadione",
+     "Correct. Above an international normalized ratio (INR) of 5, vitamin K1 (phytonadione) is given by mouth, intravenously or subcutaneously while warfarin is held. It is not an instant fix: it lets the liver make new clotting factors."
+    ],
+    [
+     "Protamine sulfate",
+     "Protamine sulfate binds and reverses heparin; it has no effect on warfarin. An international normalized ratio (INR) above 5 on warfarin is treated with vitamin K1 (phytonadione).",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Idarucizumab",
+     "Idarucizumab is a monoclonal antibody against dabigatran, used for its reversal before emergency surgery or in uncontrolled bleeding. Warfarin's antidote is vitamin K1.",
+     "adjacent fact"
+    ],
+    [
+     "Andexanet alfa",
+     "Andexanet alfa is a modified factor Xa designed to reverse apixaban and rivaroxaban, with a boxed warning for thrombosis. Warfarin is reversed with vitamin K1 (phytonadione).",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 52"
+  },
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "Why does starting warfarin do nothing to a clot that is forming right now?",
+   "opts": [
+    [
+     "It has no effect on factors already made",
+     "Correct. Warfarin lowers the synthesis of vitamin K-dependent factors but has no effect on existing carboxylated factors. Until those are used up its onset is delayed, so an active clot needs a drug that works immediately, such as heparin."
+    ],
+    [
+     "It is poorly absorbed from the gut",
+     "Warfarin is given orally with 100 percent absorption, so absorption is not the problem. The delay comes from its having no effect on clotting factors that were already made.",
+     "reversed direction or value"
+    ],
+    [
+     "It needs activation by the kidneys",
+     "Warfarin is metabolized in the liver and is not activated by the kidneys. Its slow start is because it only lowers the production of new factors and leaves the already carboxylated ones working.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It is cleared within a few hours",
+     "Warfarin's half-life is long, about 36 hours, with steady state in 3 to 5 days, so it does not wear off quickly. Its delay is that factors already carboxylated keep working until they run out.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slides 46, 48"
+  },
+  {
+   "topic": "Warfarin monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "Which laboratory value is used to monitor warfarin therapy?",
+   "opts": [
+    [
+     "International normalized ratio",
+     "Correct. Warfarin is monitored with the prothrombin time and the international normalized ratio (INR). The prothrombin time reflects factors II, VII and X, the vitamin K-dependent factors that warfarin lowers."
+    ],
+    [
+     "Activated partial thromboplastin time",
+     "The activated partial thromboplastin time is the test for unfractionated heparin and for lepirudin and argatroban. Warfarin is followed with the prothrombin time and the international normalized ratio (INR).",
+     "adjacent fact"
+    ],
+    [
+     "Anti-factor Xa assay",
+     "The anti-factor Xa assay is for low molecular weight heparin in renal failure or at extremes of weight. Warfarin is followed with the international normalized ratio.",
+     "adjacent fact"
+    ],
+    [
+     "Hemoglobin",
+     "Hemoglobin is the value used to monitor erythropoiesis stimulating agent therapy for anemia. Warfarin's effect on clotting is followed with the international normalized ratio.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 50"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "drug choice",
+   "q": "A patient with heparin-induced thrombocytopenia also has poor kidney function. Which direct thrombin inhibitor suits this patient, because it is excreted by the liver?",
+   "opts": [
+    [
+     "Lepirudin",
+     "Lepirudin is also used in heparin-induced thrombocytopenia, but it is renally excreted, so poor kidney function is the very situation that makes it the weaker choice. Argatroban is cleared by the liver instead.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Argatroban",
+     "Correct. Argatroban is used in heparin-induced thrombocytopenia and undergoes hepatic excretion, so poor renal function does not let it accumulate. Lepirudin, the other one used in heparin-induced thrombocytopenia, depends on renal excretion."
+    ],
+    [
+     "Bivalirudin",
+     "Bivalirudin is the direct thrombin inhibitor listed for coronary angioplasty, and it is renally excreted. For heparin-induced thrombocytopenia with poor kidney function, argatroban, which the liver excretes, fits.",
+     "adjacent fact"
+    ],
+    [
+     "Enoxaparin",
+     "Enoxaparin is a low molecular weight heparin: it can itself cause heparin-induced thrombocytopenia, which is why it is avoided until the thrombosis resolves, and its dose must be lowered in renal failure. Argatroban is the hepatic choice.",
+     "ruled out by a stated finding"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 43, 37"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "Heparin-induced thrombocytopenia is diagnosed and heparin is stopped. Which drug is listed to give in its place?",
+   "opts": [
+    [
+     "Enoxaparin",
+     "Enoxaparin is a low molecular weight heparin, which may itself cause heparin-induced thrombocytopenia; it is avoided until the thrombosis resolves. Lepirudin, argatroban or danaparoid replaces heparin.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Warfarin",
+     "Warfarin is to be avoided until the thrombosis resolves in heparin-induced thrombocytopenia, and it takes days to work. A drug such as lepirudin, which blocks thrombin directly, is given instead.",
+     "ruled out by a stated finding"
+    ],
+    [
+     "Lepirudin",
+     "Correct. When heparin-induced thrombocytopenia develops, heparin is discontinued immediately and lepirudin, argatroban or danaparoid is given. The antibodies to heparin and platelet factor 4 keep activating platelets, so the patient still needs anticoagulation."
+    ],
+    [
+     "Protamine sulfate",
+     "Protamine sulfate binds heparin and reverses heparin bleeding; it does nothing for the platelet-activating antibodies of heparin-induced thrombocytopenia. The patient needs an alternative anticoagulant such as lepirudin.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 37, 43"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "Why is warfarin contraindicated in pregnancy?",
+   "opts": [
+    [
+     "It is concentrated in breast milk",
+     "Warfarin is not present in breast milk. Its problem in pregnancy is that it crosses the placenta and causes birth defects. Unfractionated heparin also stays out of breast milk and, unlike warfarin, does not cross the placenta, which is why heparin is used in pregnancy.",
+     "reversed direction or value"
+    ],
+    [
+     "It cannot be monitored in pregnancy",
+     "The international normalized ratio can be measured in anyone. The reason to avoid warfarin in pregnancy is that it crosses the placenta and causes birth defects.",
+     "common lay belief"
+    ],
+    [
+     "It causes heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia comes from antibodies to heparin and platelet factor 4; warfarin does not cause it. Warfarin is avoided in pregnancy because it crosses the placenta.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It crosses the placenta and causes birth defects",
+     "Correct. Warfarin crosses the placenta, so it is contraindicated in pregnancy, and birth defects are listed among its toxicities. Heparin, by contrast, does not cross the placenta. Heparin is therefore the anticoagulant used when a pregnant patient needs one."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 48, 52"
+  },
+  {
+   "topic": "Warfarin monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "For most patients taking warfarin, what is the therapeutic international normalized ratio?",
+   "opts": [
+    [
+     "1-1.5",
+     "An international normalized ratio (INR) of 1 to 1.5 is below the therapeutic range, so the patient is under-anticoagulated. The therapeutic range for most patients is 2 to 3, with a higher target only for high-risk patients.",
+     "wrong stage or severity"
+    ],
+    [
+     "1.5-2",
+     "An international normalized ratio (INR) of 1.5 to 2 is below the therapeutic range and leaves the patient under-anticoagulated. Most patients on warfarin aim for 2 to 3.",
+     "wrong stage or severity"
+    ],
+    [
+     "2-3",
+     "Correct. For the vast majority of patients the therapeutic international normalized ratio (INR) is 2 to 3. Higher-risk patients, such as those with mechanical heart valves or warfarin resistance, may be kept at a higher target."
+    ],
+    [
+     "4-5",
+     "An international normalized ratio (INR) above 4 raises the risk of intracranial hemorrhage, and above 5 vitamin K1 (phytonadione) is given. Most patients are kept at 2 to 3, with a higher target only for high-risk patients such as those with mechanical heart valves.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 50, 51"
+  },
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "protocol",
+   "q": "A high-risk patient is started on warfarin after a pulmonary embolism. How is the early hypercoagulable period covered?",
+   "opts": [
+    [
+     "Give vitamin K at the start",
+     "Vitamin K (phytonadione) reverses warfarin; it is given when the international normalized ratio (INR) climbs above 5 or with serious bleeding. Giving it at the start would only blunt warfarin. Heparin covers the early period instead.",
+     "reversed direction or value"
+    ],
+    [
+     "Double the warfarin dose",
+     "More warfarin does not speed the fall of the longer-lived clotting factors and would deepen the early protein C loss. The early period is covered by continuing heparin.",
+     "common lay belief"
+    ],
+    [
+     "Keep the heparin running",
+     "Correct. Because protein C is depleted in the first 24-48 hours and the antithrombotic effect takes 5-7 days, high-risk patients are covered with heparin while warfarin starts. Heparin works at once, so it bridges the gap."
+    ],
+    [
+     "Add aspirin for two days",
+     "Aspirin is an antiplatelet drug that inhibits thromboxane A2 for the platelet's life; it is not how the warfarin start is protected. High-risk patients are covered with heparin.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 47"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "interaction",
+   "q": "Some patients carry cytochrome P450 2C9 (CYP2C9) alleles that metabolize warfarin much less efficiently. What does that mean for them?",
+   "opts": [
+    [
+     "They are resistant to warfarin",
+     "Warfarin resistance is the opposite problem and is one reason a higher international normalized ratio (INR) target may be needed. Slow cytochrome P450 2C9 (CYP2C9) metabolism makes a patient more sensitive, not resistant.",
+     "reversed direction or value"
+    ],
+    [
+     "They are more sensitive to warfarin",
+     "Correct. cytochrome P450 2C9 (CYP2C9) alleles with much less efficient metabolism cause warfarin sensitivity: S-warfarin builds up, so these patients reach a given international normalized ratio (INR) on less drug and bleed more easily if that is missed."
+    ],
+    [
+     "They cannot absorb oral warfarin",
+     "Warfarin is absorbed completely when given by mouth; these alleles affect metabolism in the liver, not absorption. Slow metabolizers are more sensitive to warfarin.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They need heparin instead of warfarin",
+     "Nothing rules warfarin out for these patients; it simply has a stronger effect in them because S-warfarin is cleared slowly. They are warfarin-sensitive. Heparin replaces warfarin in pregnancy or alongside it during the early bridge, not because of cytochrome P450 2C9 alleles.",
+     "common lay belief"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 51"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with hematologic drugs",
+   "slot": "interaction",
+   "q": "Warfarin is about 99 percent bound to albumin. What happens when a second, highly protein-bound drug is added?",
+   "opts": [
+    [
+     "More free warfarin and more bleeding risk",
+     "Correct. Protein-binding interactions increase warfarin's action: a drug that competes for albumin frees more warfarin, and only free drug works. With warfarin so highly bound, a small shift is a large rise in active drug."
+    ],
+    [
+     "Less free warfarin and more clotting",
+     "Competition for albumin pushes warfarin OFF the protein, so free warfarin rises, not falls. Protein-binding interactions are listed among those that increase warfarin's action.",
+     "reversed direction or value"
+    ],
+    [
+     "No change, because warfarin is cleared by the kidney",
+     "Warfarin is metabolized in the liver, not cleared unchanged by the kidney, and binding matters a great deal. A displacing drug raises free warfarin and the bleeding risk.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Warfarin is pushed into breast milk",
+     "Warfarin is not present in breast milk, and displacement does not change that. What displacement does is raise the free, active warfarin in the blood, increasing its effect.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slides 48, 49"
+  }
+ ],
+ "hmwarf2": [
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "Which enzyme does warfarin inhibit?",
+   "opts": [
+    [
+     "Platelet cyclooxygenase-1",
+     "Cyclooxygenase-1 (COX-1) is the platelet enzyme aspirin acetylates irreversibly to stop thromboxane A2. Warfarin acts in the liver on vitamin K epoxide reductase instead.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Thrombin (factor IIa)",
+     "Thrombin is inhibited directly by the hirudin-based drugs, such as lepirudin, and by dabigatran, an oral direct thrombin inhibitor. Warfarin does not touch thrombin itself; it inhibits vitamin K epoxide reductase.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Vitamin K epoxide reductase",
+     "Correct. Warfarin is a vitamin K antagonist: it inhibits vitamin K epoxide reductase, so the liver runs short of the reduced vitamin K it needs to make factors II, VII, IX and X and proteins C and S. That is also why vitamin K1 (phytonadione) is its antidote."
+    ],
+    [
+     "Activated factor X (Xa)",
+     "Factor Xa is blocked directly by the oral factor Xa inhibitors, such as rivaroxaban. Warfarin instead lowers the production of factors II, VII, IX and X and proteins C and S by inhibiting vitamin K epoxide reductase.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 45, 15, 43, 54, 56"
+  },
+  {
+   "topic": "Warfarin toxicity and reversal",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "A patient on warfarin has serious bleeding. What is given?",
+   "opts": [
+    [
+     "Vitamin K by itself, then recheck",
+     "Vitamin K alone is the step for an international normalized ratio (INR) above 5 without serious bleeding; it acts slowly because new factors must be made. Serious bleeding needs fresh frozen plasma as well.",
+     "wrong stage or severity"
+    ],
+    [
+     "Fresh frozen plasma and vitamin K",
+     "Correct. Serious bleeding at any international normalized ratio (INR) is treated with fresh frozen plasma plus vitamin K. The plasma supplies ready-made clotting factors at once, while vitamin K lets the liver make new ones."
+    ],
+    [
+     "Protamine sulfate and vitamin K",
+     "Protamine sulfate binds heparin and reverses unfractionated heparin; it does nothing for warfarin, so pairing it with vitamin K leaves the bleeding unchecked. Serious warfarin bleeding is treated with fresh frozen plasma plus vitamin K.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Holding warfarin and waiting",
+     "Holding warfarin is part of every reversal, but with warfarin's long half-life it does nothing quickly. Serious bleeding needs fresh frozen plasma plus vitamin K.",
+     "wrong stage or severity"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 52"
+  },
+  {
+   "topic": "Warfarin toxicity and reversal",
+   "io": "Summarize side effects and toxic manifestations of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Which complication becomes more likely once the international normalized ratio rises above 4?",
+   "opts": [
+    [
+     "Intracranial hemorrhage",
+     "Correct. Above an international normalized ratio (INR) of 4 the risk of intracranial hemorrhage increases, and above 5 vitamin K1 is given. Within the 2 to 3.5 range, bleeding occurs in fewer than 5 percent of patients."
+    ],
+    [
+     "Heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia is caused by antibodies to heparin and platelet factor 4, 5 to 10 days into heparin therapy. The danger of a high international normalized ratio (INR) on warfarin is intracranial hemorrhage.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Skin necrosis",
+     "Warfarin skin necrosis is tied to protein C or protein S deficiency, not to a high international normalized ratio (INR). Above an INR of 4 the added risk is intracranial hemorrhage.",
+     "adjacent fact"
+    ],
+    [
+     "Paradoxical clotting",
+     "Clotting on warfarin is a problem of the first 24 to 48 hours, when protein C falls first. A high international normalized ratio (INR) means too much anticoagulation and a rising risk of intracranial hemorrhage.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 52"
+  },
+  {
+   "topic": "Warfarin toxicity and reversal",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "adverse effect",
+   "q": "In which patients can warfarin cause skin necrosis?",
+   "opts": [
+    [
+     "Those with renal failure",
+     "Renal failure matters for low molecular weight heparin, fondaparinux, lepirudin and dabigatran. Warfarin skin necrosis is tied to protein C or protein S deficiency.",
+     "adjacent fact"
+    ],
+    [
+     "Those with a mechanical heart valve",
+     "A mechanical heart valve is a reason for a higher international normalized ratio (INR) target, not a skin necrosis risk. Warfarin skin necrosis occurs in protein C or S deficiency.",
+     "adjacent fact"
+    ],
+    [
+     "Those who eat green leafy vegetables",
+     "Green leafy vegetables supply vitamin K and decrease warfarin's effect; they do not cause necrosis. Skin necrosis occurs in patients with protein C or S deficiency.",
+     "adjacent fact"
+    ],
+    [
+     "Those with protein C or S deficiency",
+     "Correct. Skin necrosis is a warfarin toxicity in patients with protein C or protein S deficiency. Protein C already falls first on warfarin, and a patient with too little to begin with is hit hardest."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 52"
+  },
+  {
+   "topic": "Warfarin monitoring",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "Why is warfarin followed with the international normalized ratio rather than the prothrombin time alone?",
+   "opts": [
+    [
+     "Prothrombin time misses factor VII",
+     "The prothrombin time does measure factor VII, along with factors II and X. The international normalized ratio (INR) is used because the prothrombin time varies from lab to lab and needs normalizing.",
+     "reversed direction or value"
+    ],
+    [
+     "The ratio measures warfarin levels",
+     "Warfarin levels are not measured; the international normalized ratio (INR) is calculated from the patient's prothrombin time against a reference. Its purpose is to correct the lab-to-lab variation in the prothrombin time.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "The ratio needs no blood sample",
+     "The international normalized ratio (INR) is calculated from a prothrombin time, which is a blood test. It is used because it normalizes the prothrombin time, which varies between labs.",
+     "common lay belief"
+    ],
+    [
+     "Prothrombin time varies from lab to lab",
+     "Correct. The prothrombin time is a measured value that varies from lab to lab, depending on the reagent. The international normalized ratio (INR) is calculated from it and normalizes for each reagent's International Sensitivity Index, so results compare everywhere."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 50"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which direct thrombin inhibitor is listed for use during coronary angioplasty?",
+   "opts": [
+    [
+     "Argatroban",
+     "Argatroban is listed for heparin-induced thrombocytopenia and is cleared by the liver. The direct thrombin inhibitor listed for coronary angioplasty is bivalirudin.",
+     "adjacent fact"
+    ],
+    [
+     "Bivalirudin",
+     "Correct. Bivalirudin is the intravenous, renally excreted direct thrombin inhibitor listed for coronary angioplasty. Lepirudin and argatroban are the two listed for heparin-induced thrombocytopenia instead."
+    ],
+    [
+     "Lepirudin",
+     "Lepirudin is listed for heparin-induced thrombocytopenia, monitored by the activated partial thromboplastin time and renally excreted. Bivalirudin is the one listed for coronary angioplasty.",
+     "adjacent fact"
+    ],
+    [
+     "Dabigatran",
+     "Dabigatran is a direct thrombin inhibitor too, but it is the oral one, used for deep vein thrombosis, pulmonary embolism and atrial fibrillation. Bivalirudin is the intravenous one listed for angioplasty.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 43, 54"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "How do lepirudin, bivalirudin and argatroban produce their anticoagulant effect?",
+   "opts": [
+    [
+     "They inhibit thrombin directly",
+     "Correct. These hirudin-based drugs inhibit thrombin (factor IIa) directly. Heparin, by contrast, only works by giving antithrombin III a platform to bind thrombin, so the direct inhibitors do not depend on antithrombin at all."
+    ],
+    [
+     "They activate antithrombin III",
+     "Making antithrombin III bind thrombin and factor Xa is how unfractionated heparin works, about 1000-fold faster. The hirudin-based drugs skip antithrombin and inhibit thrombin directly, which is why they replace heparin in heparin-induced thrombocytopenia.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They block vitamin K epoxide reductase",
+     "Blocking vitamin K epoxide reductase is warfarin's mechanism, which cuts the liver's production of factors II, VII, IX and X. The hirudin-based drugs act on thrombin itself, directly and immediately.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They block the platelet P2Y12 receptor",
+     "Blocking the P2Y12 adenosine diphosphate receptor is how clopidogrel, prasugrel and ticagrelor stop platelet activation. Lepirudin, bivalirudin and argatroban are anticoagulants that inhibit thrombin directly.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 43"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with hematologic drugs",
+   "slot": "interaction",
+   "q": "Why can a course of antibiotics increase the effect of warfarin?",
+   "opts": [
+    [
+     "More vitamin K absorbed from food",
+     "More vitamin K would decrease warfarin's effect, not increase it. Antibiotics increase the effect because they cut the gut bacteria that supply vitamin K. Extra vitamin K from green leafy vegetables is listed among the things that DECREASE warfarin's action; antibiotics push the other way.",
+     "reversed direction or value"
+    ],
+    [
+     "Faster warfarin metabolism",
+     "Faster metabolism would lower warfarin's effect. Antibiotics are listed among the interactions that increase it, through the loss of vitamin K-producing gut bacteria.",
+     "reversed direction or value"
+    ],
+    [
+     "Less gut bacterial vitamin K",
+     "Correct. Gut bacteria are an important source of vitamin K. Antibiotics reduce them, so less vitamin K is available to oppose warfarin, and its effect increases. Liver disease and old age are the other listed reasons warfarin's action increases."
+    ],
+    [
+     "More clotting factor made",
+     "More clotting factor synthesis would oppose warfarin. Antibiotics increase warfarin's action because the gut bacteria that make vitamin K are reduced. Agents that raise clotting factor synthesis are listed among those that decrease warfarin's action, the opposite of what antibiotics do.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 49"
+  },
+  {
+   "topic": "Warfarin monitoring",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "indication",
+   "q": "Which patient may need warfarin titrated to a higher than usual international normalized ratio?",
+   "opts": [
+    [
+     "One who is elderly",
+     "Elderly patients are listed among those in whom warfarin's action is increased and bleeds are more likely, so they are not pushed higher. Mechanical heart valves are the high-risk example.",
+     "reversed direction or value"
+    ],
+    [
+     "One with a mechanical heart valve",
+     "Correct. Higher international normalized ratio (INR) levels are used in high-risk patients, such as those with mechanical heart valves or warfarin resistance. Most other patients stay at the usual target of 2 to 3."
+    ],
+    [
+     "One with cytochrome P450 2C9 slow alleles",
+     "Slow cytochrome P450 2C9 (CYP2C9) alleles make a patient more sensitive to warfarin, so higher levels would be dangerous. Patients with mechanical heart valves are the ones kept higher.",
+     "reversed direction or value"
+    ],
+    [
+     "One with liver cirrhosis",
+     "Poor liver function means fewer clotting factors are made, which increases warfarin's action. Such a patient is at higher bleeding risk, not in need of a higher target; mechanical valves are.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slides 51, 49"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Describe absorption, distribution, metabolism, and excretion of hematologic drugs",
+   "slot": "physiology",
+   "q": "Warfarin is a racemic mixture. Which enantiomer carries most of the anticoagulant activity, and which enzyme metabolizes it?",
+   "opts": [
+    [
+     "R-warfarin, by cytochrome P450 2C9",
+     "R-warfarin is the weaker enantiomer and is metabolized by cytochrome P450 1A2 and 3A4 (CYP1A2 and CYP3A4). The potent S-enantiomer is the one cleared by cytochrome P450 2C9 (CYP2C9).",
+     "reversed direction or value"
+    ],
+    [
+     "S-warfarin, by cytochrome P450 3A4",
+     "Cytochrome P450 3A4 (CYP3A4) handles R-warfarin, together with cytochrome P450 1A2 (CYP1A2). The more potent S-warfarin goes through cytochrome P450 2C9 (CYP2C9).",
+     "adjacent fact"
+    ],
+    [
+     "R-warfarin, by cytochrome P450 1A2",
+     "R-warfarin is indeed handled by cytochrome P450 1A2 and 3A4, but it is the weaker enantiomer. S-warfarin, 2 to 5 times as active, is metabolized by cytochrome P450 2C9 (CYP2C9).",
+     "reversed direction or value"
+    ],
+    [
+     "S-warfarin, by cytochrome P450 2C9",
+     "Correct. The S-enantiomer has 2 to 5 times the anticoagulant activity of the R-enantiomer and is metabolized by cytochrome P450 2C9 (CYP2C9). That is why CYP2C9 inhibitors and CYP2C9 alleles change warfarin's effect so much."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 44, 48"
+  },
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "Which vitamin K-dependent clotting factor has the shortest half-life, and so falls first when warfarin is started?",
+   "opts": [
+    [
+     "Factor VII",
+     "Correct. Factor VII has a half-life of 4 to 6 hours, so it falls first (protein C, an anticoagulant, falls just as fast). Factor IX, factor X and especially factor II last much longer, which is why the full effect takes days."
+    ],
+    [
+     "Factor II",
+     "Factor II (prothrombin) has the longest half-life of the group, 60 hours or more, so it is the last to fall, which is why the antithrombotic effect takes 5 to 7 days. Factor VII falls first.",
+     "reversed direction or value"
+    ],
+    [
+     "Factor X",
+     "Factor X lasts 27 to 48 hours, well over factor VII's 4 to 6 hours. Factor VII is the vitamin K-dependent clotting factor that falls first on warfarin. Protein C falls as fast as factor VII, which is why the first 24 to 48 hours of warfarin can be hypercoagulable.",
+     "adjacent fact"
+    ],
+    [
+     "Factor IX",
+     "Factor IX lasts 21 to 30 hours, so it falls after factor VII, whose half-life is only 4 to 6 hours. Factor VII is the first to go. Factor VII's short half-life is why an anticoagulant effect begins within the first 24 hours of warfarin while the antithrombotic effect takes 5 to 7 days.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 47"
+  },
+  {
+   "topic": "Direct thrombin inhibitors",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "monitoring",
+   "q": "Which laboratory test is used to adjust lepirudin and argatroban therapy?",
+   "opts": [
+    [
+     "International normalized ratio",
+     "The international normalized ratio, calculated from the prothrombin time, is how warfarin is monitored. Lepirudin and argatroban are adjusted to a multiple of the normal activated partial thromboplastin time.",
+     "adjacent fact"
+    ],
+    [
+     "Anti-factor Xa assay",
+     "The anti-factor Xa assay is used for low molecular weight heparin in renal failure and at extremes of weight. Lepirudin and argatroban, which act on thrombin, are followed with the activated partial thromboplastin time.",
+     "adjacent fact"
+    ],
+    [
+     "Platelet count alone",
+     "A falling platelet count is how heparin-induced thrombocytopenia shows itself, but it does not measure anticoagulation. Lepirudin and argatroban doses are set against the activated partial thromboplastin time.",
+     "adjacent fact"
+    ],
+    [
+     "Activated partial thromboplastin time",
+     "Correct. Lepirudin and argatroban are both titrated to a multiple of the normal activated partial thromboplastin time (aPTT), the same test that follows unfractionated heparin. Warfarin is the drug followed with the international normalized ratio (INR)."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 43"
+  },
+  {
+   "topic": "Warfarin kinetics and interactions",
+   "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with hematologic drugs",
+   "slot": "interaction",
+   "q": "Which dietary change would decrease warfarin's effect?",
+   "opts": [
+    [
+     "Eating more white rice and pasta",
+     "Rice and pasta are not vitamin K sources and do not oppose warfarin. The foods that decrease its action are the vitamin K-rich green leafy vegetables, such as spinach and kale.",
+     "adjacent fact"
+    ],
+    [
+     "Cutting out canola and soybean oil",
+     "Canola and soybean oil are among the vitamin K sources, so cutting them out would, if anything, increase warfarin's effect. Adding green leafy vegetables decreases it.",
+     "reversed direction or value"
+    ],
+    [
+     "Eating much more spinach and kale",
+     "Correct. Green leafy vegetables such as spinach, kale, broccoli and collard greens are rich in vitamin K, which works against warfarin, so a sudden increase lowers the warfarin effect and the international normalized ratio (INR)."
+    ],
+    [
+     "Eating more citrus fruit",
+     "Citrus fruit is not a vitamin K source and is not among warfarin's food interactions. Green leafy vegetables are, because they supply vitamin K, and they decrease the warfarin effect.",
+     "common lay belief"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 49"
+  },
+  {
+   "topic": "Warfarin mechanism and onset",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "Which clotting factors need reduced vitamin K for their synthesis, and so fall on warfarin?",
+   "opts": [
+    [
+     "Factors V, VIII, XI and XIII",
+     "Factors V, VIII, XI and XIII are the ones dabigatran keeps thrombin from activating. The vitamin K-dependent group that warfarin lowers is factors II, VII, IX and X, with proteins C and S.",
+     "adjacent fact"
+    ],
+    [
+     "Factors II, VII, IX and X",
+     "Correct. Factors II, VII, IX and X, along with proteins C and S, are made in the liver and require reduced vitamin K. Warfarin starves that step, which is why it lowers several factors at once. Because the prothrombin time reflects factors II, VII and X, it is the test used to follow warfarin."
+    ],
+    [
+     "Factors VIII, IX, XI and XII",
+     "Factors VIII, IX, XI and XII belong to the intrinsic system of the cascade. Only some of them depend on vitamin K; the warfarin-sensitive group is factors II, VII, IX and X.",
+     "adjacent fact"
+    ],
+    [
+     "Factors I, V, VIII and XIII",
+     "Fibrinogen (factor I) and factors V, VIII and XIII do not need vitamin K. Warfarin lowers the vitamin K-dependent factors II, VII, IX and X and proteins C and S.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 45"
+  }
+ ]
+}
