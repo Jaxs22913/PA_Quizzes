@@ -1,0 +1,770 @@
+{
+ "label": "Version 3: drug names as every answer choice",
+ "mode": "FINAL (clean blind + audit only)",
+ "counts_per_lecture": {
+  "L9": 8,
+  "L10": 8,
+  "L11": 8,
+  "L12": 8,
+  "L13": 8
+ },
+ "positions": {
+  "A": 10,
+  "B": 10,
+  "C": 10,
+  "D": 10
+ },
+ "positions_per_lecture": {
+  "L9": "BADDCBCA",
+  "L10": "BCBDAACD",
+  "L11": "CDADBACB",
+  "L12": "DCBABADC",
+  "L13": "ABDADBCC"
+ },
+ "memorize_yourself": [
+  "Digoxin target level about 0.5 to 1 (L9 48:19, wood.json #33: 'I'm probably not going to quiz you specifically on the level ... it is very easy to get toxic'): a level, not asked here.",
+  "Amiodarone half-life about 40 days (26 to 107), the reason for loading doses (L10 36:42, #64): the loading-dose idea is asked, the dose is not.",
+  "Systemic corticosteroids: taper after more than 5 days (L11 1:22:13, #98 'Remember, if they're on it for more than five days, you have to taper'): the shipped item's key is a dosing instruction, so it is excluded by the no-dose rule.",
+  "Target INR 2 to 3 for most patients, 2.5 to 3.5 for higher-risk patients (L12 1:12:07, 'a number I definitely want you to commit to memory'): a lab target, not a dose; asked when its reviewed item passes the gate (see the report).",
+  "Unfractionated heparin activated partial thromboplastin time (aPTT) ratio 1.5 to 2.5 (L12, slide 37): a lab target; the lab-per-drug link is asked."
+ ],
+ "picks": [
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:40",
+   "fact": "hf-bb-mortality",
+   "shape": "drill",
+   "evidence": "wood #30",
+   "why": "Carvedilol.",
+   "wood_quotes": {
+    "30": "It’s only like three specific beta blockers: carvedilol, which is that third generation type, metoprolol succinate, the XL formulation, and then bisoprolol. These three in particular have been found to be associated with"
+   },
+   "review": "clean",
+   "hash": "c86b5df9f7723985",
+   "answer": "B",
+   "question": "Which of these beta blockers is one of the three that reduce mortality in heart failure?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:46",
+   "fact": "dig-xanthopsia",
+   "shape": "drill",
+   "evidence": "wood #35",
+   "why": "Digoxin.",
+   "wood_quotes": {
+    "35": "These can be clues that the patient has too much digoxin… xanthopsia; xanth as a prefix means yellow, so they get this yellow-greenish discoloration and they start to see halos around lights… that’s pathognomonic for dig"
+   },
+   "review": "clean",
+   "hash": "06920758b2f4eaa1",
+   "answer": "A",
+   "question": "Which heart failure drug causes xanthopsia, seeing yellow-green halos around lights?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:61",
+   "fact": "arni-acei",
+   "shape": "drill",
+   "evidence": "wood #44",
+   "why": "Sacubitril-valsartan.",
+   "wood_quotes": {
+    "44": "You would not want to use this with an ACE inhibitor, because this has the angiotensin receptor blocker instead; that’s why you may want to switch them out, with a washout period to avoid that overlap, which would includ"
+   },
+   "review": "clean",
+   "hash": "87456f236b8f750e",
+   "answer": "D",
+   "question": "Which drug must not be given with an angiotensin-converting enzyme inhibitor and needs a 36-hour washout when switching?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "thiazides:thiazides2:5",
+   "fact": "metolazone-low-crcl",
+   "shape": "drug choice",
+   "evidence": "wood #16, #17",
+   "why": "Metolazone.",
+   "wood_quotes": {
+    "16": "You can find the thiazides actually become ineffective when your creatinine clearance goes down too low. Once you get down below like 30 or 40 most thiazides stop working, with the exception of metolazone, which will sti",
+    "17": "Metolazone still retains efficacy even at really low creatinine clearances. He goes, metolazone could make a rock pee… that’s how I know it still retains efficacy, even because rocks don’t even have kidneys, and it makes"
+   },
+   "review": "clean",
+   "hash": "c2f7b84f192093fb",
+   "answer": "D",
+   "question": "Which diuretic keeps its effect at a low creatinine clearance?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:58",
+   "fact": "ivabradine-who",
+   "shape": "drill",
+   "evidence": "wood #42",
+   "why": "Ivabradine.",
+   "wood_quotes": {
+    "42": "This just reduces the heart rate, it doesn’t affect the contractility… this is for patients who are maxed out on beta blockers but they still have a normal sinus rhythm and heart rate above 70."
+   },
+   "review": "clean",
+   "hash": "4c2e7183514d0870",
+   "answer": "C",
+   "question": "Which drug is added in sinus rhythm with a heart rate above 70 when a patient is maxed out on beta blockers?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:15",
+   "fact": "loop-lithium",
+   "shape": "drill",
+   "evidence": "wood #10 (lithium not cleared)",
+   "why": "Lithium.",
+   "wood_quotes": {
+    "10": "NSAIDs… block our blood pressure response; with an aminoglycoside, which also causes ototoxicity, that could be potentiating; lithium will not be cleared as well, which can lead to toxicities; and with digoxin, arrhythmi"
+   },
+   "review": "clean",
+   "hash": "8326722b855b9ac0",
+   "answer": "B",
+   "question": "Which drug's clearance is decreased by loop diuretics, raising its toxicity?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "drill-L9:17",
+   "fact": "loop-ototox",
+   "shape": "drill",
+   "evidence": "wood #10",
+   "why": "Gentamicin.",
+   "wood_quotes": {
+    "10": "NSAIDs… block our blood pressure response; with an aminoglycoside, which also causes ototoxicity, that could be potentiating; lithium will not be cleared as well, which can lead to toxicities; and with digoxin, arrhythmi"
+   },
+   "review": "clean",
+   "hash": "bd8fe06589eff494",
+   "answer": "C",
+   "question": "Which drug has its ototoxicity potentiated by loop diuretics?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "vig-L9:set2:12",
+   "fact": "loop-hypercalcemia",
+   "shape": "indication vignette",
+   "evidence": "wood #7",
+   "why": "Furosemide.",
+   "wood_quotes": {
+    "7": "Anytime we need to get fluid off of the patient, loops are great. We use it for pulmonary edema, nephrotic syndrome, cirrhosis, hypercalcemia… heart failure, renal failure. You can use it in hypertension; it’s not going "
+   },
+   "review": "clean",
+   "hash": "a8876763d01797e8",
+   "answer": "A",
+   "question": "A 61-year-old woman with metastatic breast cancer has symptomatic hypercalcemia and is being given intravenous saline. Which diuretic is added to increase her calcium excretion?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:5",
+   "fact": "quinidine-cinchonism",
+   "shape": "drill",
+   "evidence": "wood #52",
+   "why": "Quinidine.",
+   "wood_quotes": {
+    "52": "Quinidine and quinine actually come from the cinchona tree, and so there’s this triad of symptoms that you get… it’s called cinchonism, and that includes tinnitus, dizziness, and blurred vision. So that’s linked to this "
+   },
+   "review": "clean",
+   "hash": "0b0deb99eac9504c",
+   "answer": "B",
+   "question": "Which antiarrhythmic causes cinchonism: tinnitus, dizziness and blurred vision?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:11",
+   "fact": "procainamide-lupus",
+   "shape": "drill",
+   "evidence": "wood #54",
+   "why": "Procainamide.",
+   "wood_quotes": {
+    "54": "Anytime you see acetylation, know it’s probably going to be linked back to this lupus-like syndrome. That’s kind of a big, very notable sort of side effect associated with that."
+   },
+   "review": "clean",
+   "hash": "27ae2e94f674e503",
+   "answer": "C",
+   "question": "Which antiarrhythmic causes a lupus-like syndrome, more often in slow acetylators?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:33",
+   "fact": "bb-asthma",
+   "shape": "drill",
+   "evidence": "wood #59, #60",
+   "why": "Metoprolol.",
+   "wood_quotes": {
+    "59": "Bronchospasm: remember, propranolol is a non-selective beta blocker. It’ll affect both beta 1 and beta 2 equally. So if you have someone with asthma, they may have those beta 2 receptors blocked up, and they may cause br",
+    "60": "Metoprolol and acebutolol, examples of beta 1 selective beta blockers. Definitely better for patients who have reactive airway disease or asthma. I would certainly recommend this, something like this, over propranolol if"
+   },
+   "review": "clean",
+   "hash": "31b48b97e29f45c2",
+   "answer": "B",
+   "question": "Which beta blocker is beta-1 selective, with less bronchospasm than propranolol?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:38",
+   "fact": "amio-lung",
+   "shape": "drill",
+   "evidence": "wood #66",
+   "why": "Amiodarone.",
+   "wood_quotes": {
+    "66": "The patients are on this chronically; this is where some of the stuff more pops up. So things like pulmonary fibrosis or pneumonitis over time, neurotoxicity, you can see this kind of blue-gray skin discoloration that ca"
+   },
+   "review": "clean",
+   "hash": "dedca799f9aa1cf9",
+   "answer": "D",
+   "question": "Which antiarrhythmic can cause potentially fatal pneumonitis and pulmonary fibrosis?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:58",
+   "fact": "torsades-mg",
+   "shape": "drill",
+   "evidence": "wood #72",
+   "why": "Magnesium sulfate.",
+   "wood_quotes": {
+    "72": "Magnesium sulfate, this one is going to be used specifically for treatment of torsades… This is a great pimping question from preceptors: it’s a treatment of choice for torsades. It’s always magnesium sulfate."
+   },
+   "review": "clean",
+   "hash": "51411ccd7015ce94",
+   "answer": "A",
+   "question": "Which drug is the listed treatment for torsades de pointes?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:51",
+   "fact": "adenosine",
+   "shape": "drill",
+   "evidence": "wood #70",
+   "why": "Adenosine.",
+   "wood_quotes": {
+    "70": "Imagine if your computer starts going on the fritz. What do you do? You turn it off and you turn it back on again… This is what adenosine does, but for the heart. It causes a rapid hyperpolarization of the cells. And if "
+   },
+   "review": "clean",
+   "hash": "f8a7a893682ab752",
+   "answer": "A",
+   "question": "Which antiarrhythmic may stop the heart for 2 to 3 seconds?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:21",
+   "fact": "lidocaine-ischemic",
+   "shape": "drill",
+   "evidence": "wood #55",
+   "why": "Lidocaine.",
+   "wood_quotes": {
+    "55": "Where that’s going to be useful is because it has higher affinity in ischemic tissue. So when would I see myocardial ischemic tissue? Probably during a heart attack, right?… So if we could do something like lidocaine to "
+   },
+   "review": "clean",
+   "hash": "e8f6ea882d916f32",
+   "answer": "C",
+   "question": "Which antiarrhythmic works best on sodium channels in ischemic tissue, with less effect on normal tissue?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "drill-L10:45",
+   "fact": "dofetilide-qt",
+   "shape": "drill",
+   "evidence": "wood #67",
+   "why": "Dofetilide.",
+   "wood_quotes": {
+    "67": "Torsades is really the biggest risk here, because it’s going to purely just be blocking that potassium to prolong the QT, and so this is actually so potentially dangerous, you have to start this in the hospital… it’s als"
+   },
+   "review": "clean",
+   "hash": "eec652413a911392",
+   "answer": "D",
+   "question": "Which antiarrhythmic causes marked QT prolongation, with torsades de pointes in 1 to 3 percent?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set1:12",
+   "fact": "vap-regimen",
+   "shape": "regimen vignette",
+   "evidence": "wood #78 (DEFINITE)",
+   "why": "The gram-positive drug the broad regimen needs.",
+   "wood_quotes": {
+    "78": "If I put an answer choice and I say, hey, you’re suspecting a patient has ventilator associated pneumonia, which of these regimens is going to be sufficient for empiric treatment?… There will be a question like this on t"
+   },
+   "review": "clean",
+   "hash": "d3c8d0bafba6e466",
+   "answer": "C",
+   "question": "A 59-year-old man receiving mechanical ventilation develops pneumonia on hospital day 8. He is started on cefepime plus tobramycin. Which drug must be added?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:22",
+   "fact": "rifampin-inducer",
+   "shape": "drill",
+   "evidence": "wood #85",
+   "why": "Rifampin.",
+   "wood_quotes": {
+    "85": "This is going to be a CYP3A4 inducer in particular… make note of it, because it’s really, really important, but this is not an inhibitor, this is an inducer, so it’s gonna cause levels of other drugs like certain anticoa"
+   },
+   "review": "clean",
+   "hash": "2b510909d7bb0b71",
+   "answer": "D",
+   "question": "Which tuberculosis drug induces cytochrome P450 enzymes, lowering anticoagulants and contraceptives?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:26",
+   "fact": "ethambutol-eyes",
+   "shape": "drill",
+   "evidence": "wood #86",
+   "why": "Ethambutol.",
+   "wood_quotes": {
+    "86": "The one unique kind of side effect you’ll see with ethambutol is this sort of visual disturbances, where basically the patients have this decreased sort of like red-green color discrimination… So visual changes are going"
+   },
+   "review": "clean",
+   "hash": "f74f57910bb3dbed",
+   "answer": "A",
+   "question": "Which tuberculosis drug decreases red-green color discrimination?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:75",
+   "fact": "bupropion-seizure",
+   "shape": "drill",
+   "evidence": "wood #102",
+   "why": "Bupropion.",
+   "wood_quotes": {
+    "102": "Now people to avoid this in, if they have a seizure disorder, this can lower that seizure threshold so avoid it there."
+   },
+   "review": "clean",
+   "hash": "83a6ab773ec066da",
+   "answer": "D",
+   "question": "Which smoking cessation drug is avoided in seizure disorders and in patients taking monoamine oxidase inhibitors?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:72",
+   "fact": "varenicline-bbw",
+   "shape": "drill",
+   "evidence": "wood #104",
+   "why": "Varenicline.",
+   "wood_quotes": {
+    "104": "The downside with this one is, is that you can see some black box warnings here in particular for these neuropsychiatric events… The other thing too is the sleep disturbances. This can cause really, really vivid dreams."
+   },
+   "review": "clean",
+   "hash": "8be2886806baedf5",
+   "answer": "B",
+   "question": "Which smoking cessation drug is listed with a black box warning for neuropsychiatric events?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:16",
+   "fact": "inh-b6",
+   "shape": "drill",
+   "evidence": "wood #84",
+   "why": "Isoniazid.",
+   "wood_quotes": {
+    "84": "Anytime you hear that acetylation, you should think about that lupus-like effects… Isoniazid is really rough on the liver, so especially patients with alcoholism, elderly patients or just anyone with previous, pre-existi"
+   },
+   "review": "clean",
+   "hash": "29d892b9eef85600",
+   "answer": "A",
+   "question": "Which tuberculosis drug causes peripheral neuritis from pyridoxine deficiency, so pyridoxine (vitamin B6) is given?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set1:16",
+   "fact": "linezolid-renal",
+   "shape": "drug choice vignette",
+   "evidence": "wood #80",
+   "why": "Linezolid.",
+   "wood_quotes": {
+    "80": "Note the exceptions when I go through and say, hey, this one doesn’t require renal dose adjustment. That’s a good thing to know. Otherwise, most of these do require adjustments… [of linezolid, at 31:20] Finally, the one "
+   },
+   "review": "clean",
+   "hash": "8516aca5827f1efe",
+   "answer": "C",
+   "question": "A 67-year-old woman with worsening kidney function has late-onset hospital-acquired pneumonia and needs coverage for methicillin-resistant Staphylococcus aureus. Which drug needs no dose adjustment for her kidney function?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "drill-L11:8",
+   "fact": "cefepime-not-ceftazidime",
+   "shape": "drill",
+   "evidence": "wood #79",
+   "why": "Cefepime.",
+   "wood_quotes": {
+    "79": "Antipseudomonal cephalosporins, [ceftazidime’s] not a really good player here because of resistance issues. We’re going to stick with cefepime. Maxipime’s going to be our fourth generation of choice here to cover for pse"
+   },
+   "review": "clean",
+   "hash": "badc9bcb54e94f83",
+   "answer": "B",
+   "question": "Which antipseudomonal cephalosporin is a fourth-generation cephalosporin?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:11",
+   "fact": "antidote-heparin",
+   "shape": "drill",
+   "evidence": "41:33 (antidotes)",
+   "why": "Protamine.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "b0baf920b828d797",
+   "answer": "D",
+   "question": "Which drug reverses bleeding from unfractionated heparin by binding heparin?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:12",
+   "fact": "lab-ufh",
+   "shape": "drill",
+   "evidence": "32:44, 52:07 (labs per drug)",
+   "why": "Heparin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "b30eb5b767eaba7a",
+   "answer": "C",
+   "question": "Which anticoagulant is monitored with the activated partial thromboplastin time ratio, target 1.5-2.5?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:13",
+   "fact": "lab-lmwh",
+   "shape": "drill",
+   "evidence": "52:07",
+   "why": "Enoxaparin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "94b0730137773503",
+   "answer": "B",
+   "question": "Which anticoagulant has no effect on the activated partial thromboplastin time and is checked with an anti-factor Xa assay in renal failure?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:27",
+   "fact": "antidote-dabigatran",
+   "shape": "drill",
+   "evidence": "41:33",
+   "why": "Dabigatran.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "1628854ecbc7fc24",
+   "answer": "A",
+   "question": "Which oral anticoagulant is reversed with idarucizumab?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:31",
+   "fact": "edoxaban-crcl",
+   "shape": "drill",
+   "evidence": "1:21:01",
+   "why": "Edoxaban.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "b3ee402d8bcd9c49",
+   "answer": "B",
+   "question": "Which oral factor Xa inhibitor should not be used in atrial fibrillation when creatinine clearance is above 95 mL/min, because stroke risk rises?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:33",
+   "fact": "andexanet-bbw",
+   "shape": "drill",
+   "evidence": "1:21:54",
+   "why": "Andexanet alfa.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "f7aae6ea29431aed",
+   "answer": "A",
+   "question": "Which reversal agent is a modified version of factor Xa carrying a boxed warning for secondary thrombosis?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:25",
+   "fact": "antidote-warfarin-inr",
+   "shape": "drill",
+   "evidence": "41:33",
+   "why": "Phytonadione.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "7507fe2234b4a07e",
+   "answer": "D",
+   "question": "Which drug is given for an international normalized ratio above 5 in a warfarin-treated patient without serious bleeding?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "drill-L12:21",
+   "fact": "lab-warfarin",
+   "shape": "drill",
+   "evidence": "32:44",
+   "why": "Warfarin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "ac77a23afdf9f561",
+   "answer": "C",
+   "question": "Which anticoagulant is monitored with the international normalized ratio?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "drill-L13:20",
+   "fact": "vinca-intrathecal",
+   "shape": "drill",
+   "evidence": "31:19 DEFINITE; 50:42",
+   "why": "Vincristine.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "aad182ad5d85dcba",
+   "answer": "A",
+   "question": "Which drug is fatal if given intrathecally?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "drill-L13:14",
+   "fact": "dexrazoxane",
+   "shape": "drill",
+   "evidence": "59:37",
+   "why": "Dexrazoxane.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "f5261d6f55d513d4",
+   "answer": "B",
+   "question": "Which drug chelates iron to prevent free radical generation and protect the heart during doxorubicin therapy?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "drill-L13:10",
+   "fact": "leucovorin",
+   "shape": "drill",
+   "evidence": "42:20",
+   "why": "Leucovorin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "a7b27df00615cd6f",
+   "answer": "D",
+   "question": "Which antidote is a reduced folate that bypasses the dihydrofolate reductase block of methotrexate?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "drill-L13:12",
+   "fact": "bicarbonate",
+   "shape": "drill",
+   "evidence": "42:20",
+   "why": "Sodium bicarbonate.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "8528211f1a3458ae",
+   "answer": "A",
+   "question": "Which antidote alkalinizes the urine to prevent methotrexate precipitation and enhance its elimination?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "onmito:onmito2:2",
+   "fact": "irinotecan",
+   "shape": "adverse effect",
+   "evidence": "1:00:40",
+   "why": "Irinotecan.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "405cb3f70bfe928c",
+   "answer": "D",
+   "question": "Which camptothecin causes far more diarrhea than the other?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set1:12",
+   "fact": "platinum-ototox",
+   "shape": "adverse effect vignette",
+   "evidence": "32:41",
+   "why": "Cisplatin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "f341d3b599c481f0",
+   "answer": "B",
+   "question": "A 60-year-old man notices ringing in his ears and trouble hearing during his chemotherapy course. Which drug is the most likely cause?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "drill-L13:5",
+   "fact": "hand-foot",
+   "shape": "drill",
+   "evidence": "32:41",
+   "why": "Capecitabine.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "287728ff4bdbaea0",
+   "answer": "C",
+   "question": "Which antimetabolite is listed with hand-foot syndrome?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set2:10",
+   "fact": "raloxifene",
+   "shape": "drug choice vignette",
+   "evidence": "1:15:34",
+   "why": "Raloxifene.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "9058fdd6e8e95b58",
+   "answer": "C",
+   "question": "A 68-year-old woman with osteoporosis and an intact uterus wants a selective estrogen receptor modulator that does not stimulate the uterus. Which drug fits?"
+  }
+ ],
+ "sources": {
+  "drill": 33,
+  "pool": 7
+ },
+ "stems_copied_from_v1_v2": 0,
+ "skipped_above_the_cut": {
+  "L9": [
+   {
+    "stem": "A 63-year-old man with stable heart failure with reduced ejection fraction needs a beta blocker",
+    "fact": "hf-bb-mortality",
+    "ref": "vig-L9:set2:19",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "A patient with class III heart failure takes a loop diuretic",
+    "fact": "hf-bb-mortality",
+    "ref": "hfcore:hfcore1:4",
+    "reason": "review flagged",
+    "hash": "324d429cc2b18f3b"
+   },
+   {
+    "stem": "A patient with heart failure reports seeing yellow-green halos",
+    "fact": "dig-xanthopsia",
+    "ref": "digoxin:digoxin2:7",
+    "reason": "review flagged",
+    "hash": "1f8fb963c31f1eda"
+   },
+   {
+    "stem": "Which drug must not be taken together with sacubitril-valsartan?",
+    "fact": "arni-acei",
+    "ref": "inotropes:inotropes2:1",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "A 68-year-old woman with digoxin toxicity has life-threatening ventricular arrhythmias",
+    "fact": "dig-fab",
+    "ref": "vig-L9:set2:25",
+    "reason": "review flagged",
+    "hash": "006a3f79508ba12d"
+   },
+   {
+    "stem": "Which drug rapidly reverses life-threatening digoxin toxicity?",
+    "fact": "dig-fab",
+    "ref": "digoxin:digoxin1:8",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "Which agent, made by immunizing sheep, rapidly reverses digoxin toxicity?",
+    "fact": "dig-fab",
+    "ref": "drill-L9:51",
+    "reason": "review flagged",
+    "hash": "a2559c2130bbb990"
+   },
+   {
+    "stem": "A 64-year-old man is admitted with acute decompensated heart failure and marked hypertension",
+    "fact": "inotrope-bp",
+    "ref": "vig-L9:set2:14",
+    "reason": "review flagged",
+    "hash": "978c63860131ea28"
+   },
+   {
+    "stem": "A patient in acute decompensated failure has high blood pressure and poor output",
+    "fact": "inotrope-bp",
+    "ref": "inotropes:inotropes2:7",
+    "reason": "review flagged",
+    "hash": "98b3ada857115938"
+   },
+   {
+    "stem": "A 72-year-old man admitted with decompensated heart failure is on a furosemide infusion",
+    "fact": "metolazone-low-crcl",
+    "ref": "vig-L9:set2:1",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "A 62-year-old man with heart failure has reduced ejection fraction, normal sinus rhythm",
+    "fact": "ivabradine-who",
+    "ref": "vig-L9:set1:27",
+    "reason": "review flagged",
+    "hash": "e32b8beba5263df5"
+   },
+   {
+    "stem": "Which aldosterone antagonist is the alternative when spironolactone causes gynecomastia?",
+    "fact": "spiro-switch",
+    "ref": "drill-L9:28",
+    "reason": "review flagged",
+    "hash": "3a0fa080ae4356de"
+   },
+   {
+    "stem": "A 60-year-old man has type 2 diabetes and stable heart failure with reduced ejection fraction",
+    "fact": "sglt2-addon",
+    "ref": "vig-L9:set1:0",
+    "reason": "review flagged",
+    "hash": "fa649e54b0a2b5c0"
+   }
+  ],
+  "L10": [],
+  "L11": [],
+  "L12": [
+   {
+    "stem": "Which oral factor Xa inhibitor is a P-glycoprotein substrate mainly metabolized by CYP3A4",
+    "fact": "apixaban-interactions",
+    "reason": "missing (stem not found; edited or removed?)"
+   },
+   {
+    "stem": "A 76-year-old woman with heparin-induced thrombocytopenia also has severe renal failure",
+    "fact": "argatroban-renal",
+    "ref": "vig-L12:set1:3",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "Which direct thrombin inhibitor used in heparin-induced thrombocytopenia is cleared by the liver",
+    "fact": "argatroban-renal",
+    "reason": "missing (stem not found; edited or removed?)"
+   }
+  ],
+  "L13": [
+   {
+    "stem": "Which antidote binds and inactivates acrolein",
+    "fact": "mesna",
+    "ref": "drill-L13:13",
+    "reason": "an explanation under 60 characters",
+    "hash": "168d7da86fdc5d88"
+   },
+   {
+    "stem": "Which antidote directly metabolizes methotrexate",
+    "fact": "glucarpidase",
+    "ref": "drill-L13:11",
+    "reason": "an explanation under 60 characters",
+    "hash": "b19f78022ebb1dd6"
+   },
+   {
+    "stem": "Which topoisomerase I inhibitor causes far more diarrhea",
+    "fact": "irinotecan",
+    "ref": "drill-L13:22",
+    "reason": "an explanation under 60 characters",
+    "hash": "132a543d0aa59678"
+   },
+   {
+    "stem": "Which alkylating agent is listed with seizures among its toxicities?",
+    "fact": "busulfan",
+    "ref": "drill-L13:32",
+    "reason": "an explanation under 60 characters",
+    "hash": "afc083d9bee8f9c6"
+   },
+   {
+    "stem": "Which alkylating agent is listed as causing seizures along with pulmonary fibrosis?",
+    "fact": "busulfan",
+    "ref": "onalk:onalk2:8",
+    "reason": "review none",
+    "hash": "2858b153994218df"
+   },
+   {
+    "stem": "Which hormonal drug is linked to endometrial cancer?",
+    "fact": "tamoxifen-endometrial",
+    "ref": "drill-L13:34",
+    "reason": "an explanation under 60 characters",
+    "hash": "0fdc15e988dcd5d7"
+   },
+   {
+    "stem": "Which drug breaks down subdermal tissue to aid absorption after chemotherapy extravasation?",
+    "fact": "hyaluronidase",
+    "ref": "drill-L13:15",
+    "reason": "an explanation under 60 characters",
+    "hash": "f9c4db2b63151229"
+   }
+  ]
+ }
+}

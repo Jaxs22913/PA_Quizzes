@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('siteTheme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));window.__paErrQ=[];['error','unhandledrejection'].forEach(function(t){addEventListener(t,function(e){var q=window.__paErrQ;if(q&&!q.done)q.push(e)})});</script>
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js" defer></script>
+
+<style>
+  html, body { overscroll-behavior-y: contain; }
+  #pull-refresh {
+    position: fixed; top: 0; left: 0; right: 0; height: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; z-index: 1000;
+  }
+  #pull-refresh svg { width: 100%; height: 44px; }
+  #pull-refresh path {
+    fill: none; stroke: #2563eb; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 420; stroke-dashoffset: 420;
+  }
+  #pull-refresh.refreshing path { animation: ekg-sweep 0.9s linear infinite; }
+  @keyframes ekg-sweep { 0% { stroke-dashoffset: 420; } 100% { stroke-dashoffset: -420; } }
+  .footer-mark-ink { stroke: #1f2937; }
+  .footer-mark-accent { stroke: #9c5230; }
+  @media (prefers-color-scheme: dark) {
+    .footer-mark-ink { stroke: #e5e7eb; }
+    .footer-mark-accent { stroke: #c9a227; }
+  }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2K06TXC2KK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2K06TXC2KK');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacology I Exam 3 Master Exam &mdash; Form B</title>
+<style>
+  :root{
+    --navy:#6b3524; --indigo:#9c5230; --gold:#c9a227; --ice:#fbf1e6;
+    --ink:#20233a; --muted:#5b6178; --line:#dbe7e5;
+    --ok:#1f8f52; --ok-bg:#e9f7ef; --bad:#c93a3a; --bad-bg:#fdecec;
+    --card:#ffffff; --page:#f4f6fc;
+    --exam-toolbar-accent:var(--indigo);
+  }
+  *{box-sizing:border-box}
+  .hidden{display:none}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:'Segoe UI',Calibri,system-ui,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 6px 22px rgba(30,33,80,.07)}
+  header{background:linear-gradient(135deg,var(--navy),var(--indigo));color:#fff;
+    border-radius:14px;padding:26px 28px;margin-bottom:18px}
+  header h1{margin:0 0 4px;font-size:24px;letter-spacing:.2px}
+  header .sub{opacity:.92;font-size:14.5px}
+  header .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:12.5px}
+  .start{padding:26px 28px}
+  .start h2{margin:2px 0 10px;font-size:18px;color:var(--navy)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .chip{font-size:12.5px;background:var(--ice);color:var(--navy);border:1px solid var(--line);
+    padding:6px 11px;border-radius:8px}
+  .note{font-size:13px;color:var(--muted);margin:16px 0 22px}
+  .btn{cursor:pointer;border:none;border-radius:10px;font-size:15px;font-weight:600;
+    padding:13px 26px;transition:.15s;font-family:inherit}
+  .btn-primary{background:var(--indigo);color:#fff}
+  .btn-primary:hover{background:var(--navy)}
+  .btn-ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}
+  .btn-ghost:hover{background:var(--ice)}
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+  .bar{flex:1;height:9px;background:#e4e8f5;border-radius:999px;overflow:hidden}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--indigo),var(--gold));width:0;transition:width .3s}
+  .score{font-weight:600;color:var(--navy)}
+  .vs{margin:18px 0 4px}
+  .vs h3{margin:0 0 9px;font-size:15px}
+  .vsrow{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .vslab{width:44px;flex:none;font-size:13px;color:var(--muted)}
+  .vsbar{flex:1;height:12px;border-radius:7px;background:rgba(127,127,127,.16);overflow:hidden}
+  .vsbar i{display:block;height:100%;border-radius:7px;width:0;
+    transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .vsbar i.you{background:var(--navy)}
+  .vsbar i.them{background:var(--gold)}
+  .vsnum{width:44px;flex:none;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px}
+  .vsnote{font-size:12.5px;color:var(--muted);margin-top:7px}
+  @media (prefers-reduced-motion: reduce){.vsbar i{transition:none}}
+  .qbody{padding:24px 26px}
+  .qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tag{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .tag-topic{background:var(--navy);color:#fff}
+  .tag-io{background:var(--ice);color:var(--navy);border:1px solid var(--line)}
+  .qtext{font-size:17.5px;font-weight:600;margin:4px 0 18px;color:var(--ink);white-space:pre-line}
+  /* Picture-stem questions ("Guess that Disease"). The photograph IS the stem,
+     so it gets the room a stem would get; the caption carries the slide
+     citation the image is used under. theme.js arms it for click-to-enlarge
+     on its own -- the <img> is rebuilt per question, so the observer sees it. */
+  .qfig{margin:2px 0 16px;text-align:center}
+  .qfig img{max-width:100%;max-height:min(52vh,430px);width:auto;display:block;margin:0 auto;
+    border-radius:12px;border:1px solid var(--line);background:#101014;
+    box-shadow:0 6px 20px rgba(0,0,0,.14)}
+  .qfig figcaption{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+  .sq .qfig img{max-height:min(40vh,320px)}
+  .mitem .qfig{text-align:left;margin:6px 0 8px}
+  .mitem .qfig img{max-height:150px;margin:0}
+  .mitem .qfig figcaption{display:none}
+  /* Listening questions ("What is this murmur?"). The recording IS the stem, so the
+     player sits where a picture would. Native controls on purpose: they give
+     play/pause, seek and replay on every browser with no script, and preload is
+     "none" so a clip costs nothing until someone presses play. */
+  .qfig.qaudio audio{width:100%;max-width:520px;display:block;margin:0 auto;height:48px;border-radius:999px}
+  .qfig.qaudio figcaption{max-width:520px;margin-left:auto;margin-right:auto;line-height:1.45}
+  .qfig.qaudio figcaption a{color:inherit;text-decoration:underline}
+  .mitem .qfig.qaudio audio{margin:0;height:40px}
+  .mitem .qfig.qaudio figcaption{display:block}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:13px 15px;
+    font-size:15px;font-family:inherit;color:var(--ink);transition:.12s;width:100%}
+  .opt:hover:not(.locked){border-color:var(--indigo);background:var(--ice)}
+  .opt .ltr{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ice);
+    color:var(--navy);font-weight:700;font-size:13px;display:flex;align-items:center;
+    justify-content:center;border:1px solid var(--line)}
+  .opt.locked{cursor:default}
+  .opt.selected-exam{border-color:var(--indigo);background:var(--ice)}
+  .opt.selected-exam .ltr{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .ltr{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .ltr{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .opt.dim{opacity:.72}
+  .optlabel{flex:1}
+  /* Share of the class that picked each option, shown only after answering.
+     Muted by default so it never competes with the right/wrong colouring; the
+     bar underneath gives the magnitude at a glance without reading the number. */
+  .opt .pct{flex:none;margin-left:10px;font-size:.78rem;font-weight:700;
+            font-variant-numeric:tabular-nums;opacity:.75;min-width:34px;text-align:right}
+  .opt .pctbar{position:absolute;left:0;bottom:0;height:3px;border-radius:0 3px 3px 0;
+               background:currentColor;opacity:.28;transition:width .45s ease}
+  .opt{position:relative}
+  .classpicks{margin:8px 2px 0;font-size:.78rem;opacity:.7}
+  .classpicks.thin{font-style:italic}
+  .opt.crossed .optlabel{text-decoration:line-through;opacity:.55}
+  .cross-toggle{flex:0 0 22px;height:22px;border-radius:6px;display:flex;align-items:center;
+    justify-content:center;font-size:12px;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+  .cross-toggle:hover{border-color:var(--bad);color:var(--bad)}
+  .opt.crossed .cross-toggle{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .expl{margin-top:12px;border-top:1px dashed var(--line);padding-top:14px;display:none}
+  .expl.show{display:block}
+  .verdict{font-weight:700;font-size:15px;margin-bottom:8px}
+  .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+  .erow{font-size:13.5px;margin:9px 0;padding-left:22px;position:relative;color:#3a3f57;line-height:1.55}
+  .erow .mk{position:absolute;left:0;top:0;font-weight:700}
+  .erow.c .mk{color:var(--ok)} .erow.x .mk{color:var(--bad)}
+  .cite{font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic}
+  .nav{display:flex;justify-content:flex-end;padding:0 26px 24px}
+  .res{padding:28px}
+  .res h2{margin:0 0 4px;color:var(--navy)}
+  .big{display:flex;gap:26px;align-items:center;margin:16px 0 8px;flex-wrap:wrap}
+  .ring{--p:0;width:118px;height:118px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--indigo) calc(var(--p)*1%), #e4e8f5 0);
+    display:flex;align-items:center;justify-content:center}
+  .ring i{width:88px;height:88px;background:#fff;border-radius:50%;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+  .ring b{font-size:27px;color:var(--navy);line-height:1}
+  .ring s{font-size:12px;color:var(--muted);text-decoration:none;margin-top:2px}
+  .tally{font-size:15px}
+  .tally .n{font-size:21px;font-weight:700;color:var(--navy)}
+  .breakdown{margin:20px 0 8px}
+  .breakdown h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+  .brow{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:13px}
+  .brow .bname{flex:none;width:300px;color:#3a3f57;line-height:1.35}
+  .brow .bbar{flex:1;height:8px;background:#e4e8f5;border-radius:999px;overflow:hidden}
+  .brow .bbar>span{display:block;height:100%;background:var(--indigo)}
+  .brow .bpct{flex:none;width:48px;text-align:right;font-weight:600;color:var(--navy)}
+  .missed{margin-top:22px}
+  .missed h3{font-size:15px;color:var(--navy);margin:0 0 10px}
+  .mitem{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:9px;
+    padding:12px 14px;margin:10px 0;font-size:13.5px;background:#fff}
+  .mitem .mq{font-weight:600;margin-bottom:6px}
+  .mitem .ma{margin:3px 0}
+  .mitem .ma.you{color:var(--bad)} .mitem .ma.key{color:var(--ok)}
+  .mitem .mc{color:var(--muted);font-style:italic;margin-top:6px;font-size:12.5px;line-height:1.5}
+  .perfect{background:var(--ok-bg);border:1px solid #bfe6cf;color:#1a6b3e;border-radius:10px;
+    padding:14px 16px;font-size:14.5px;margin-top:16px}
+  .resbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  @media(max-width:560px){.brow .bname{width:150px}}
+
+/* --- start-screen option rows: view switch and length box ---------------- */
+.startopt{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap;}
+.startopt-label{font-size:14px;color:var(--muted);min-width:52px;}
+.startopt-hint{font-size:12.5px;color:var(--muted);opacity:.85;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;}
+.seg-btn{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:7px 14px;font:600 13px/1 inherit;color:var(--muted);
+}
+.seg-btn.is-on{background:var(--navy);color:#fff;}
+.seg-btn:not(.is-on):hover{background:var(--ice);color:var(--navy);}
+.lenbox{
+  width:78px;padding:6px 9px;font:600 14px/1.2 inherit;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;background:var(--paper,#fff);
+}
+
+/* --- scroll view --------------------------------------------------------- */
+/* Two columns on a wide screen, one on a phone -- the palette moves from a
+   sticky rail to a collapsible strip above the questions, because a right-hand
+   rail has nowhere to live at 380px. */
+.scrollwrap{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:22px;align-items:start;}
+.scrollcol{min-width:0;}
+.sq{border-top:1px solid var(--line);padding:20px 0 4px;}
+.sq:first-child{border-top:0;padding-top:4px;}
+.sq-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+.sq-num{font:800 13px/1 inherit;color:var(--navy);letter-spacing:.02em;}
+.sq-flag{
+  appearance:none;border:1px solid var(--line);background:transparent;cursor:pointer;
+  border-radius:999px;padding:4px 10px;font:600 12px/1 inherit;color:var(--muted);
+}
+.sq-flag.flagged{background:var(--gold);border-color:var(--gold);color:#3a2c05;}
+.palette{position:sticky;top:14px;}
+.palette h4{margin:0 0 8px;font:700 12px/1 inherit;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.palette-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.pal{
+  appearance:none;border:1px solid var(--line);background:transparent;cursor:pointer;
+  border-radius:7px;padding:7px 0;font:700 12.5px/1 inherit;color:var(--muted);
+}
+.pal.answered{background:var(--ice);border-color:var(--indigo);color:var(--navy);}
+.pal.flagged{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);}
+.pal.here{outline:2px solid var(--navy);outline-offset:1px;}
+.palette-foot{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5;}
+@media (max-width:820px){
+  .scrollwrap{grid-template-columns:1fr;}
+  .palette{position:static;order:-1;}
+  .palette-grid{grid-template-columns:repeat(10,1fr);}
+}
+@media (max-width:520px){ .palette-grid{grid-template-columns:repeat(8,1fr);} }
+</style>
+<!--DARK-TOKENS:BEGIN (tools/dark_tokens.py)--><style id="dark-tokens">:root[data-theme="dark"] body[data-dark="tokens"]{--navy-l:#6b3524;--gold-l:#c9a227;--indigo-l:#9c5230;--navy:#dc9d89;--indigo:#c47653;--gold:#c9a227;--ice:#351b10;--ink:#e5e7eb;--muted:#9aa1ac;--line:#2a2e37;--card:#191c22;--page:#0f1115;--paper:#191c22;--ok:#31974d;--ok-bg:#0c2a13;--bad:#f53c52;--bad-bg:#3c1718;--ok-l:#1f8f52;--bad-l:#c93a3a;--exam-toolbar-accent:#c47653;}:root[data-theme="light"] body[data-dark="tokens"]{--navy-t:#6b3524;--indigo-t:#9c5230;}</style><!--DARK-TOKENS:END-->
+</head>
+<body data-dark="tokens" data-dark-kind="quiz">
+<div id="pull-refresh">
+  <svg viewBox="0 0 300 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 L120,30 L135,8 L150,52 L165,30 L300,30" vector-effect="non-scaling-stroke" />
+  </svg>
+</div>
+<div id="quiz-header-logo" style="display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 14px;">
+  <span style="flex:1;max-width:420px;height:3px;border-radius:2px;background:linear-gradient(to left, rgba(0,0,0,0.15), rgba(0,0,0,0));"></span>
+  <a href="../index.html" aria-label="Back to home" style="cursor:pointer;flex-shrink:0;display:block;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" style="width:60px;height:auto;display:block;">
+    <path class="footer-mark-ink" d="M148,171 L198,88 L218,125" fill="none" stroke-width="10"/>
+    <line class="footer-mark-ink" x1="226" y1="142" x2="248" y2="172" stroke-width="10"/>
+    <path class="footer-mark-accent" d="M 173 101 L 156 72 L 216 72 C 232 72 241 86 241 102 C 241 119 229 129 217 130 L 201 130 L 180 165" fill="none" stroke-width="12"/>
+  </svg>
+  </a>
+  <span style="flex:1;max-width:420px;height:3px;border-radius:2px;background:linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0));"></span>
+</div>
+<div class="wrap">
+  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;color:#6b7280;text-decoration:none;font-size:13.5px;font-weight:700;margin:36px 0 14px">← Back to home</a>
+  <header>
+    <h1>Pharmacology I &mdash; Comprehensive Master Exam</h1>
+    <div class="sub">Exam 3 &middot; Lectures 9&ndash;13 &middot; Form B</div>
+    <span class="pill">60 questions</span>
+  </header>
+
+  <div id="start" class="card start">
+    <h2>Before you begin</h2>
+    <p style="font-size:14.5px;margin:0 0 6px">Sixty questions drawn from every lecture in the Exam 3 block (Lectures 9 to 13), so each form is a genuine cumulative rehearsal. <b>Weighted by the timetable</b>: Lectures 11, 12 and 13 were two hours each and Lectures 9 and 10 one hour each, so every form carries <b>15 pulmonary, 15 hematologic and 15 oncology</b> questions, and the two one-hour lectures share the other 15 (8 and 7, alternating between forms). Questions are reused verbatim from the topic quizzes and clinical vignettes, every one has passed an independent blind review and audit, and <b>no question appears in more than one form</b>: all five give you 300 distinct questions. <b>Weighted the way the course asked for</b>: indications, drug choice, side effects, contraindications, monitoring and patient education carry the count, not mechanism. <b>No question turns on a drug dose</b>. Answer positions are balanced inside every form (fifteen of each letter), and every wrong answer says what it actually belongs to.</p>
+    <div class="chips"><span class="chip">Diuretics &amp; heart failure</span><span class="chip">Antiarrhythmics</span><span class="chip">Pulmonary infections, asthma &amp; COPD</span><span class="chip">Hematologic drugs</span><span class="chip">Oncology drugs</span></div>
+    <p class="note">Answers reveal only after you choose. Your score and a breakdown by objective appear at the end,
+      with a review of everything you missed.</p>
+    <p id="stale-note" class="note" style="display:none">This quiz&rsquo;s questions have changed since your last visit, so your unfinished attempt was cleared. Your earlier scores are kept.</p>
+    <div id="resume-banner" style="display:none;background:#fdf1e2;border:1px solid rgba(180,83,9,.2);border-radius:10px;padding:14px 16px;margin:0 0 18px">
+      <p style="margin:0 0 4px;font-weight:700;color:#9a5b0a;font-size:13px;text-transform:uppercase;letter-spacing:.03em">Progress saved</p>
+      <p id="resume-text" style="margin:0 0 12px;font-size:14.5px;color:var(--ink)"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="resumeQuiz()">Resume &rarr;</button>
+        <button class="btn btn-ghost" onclick="startExam()">Discard &amp; start over</button>
+      </div>
+    </div>
+    <div class="startopt">
+      <span class="startopt-label">View</span>
+      <div class="seg" id="view-seg" role="group" aria-label="Quiz view">
+        <button type="button" class="seg-btn is-on" data-view="paged" onclick="setView('paged')">One at a time</button>
+        <button type="button" class="seg-btn" data-view="scroll" onclick="setView('scroll')">All on a page</button>
+      </div>
+    </div>
+    <div class="startopt">
+      <span class="startopt-label">Length</span>
+      <input type="number" id="length-input" class="lenbox" min="1" step="1" aria-label="Number of questions">
+      <span class="startopt-hint" id="length-hint"></span>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 8px;cursor:pointer">
+      <input type="checkbox" id="shuffle-toggle" style="width:16px;height:16px">
+      Shuffle question order
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 8px;cursor:pointer">
+      <input type="checkbox" id="defer-feedback-toggle" style="width:16px;height:16px">
+      No feedback until you submit (review every answer at the end)
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 16px;cursor:pointer">
+      <input type="checkbox" id="hard-cutoff-toggle" style="width:16px;height:16px">
+      Hard time limit (1 minute per question)
+    </label>
+    <button class="btn btn-primary" onclick="startExam()">Start the quiz &rarr;</button>
+  </div>
+
+  <div id="quiz" class="card" style="display:none">
+    <div class="qbody">
+      <div class="topbar">
+        <span id="counter">Question 1 of 65</span>
+        <div class="bar"><span id="barfill"></span></div>
+        <span class="score" id="timerpill">00:00</span>
+        <button type="button" class="examctl-btn" id="pausebtn" onclick="pauseQuiz()">&#10074;&#10074; Pause</button>
+        <span class="score" id="scoretxt">Score 0</span>
+      </div>
+      <div id="examtoolbar" class="examtoolbar hidden">
+        <button type="button" class="examctl-btn-primary" id="flagbtn" onclick="toggleFlag()">&#9873; Flag</button>
+        <button type="button" class="examctl-btn-primary" id="navbtn" onclick="openNav()">&#9776; Questions<span id="navbadge"></span></button>
+        <button type="button" class="examctl-btn-submit" onclick="submitExam()">Submit exam →</button>
+      </div>
+      <div class="qmeta">
+        <span class="tag tag-topic" id="qtopic"></span>
+        <span class="tag tag-io" id="qio"></span>
+      </div>
+      <figure class="qfig" id="qfig" hidden></figure>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl">
+        <div class="verdict" id="verdict"></div>
+        <div id="erows"></div>
+        <div class="cite" id="cite"></div>
+      </div>
+    </div>
+    <div class="nav" style="justify-content:space-between;padding:0 26px 24px">
+      <button class="btn btn-ghost" id="prevbtn" onclick="prevQ()" disabled>&larr; Back</button>
+      <button class="btn btn-primary" id="nextbtn" style="display:none" onclick="nextQ()">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card res" style="display:none"></div>
+  <div id="resultsfoot" style="display:none;text-align:center;margin-top:6px">
+    <p style="color:var(--muted);font-size:12.5px;font-style:italic">&#9733; <a href="#" style="color:inherit;text-decoration:underline;cursor:pointer" onclick="event.preventDefault(); window.reportMistake()">If you see any mistakes, click here to report it</a> &#9733;</p>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [{"topic": "Nephron sites", "io": "Describe the molecular mechanism of action of diuretics and heart failure drugs", "q": "What happens to water in the descending limb of the loop of Henle?", "opts": [["It stays in the lumen because the limb is impermeable", "Impermeability to water describes the thick ascending limb. In the descending limb water leaves the lumen."], ["It enters the lumen from the interstitium", "Water leaves the lumen in the descending limb rather than entering it, which concentrates the fluid left behind."], ["It follows actively transported sodium out of the lumen", "Active sodium reabsorption with an impermeable wall is the ascending limb; in the descending limb water simply leaves the lumen."], ["It leaves the lumen", "Correct. Water leaves the lumen in the descending limb, which helps concentrate the urine; the ascending limb is the water-impermeable part."]], "c": 3, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 9", "qid": "iyv0r0"}, {"topic": "Heart failure: diuretics, angiotensin-converting enzyme inhibitors and beta blockers", "io": "Identify diuretics and heart failure drug classes and commonly prescribed diuretics and heart failure drugs.", "q": "A 63-year-old man with stable heart failure with reduced ejection fraction needs a beta blocker that has been shown to lower mortality. Which drug should be chosen?", "opts": [["Atenolol", "Atenolol is not one of the three beta blockers found to reduce mortality in heart failure."], ["Propranolol", "Propranolol has not been shown to lower mortality in heart failure; only three named agents have."], ["Nadolol", "Nadolol is not among the beta blockers with a mortality benefit in heart failure."], ["Carvedilol", "Correct. Carvedilol, metoprolol succinate and bisoprolol are the beta blockers with a mortality benefit in heart failure."]], "c": 3, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 57", "qid": "1qrxphm"}, {"topic": "Class II actions", "io": "Identify antiarrhythmic drug classes and commonly prescribed antiarrhythmic drugs", "q": "Which antiarrhythmic class is made up of the beta receptor antagonists?", "opts": [["Class I", "Class I drugs are the sodium channel blockers (IA, IB, IC); the beta receptor antagonists are class II."], ["Class II", "Correct. Class 2 antiarrhythmics are the beta receptor antagonists, such as propranolol, metoprolol, acebutolol and esmolol."], ["Class III", "Class III drugs prolong repolarization through potassium; the beta receptor antagonists are class II."], ["Class IV", "Class IV drugs are the calcium channel blockers verapamil and diltiazem; the beta receptor antagonists are class II."]], "c": 1, "cite": "Antiarrhythmics.pptx, Slide 5", "qid": "1gc6u7r"}, {"topic": "Tuberculosis", "io": "Describe adverse effects of drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "A 58-year-old man who drinks heavily is starting isoniazid for tuberculosis. Which adverse effect is more likely because of his drinking?", "opts": [["Lupus-like syndrome", "A lupus-like syndrome is isoniazid's allergic reaction, not one linked to alcohol; the adverse effect that increases in alcoholics is hepatitis."], ["Hepatitis", "Correct. Isoniazid hepatitis increases in alcoholics and with age, so liver injury is the risk his drinking raises."], ["Red-green color loss", "Loss of red-green discrimination is an ethambutol visual disturbance, not an isoniazid effect; isoniazid's alcohol-linked risk is hepatitis."], ["Orange-colored urine", "Orange-colored tears, sweat and urine come from rifampin, not isoniazid; with isoniazid, alcoholism increases the risk of hepatitis."]], "c": 1, "cite": "Pulmonology-2.pptx, Slide 39", "qid": "12q54t8"}, {"topic": "Antipseudomonal agents", "io": "List commonly used protocols and patient monitoring for pulmonary infections, asthma, and COPD/COLD", "q": "Why should fluoroquinolones be used judiciously in nosocomial pneumonia?", "opts": [["Rising gram-negative resistance", "Correct. Increasing use of fluoroquinolones is leading to gram-negative resistance, so they should be used judiciously."], ["Poor lung tissue penetration", "Fluoroquinolones have good lung tissue penetration; the reason for judicious use is increasing gram-negative resistance."], ["Weak activity against atypicals", "Fluoroquinolones have good activity against the atypicals; the reason for judicious use is rising gram-negative resistance."], ["They need no renal adjustment", "The antipseudomonal fluoroquinolones do require renal adjustment; the reason for judicious use is rising gram-negative resistance."]], "c": 0, "cite": "Pulmonology-2.pptx, Slide 27", "qid": "w5bequ"}, {"topic": "Prostaglandins", "io": "Describe the molecular mechanism of action of hematologic drugs", "q": "Which effect on platelets does prostacyclin (prostaglandin I2) have?", "opts": [["It stimulates platelet activation", "Stimulating platelet activation is the action of thromboxane A2, the mediator aspirin aims to suppress. Prostacyclin (prostaglandin I2) has the opposite effect and inhibits platelet activation."], ["It inhibits platelet activation", "Correct. Prostacyclin (prostaglandin I2) inhibits platelet activation, while thromboxane A2 stimulates it; the two are made from the same cyclooxygenase products. That balance is why sparing prostacyclin matters when cyclooxygenase is blocked."], ["It digests fibrin", "Digesting fibrin is plasmin's role in fibrinolysis, where it also inactivates factors V, VIII and XII. Prostacyclin (prostaglandin I2) acts on platelets instead, inhibiting their activation."], ["It binds von Willebrand factor", "Binding von Willebrand factor is the job of platelet glycoprotein Ib, the first contact of platelets with an injured vessel. Prostacyclin (prostaglandin I2) instead inhibits platelet activation."]], "c": 1, "cite": "Hematologic Medications.pptx, Slide 8", "qid": "uum8l5"}, {"topic": "Dabigatran and idarucizumab", "io": "Identify indications for commonly used hematologic drugs", "q": "In which situation is idarucizumab indicated for a patient taking dabigatran?", "opts": [["Before every dental cleaning", "Routine minor procedures are not listed; idarucizumab is for rapid reversal before emergency surgery or in uncontrolled bleeding, and clotting risk rises once it is given."], ["A routine level check", "Dabigatran needs no routine monitoring, and idarucizumab is not part of any check. It is given for emergency surgery or uncontrolled bleeding. Giving it needlessly would only raise the patient's clotting risk."], ["Stopping long-term therapy", "Ending long-term therapy does not call for an antidote. Idarucizumab is reserved for rapid reversal before emergency surgery or in uncontrolled bleeding. Once given, it raises clotting risk, so it is never used just to finish a course."], ["Emergency surgery", "Correct. Idarucizumab is indicated for rapid reversal of anticoagulation in dabigatran-treated patients who need emergency surgery or who have uncontrolled bleeding. Because clotting risk rises once it is given, it is kept for those urgent situations only."]], "c": 3, "cite": "Hematologic Medications.pptx, Slide 55", "qid": "1kzi99t"}, {"topic": "Adenosine", "io": "Describe absorption, distribution, metabolism, and excretion of antiarrhythmic drugs", "q": "Why is adenosine's effect so brief?", "opts": [["It is cleared unchanged by the kidneys", "Elimination unchanged by the kidneys describes dofetilide; adenosine's effect is brief because of its 10-second half-life."], ["It undergoes hepatic acetylation", "Acetylation describes procainamide and its active metabolite; adenosine's effect is brief because of its 10-second half-life."], ["It has extensive first-pass metabolism", "Extensive first-pass metabolism is why lidocaine is given intravenously; adenosine's effect is brief because of its half-life."], ["Its half-life is about 10 seconds", "Correct. Adenosine's half-life is about 10 seconds, so the pause it causes is brief."]], "c": 3, "cite": "Antiarrhythmics.pptx, Slide 41", "qid": "1t3wrcr"}, {"topic": "Inhaled corticosteroids", "io": "Identify respiratory drug classes and commonly prescribed drugs for pulmonary infections, asthma, and COPD/COLD", "q": "Fluticasone (Flovent) belongs to which drug class?", "opts": [["Long-acting beta-2 agonists", "The long-acting beta-2 agonists are formoterol and salmeterol; fluticasone is an inhaled corticosteroid, paired with salmeterol in Advair."], ["Leukotriene modifiers", "The leukotriene modifier is montelukast, an oral leukotriene D4 receptor antagonist; fluticasone is an inhaled corticosteroid."], ["Mast cell stabilizers", "The mast cell stabilizers are cromolyn and nedocromil, taken before antigen exposure; fluticasone is an inhaled corticosteroid."], ["Inhaled corticosteroids", "Correct. The inhaled corticosteroids are beclomethasone, budesonide, flunisolide, fluticasone (Flovent), mometasone and triamcinolone."]], "c": 3, "cite": "Pulmonology-2.pptx, Slide 72", "qid": "whkvd0"}, {"topic": "Monoclonal antibodies", "io": "Identify drug classes used in the treatment of cancer in the following categories: Monoclonal antibodies", "q": "What does the ending -umab, as in bevacizumab, mean?", "opts": [["A humanized antibody", "Correct. Antibody names ending in -umab are humanized and those ending in -ximab are chimeric. Alemtuzumab and bevacizumab are -umab antibodies; rituximab is the chimeric example. Bevacizumab's -umab ending is the tell that it is humanized."], ["A chimeric antibody", "Chimeric antibodies end in -ximab, such as rituximab, a human-murine antibody to CD20 on B lymphocytes. The -umab ending, as in bevacizumab and alemtuzumab, marks a humanized antibody instead."], ["An aromatase inhibitor", "Aromatase inhibitors are small hormonal drugs (anastrozole, letrozole, exemestane) that lower estrogen, and their names end in -ozole or -stane. The -umab ending marks a humanized monoclonal antibody."], ["A growth factor analog", "Growth factors are a group of biologics, but no -umab name denotes one. The -umab ending marks a humanized monoclonal antibody, as with bevacizumab and alemtuzumab."]], "c": 0, "cite": "Oncology Jax Pharmacology.pptx, Slide 67", "qid": "r5chbi"}, {"topic": "Microtubule and topoisomerase drugs", "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer", "q": "A 59-year-old woman on paclitaxel reports numbness and tingling in her hands and feet. Which listed toxicity is this?", "opts": [["Cerebellar syndrome", "Cerebellar syndrome (dysarthria, nystagmus, ataxia) is a pyrimidine analog toxicity seen with large cytarabine doses. Numbness and tingling in the hands and feet on paclitaxel is peripheral neuropathy."], ["Peripheral neuropathy", "Correct. Paclitaxel's listed neurotoxicity is peripheral neuropathy, with hypersensitivity as its other distinct toxicity. Numbness and tingling in the hands and feet on paclitaxel fit that. Both taxanes also cause myelosuppression."], ["Fluid retention", "Fluid retention is docetaxel's listed toxicity and causes swelling, not numbness. Paclitaxel's neurotoxicity is peripheral neuropathy. Paclitaxel's distinct toxicities are neuropathy and hypersensitivity."], ["Hand-foot syndrome", "Hand-foot syndrome is listed within vincristine's dose-limiting neurotoxicity, beside paralytic ileus and constipation, not with paclitaxel. Numbness and tingling on paclitaxel are its listed peripheral neuropathy."]], "c": 1, "cite": "Oncology Jax Pharmacology.pptx, Slides 36, 37", "qid": "122qyck"}, {"topic": "Andexanet alfa", "io": "Describe the molecular mechanism of action of hematologic drugs", "q": "What is andexanet alfa?", "opts": [["A modified version of factor Xa", "Correct. Andexanet alfa is a modified version of factor Xa, designed to reverse bleeding due to apixaban and rivaroxaban by giving those drugs a decoy to bind. It carries a boxed warning for secondary thrombosis."], ["An antibody against dabigatran", "A monoclonal antibody against dabigatran is idarucizumab. Andexanet alfa is a modified factor Xa that reverses apixaban and rivaroxaban. Idarucizumab neutralizes the drug itself; andexanet alfa acts as a factor Xa stand-in that the inhibitors bind."], ["A plasma product of clotting factors", "Ready-made clotting factors come in fresh frozen plasma (for serious warfarin bleeding) and prothrombin complex concentrate. Andexanet alfa is a modified version of factor Xa."], ["A protein that binds heparin", "A protein that binds heparin is protamine sulfate, the heparin reversal agent. Andexanet alfa is a modified version of factor Xa that reverses apixaban and rivaroxaban."]], "c": 0, "cite": "Hematologic Medications.pptx, Slide 59", "qid": "19ghdoi"}, {"topic": "Warfarin", "io": "Summarize side effects and toxic manifestations of hematologic drugs", "q": "A 44-year-old woman with protein C deficiency develops painful dark skin lesions a few days after starting warfarin. Which complication is this?", "opts": [["Heparin-induced thrombocytopenia", "Heparin-induced thrombocytopenia needs heparin and causes a falling platelet count with clots. Skin lesions after warfarin in protein C deficiency are warfarin skin necrosis."], ["An allergic iron reaction", "Allergic reactions belong to intravenous iron, which she has not had. Warfarin skin necrosis fits her protein C deficiency. The timing, a few days after starting warfarin, is the tell, because protein C falls first."], ["Warfarin skin necrosis", "Correct. Skin necrosis is a listed warfarin toxicity in patients with protein C or S deficiency. Protein C falls first on warfarin, and she started with too little. The lesions appearing a few days after the start, as protein C drops, is the decisive clue."], ["Extravasation injury", "Extravasation is tissue damage from certain chemotherapy drugs leaking from the vein. Warfarin taken by mouth causes skin necrosis in protein C deficiency. The tell is the timing: lesions a few days after starting warfarin, when protein C drops first."]], "c": 2, "cite": "Hematologic Medications.pptx, Slide 52", "qid": "1y7uk9w"}, {"topic": "Antimetabolites", "io": "Describe the molecular mechanisms of action for different classes of cancer medications", "q": "A 12-year-old girl receives leucovorin after high-dose methotrexate. How does leucovorin rescue her healthy cells?", "opts": [["It restarts dihydrofolate reductase", "Leucovorin does not reactivate the blocked enzyme; it supplies a reduced folate that bypasses the dihydrofolate reductase block altogether, so cells can make thymidylate and purines again."], ["It bypasses the enzyme block", "Correct. Methotrexate inhibits dihydrofolate reductase and reduces tetrahydrofolate stores. Leucovorin (folinic acid) is a reduced folate that bypasses the dihydrofolate reductase block, and its dosing and duration are set by methotrexate levels."], ["It directly metabolizes methotrexate", "Directly metabolizing methotrexate is glucarpidase, used in renal failure or very high levels. Leucovorin is a reduced folate that bypasses the dihydrofolate reductase block."], ["It alkalinizes the urine", "Alkalinizing the urine is sodium bicarbonate's role, preventing methotrexate precipitation in the tubules. Leucovorin rescue works inside cells: a reduced folate that bypasses the dihydrofolate reductase block."]], "c": 1, "cite": "Oncology Jax Pharmacology.pptx, Slides 34, 33", "qid": "c6om7p"}, {"topic": "Other types of therapy", "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies", "q": "What is the stated aim of biologics such as vaccines, monoclonal antibodies and cytokines?", "opts": [["To cross-link DNA strands", "Cross-linking DNA is how alkylating agents work, traditional chemotherapy acting on any phase. Biologics such as vaccines, antibodies and cytokines boost the host immune system."], ["To stabilize microtubules", "Stabilizing microtubules is the taxane mechanism, traditional chemotherapy acting in mitosis. Biologics instead boost the host immune system to fight cancerous cells."], ["To boost the host immune system", "Correct. Biologics (growth factors, vaccines, monoclonal antibodies, cytokines) boost the host immune system to fight cancerous cells. Targeted therapy, by contrast, uses small molecules against specific receptors."], ["To block hormone production", "Blocking sex hormone production is the aim of hormonal therapy for hormone-sensitive cancers. Biologics such as vaccines, antibodies and cytokines boost the host immune system."]], "c": 2, "cite": "Oncology Jax Pharmacology.pptx, Slide 21", "qid": "1c6yi8q"}, {"topic": "Warfarin toxicity and reversal", "io": "Identify indications for commonly used hematologic drugs", "q": "A patient on warfarin has an international normalized ratio above 5 and no serious bleeding. What is given?", "opts": [["Protamine sulfate", "Protamine sulfate binds and reverses heparin; it has no effect on warfarin. An international normalized ratio (INR) above 5 on warfarin is treated with vitamin K1 (phytonadione)."], ["Idarucizumab", "Idarucizumab is a monoclonal antibody against dabigatran, used for its reversal before emergency surgery or in uncontrolled bleeding. Warfarin's antidote is vitamin K1."], ["Andexanet alfa", "Andexanet alfa is a modified factor Xa designed to reverse apixaban and rivaroxaban, with a boxed warning for thrombosis. Warfarin is reversed with vitamin K1 (phytonadione)."], ["Phytonadione", "Correct. Above an international normalized ratio (INR) of 5, vitamin K1 (phytonadione) is given by mouth, intravenously or subcutaneously while warfarin is held. It is not an instant fix: it lets the liver make new clotting factors."]], "c": 3, "cite": "Hematologic Medications.pptx, Slide 52", "qid": "jphe97"}, {"topic": "Digoxin", "io": "Summarize side effects and toxic manifestations of antiarrhythmic drugs", "q": "Which central nervous system effects are listed for digoxin toxicity?", "opts": [["Neuropathy and ataxia", "Neuropathy, muscle weakness and ataxia belong to amiodarone; digoxin causes confusion and visual disturbances."], ["Tinnitus and blurred vision", "Tinnitus, dizziness and blurred vision are quinidine's cinchonism; digoxin causes confusion and visual disturbances."], ["Nystagmus and muscle twitches", "Nystagmus and muscle twitches belong to lidocaine's toxicity; digoxin causes confusion and visual disturbances."], ["Confusion and visual disturbances", "Correct. Digoxin's central nervous system toxicity includes confusion, delirium, headache, seizures and visual disturbances."]], "c": 3, "cite": "Antiarrhythmics.pptx, Slide 44", "qid": "y0rlz2"}, {"topic": "Reversal and heparin-induced thrombocytopenia", "io": "List commonly used protocols and patient monitoring for hematologic drugs", "q": "A patient on a heparin infusion develops major bleeding. Which drug reverses heparin?", "opts": [["Vitamin K1 (phytonadione)", "Vitamin K1 (phytonadione) reverses warfarin by giving the liver the substrate to make new clotting factors, which does nothing for heparin. Heparin is reversed with protamine sulfate, which binds the heparin molecule directly."], ["Protamine sulfate", "Correct. Bleeding is the main toxicity of unfractionated heparin (major bleeding 1-5% intravenously), and it is reversed with protamine sulfate, which binds heparin. Stopping the infusion is also part of management."], ["Idarucizumab", "Idarucizumab is a monoclonal antibody against dabigatran, used for rapid reversal in dabigatran-treated patients who are bleeding. It has no action on heparin, which is reversed with protamine sulfate binding the drug."], ["Andexanet alfa", "Andexanet alfa is a modified factor Xa designed to reverse bleeding from apixaban and rivaroxaban, the oral factor Xa inhibitors. Bleeding on a heparin infusion is reversed with protamine sulfate, which binds heparin."]], "c": 1, "cite": "Hematologic Medications.pptx, Slide 37", "qid": "169i0qm"}, {"topic": "Verapamil and diltiazem", "io": "Identify indications for commonly used antiarrhythmic drugs", "q": "Which arrhythmia is a listed indication for verapamil and diltiazem?", "opts": [["Supraventricular tachycardia", "Correct. Verapamil and diltiazem are listed for supraventricular tachycardia (paroxysmal) and atrial fibrillation."], ["Ventricular tachycardia", "Verapamil and diltiazem are to be avoided in ventricular arrhythmias; their indications are paroxysmal supraventricular tachycardia and atrial fibrillation."], ["Torsades de pointes", "Torsades de pointes is treated with intravenous magnesium sulfate; verapamil and diltiazem are listed for supraventricular tachycardia and atrial fibrillation."], ["Ventricular fibrillation", "Ventricular fibrillation is a ventricular arrhythmia, where verapamil and diltiazem are to be avoided; their indications are supraventricular."]], "c": 0, "cite": "Antiarrhythmics.pptx, Slide 39", "qid": "1nsx0n2"}, {"topic": "Nitrosoureas", "io": "Identify drug classes used in the treatment of cancer in the following categories: Traditional chemotherapy", "q": "Why are carmustine and lomustine used for brain cancers?", "opts": [["They are highly water soluble", "Water solubility would work against reaching the brain. The reason given for using carmustine and lomustine in brain cancers is the reverse: they are lipophilic, which carries them into brain tissue."], ["They are cell-cycle specific", "Nitrosoureas are alkylating agents, a cell-cycle non-specific class (the cell-cycle figure even lists them as acting in G0). Their use in brain cancers rests on lipophilicity, not on phase specificity."], ["They are lipophilic", "Correct. The nitrosoureas carmustine and lomustine are used to treat brain cancers due to their lipophilicity, which lets them cross into brain tissue. They are alkylating agents, so they also cause myelosuppression, with a nadir that may be delayed 4 to 6 weeks."], ["They inhibit topoisomerase I", "Topoisomerase I inhibition is the camptothecin mechanism (topotecan, irinotecan). Carmustine and lomustine are alkylating agents that bind DNA covalently; they are used in brain cancers because they are lipophilic."]], "c": 2, "cite": "Oncology Jax Pharmacology.pptx, Slide 46", "qid": "1m6306t"}, {"topic": "Pyrazinamide", "io": "Describe the molecular mechanism of action of drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "How does pyrazinamide stop mycobacterial growth?", "opts": [["It inhibits RNA polymerase", "Inhibiting the DNA-dependent RNA polymerase is rifampin's mechanism; pyrazinamide is converted to pyrazinoic acid, which lowers the pH."], ["Its acid product lowers the pH", "Correct. Pyrazinamide is converted to pyrazinoic acid, which lowers the pH so the bacteria cannot grow; it also enters macrophages."], ["It blocks mycolic acid synthesis", "Inhibiting mycolic acid production is isoniazid's mechanism; pyrazinamide works through pyrazinoic acid lowering the pH."], ["It weakens the cell wall", "Weakening the cell wall to let other agents in is ethambutol's action; pyrazinamide's pyrazinoic acid lowers the pH so bacteria cannot grow."]], "c": 1, "cite": "Pulmonology-2.pptx, Slide 45", "qid": "1tepoki"}, {"topic": "Heparins and heparin-induced thrombocytopenia", "io": "List commonly used protocols and patient monitoring for hematologic drugs", "q": "A 48-year-old woman with a pulmonary embolism is started on a continuous intravenous unfractionated heparin infusion. Which laboratory test is used to adjust the infusion?", "opts": [["International normalized ratio", "The international normalized ratio, calculated from the prothrombin time, is used for warfarin. Unfractionated heparin is followed with the activated partial thromboplastin time."], ["Anti-factor Xa assay", "The anti-factor Xa assay is for low molecular weight heparin in renal failure or at extremes of weight. Unfractionated heparin is followed with the activated partial thromboplastin time."], ["Activated partial thromboplastin time", "Correct. Unfractionated heparin is monitored with the activated partial thromboplastin time, expressed as a ratio of the patient's value to the normal control, with a therapeutic ratio of 1.5 to 2.5. The test depends on reagent and instrument."], ["Hemoglobin", "Hemoglobin monitors erythropoiesis stimulating agent therapy. An unfractionated heparin infusion is adjusted to the activated partial thromboplastin time. Low molecular weight heparin, by contrast, usually needs no routine test."]], "c": 2, "cite": "Hematologic Medications.pptx, Slide 36", "qid": "1du7txt"}, {"topic": "Empiric coverage", "io": "Identify indications for drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "A patient on a ventilator develops pneumonia and has risk factors for multidrug-resistant pathogens. Which empiric regimen is appropriate?", "opts": [["Imipenem-cilastatin, cefepime and vancomycin", "Imipenem-cilastatin and cefepime are both antipseudomonal beta-lactams; the second gram-negative agent must be a fluoroquinolone or an aminoglycoside."], ["Meropenem, gentamicin and linezolid", "Correct. Meropenem is an antipseudomonal carbapenem, gentamicin an aminoglycoside as the second gram-negative agent, and linezolid the gram-positive coverage."], ["Vancomycin, linezolid and ciprofloxacin", "Vancomycin and linezolid both cover methicillin-resistant Staphylococcus aureus (MRSA), leaving one gram-negative agent where two are needed."], ["Ceftriaxone, tobramycin and vancomycin", "Ceftriaxone is a limited-spectrum third-generation cephalosporin, not antipseudomonal; the beta-lactam must be antipseudomonal."]], "c": 1, "cite": "Pulmonology-2.pptx, Slide 23", "qid": "1oiqvpb"}, {"topic": "Potassium-sparing diuretics", "io": "Describe adverse effects of diuretics and heart failure drugs", "q": "Which potassium-sparing diuretic is associated with megaloblastic anemia?", "opts": [["Amiloride", "Amiloride's named reaction is azotemia; megaloblastic anemia is the one tied to triamterene."], ["Spironolactone", "Spironolactone's distinctive effects are on sex hormones, such as gynecomastia, not on red blood cell formation."], ["Triamterene", "Correct. Megaloblastic anemia is the reaction named for triamterene."], ["Eplerenone", "Eplerenone is notable for less androgen-receptor effect; it is not the agent tied to megaloblastic anemia."]], "c": 2, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 33", "qid": "1u7sei0"}, {"topic": "Tumor growth and cell kill", "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer", "q": "Chemotherapy follows first-order cell kill. What does a single dose kill?", "opts": [["A constant fraction of cells", "Correct. First-order cell kill means each dose kills a constant fraction of cells, not a fixed number (for example 99.9 percent, or 3 log units). Because a fraction always survives, repeated rounds are needed to reach every cell."], ["A constant number of cells", "A fixed number per dose would be zero-order kill. Chemotherapy kills a constant FRACTION, so the same dose that removes most of a large tumor removes the same proportion of a small one, leaving survivors each time."], ["Every cell in the dividing phase", "Even cycle-specific drugs do not clear every dividing cell in one dose. Kill is first order: each dose removes a constant fraction of the cells, which is why therapy is repeated in cycles."], ["The cells at the tumor's edge", "Nothing restricts kill to the tumor's edge; chemotherapy is systemic. Each dose kills a constant fraction of all the cells present, so a fraction always survives to be targeted by the next round."]], "c": 0, "cite": "Oncology Jax Pharmacology.pptx, Slide 9", "qid": "6ly9vj"}, {"topic": "Alkylating agents", "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer", "q": "A 41-year-old woman is about to receive cyclophosphamide. Which drug is given with vigorous hydration to protect her bladder?", "opts": [["Mesna", "Correct. Cyclophosphamide forms the toxic metabolite acrolein, which causes hemorrhagic cystitis. Mesna binds to and inactivates acrolein and should be administered with vigorous hydration. Bloody urine is the tell to prevent."], ["Dexrazoxane", "Dexrazoxane protects the heart from doxorubicin by chelating iron. Cyclophosphamide's danger is acrolein in the bladder, and mesna with vigorous hydration protects against it."], ["Sodium bicarbonate", "Sodium bicarbonate alkalinizes the urine to keep methotrexate from precipitating in the renal tubules. For cyclophosphamide, mesna inactivates acrolein to prevent hemorrhagic cystitis."], ["Leucovorin", "Leucovorin is the methotrexate rescue, a reduced folate that bypasses the dihydrofolate reductase block. Mesna is the bladder protector with cyclophosphamide. Leucovorin does not touch acrolein."]], "c": 0, "cite": "Oncology Jax Pharmacology.pptx, Slide 45", "qid": "2by7vo"}, {"topic": "Quinidine", "io": "Identify indications for commonly used antiarrhythmic drugs", "q": "Which is a listed indication for quinidine?", "opts": [["Maintaining rhythm in atrial fibrillation", "Correct. Quinidine is listed to maintain rhythm with atrial flutter or fibrillation and to control ventricular tachycardia; its use for conversion is very limited."], ["Slowing the ventricular rate in atrial fibrillation", "Slowing the ventricular rate is digoxin's listed indication; quinidine is used to maintain rhythm with atrial flutter or fibrillation."], ["Terminating torsades de pointes", "Torsades de pointes is treated with intravenous magnesium sulfate; quinidine itself causes torsades in 2 to 8 percent of patients."], ["Ending paroxysmal supraventricular tachycardia", "Paroxysmal supraventricular tachycardia is adenosine's listed indication; quinidine is used to maintain rhythm in atrial flutter or fibrillation."]], "c": 0, "cite": "Antiarrhythmics.pptx, Slide 10", "qid": "eqxp4m"}, {"topic": "Nitrogen mustards and mesna", "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer", "q": "Which toxicity is seen more with ifosfamide than with cyclophosphamide?", "opts": [["Hemorrhagic cystitis", "Hemorrhagic cystitis is shared: both cyclophosphamide and ifosfamide form acrolein, and mesna with vigorous hydration protects both. The toxicity that is singled out as more common with ifosfamide is central nervous system toxicity, encephalopathy."], ["Ototoxicity", "Ototoxicity is a platinum analog toxicity, beside nephrotoxicity and peripheral neuropathy. It is not listed for the nitrogen mustards; what distinguishes ifosfamide from cyclophosphamide is more central nervous system toxicity, encephalopathy."], ["Cardiomyopathy", "Cardiomyopathy and heart failure are the anthracycline toxicity, from free radicals the heart cannot detoxify. Neither nitrogen mustard lists it; ifosfamide stands apart from cyclophosphamide by causing more encephalopathy."], ["Encephalopathy", "Correct. Both nitrogen mustards cause central nervous system toxicity, but encephalopathy is listed as more common with ifosfamide. Both also form acrolein (hemorrhagic cystitis, prevented by mesna) and cause renal toxicity, alopecia and myelosuppression."]], "c": 3, "cite": "Oncology Jax Pharmacology.pptx, Slide 45", "qid": "d4bsec"}, {"topic": "Classification", "io": "Describe the molecular mechanism of action of antiarrhythmic drugs", "q": "Increasing the energy required for fibrillation is attributed to which antiarrhythmic mechanism?", "opts": [["Sodium channel blockade", "Sodium channel blockers act by decreasing excitability; raising the energy needed for fibrillation is the effect attributed to beta receptor blockade."], ["Potassium channel blockade", "Blocking potassium channels prolongs the action potential; the increased energy required for fibrillation is attributed to beta receptor blockade."], ["Beta receptor blockade", "Correct. Beta receptor blockade prolongs atrioventricular refractoriness, prolongs conduction and increases the energy required for fibrillation."], ["Calcium channel blockade", "Calcium channel blockers decrease the excitability of slow-response cells; increasing the fibrillation energy is attributed to beta receptor blockade."]], "c": 2, "cite": "Antiarrhythmics.pptx, Slide 4", "qid": "eb3wvz"}, {"topic": "Combination therapy", "io": "List commonly used protocols and patient monitoring for pulmonary infections, asthma, and COPD/COLD", "q": "Which four drugs make up the first two months of combination therapy for tuberculosis?", "opts": [["Isoniazid, rifampin, ethambutol, pyrazinamide", "Correct. The first two months combine isoniazid, rifampin, ethambutol and pyrazinamide, followed by four months of isoniazid and rifampin."], ["Isoniazid, rifampin, ethambutol, vancomycin", "Vancomycin is the empiric methicillin-resistant Staphylococcus aureus (MRSA) pneumonia drug; pyrazinamide completes the first-phase four with isoniazid, rifampin and ethambutol."], ["Isoniazid, rifampin, pyrazinamide, amikacin", "Amikacin is an aminoglycoside dosed by levels and limited by ototoxicity and nephrotoxicity; ethambutol completes the first-phase four with the other three."], ["Rifampin, ethambutol, pyrazinamide, doxycycline", "Doxycycline is a second-line outpatient choice for community-acquired pneumonia; isoniazid completes the first-phase four with rifampin, ethambutol and pyrazinamide."]], "c": 0, "cite": "Pulmonology-2.pptx, Slide 35", "qid": "1spafw7"}, {"topic": "Fulvestrant and the aromatase inhibitors", "io": "Identify drug classes used in the treatment of cancer in the following categories: Traditional chemotherapy", "q": "Exemestane is used in which women?", "opts": [["Those with osteoporosis", "Osteoporosis is the main use of raloxifene, which has estrogen effects in bone. Exemestane lowers estrogen and lists bone fractures as a more common toxicity, so it is not a bone drug; it is used when tamoxifen no longer works."], ["Those with a strong family history", "Women with a strong family history are the group in whom tamoxifen has been used to reduce breast tumor risk. Exemestane is used in women no longer sensitive to tamoxifen."], ["Those needing an injectable agent", "The injectable anti-estrogen is fulvestrant, given intramuscularly for hormone-sensitive metastatic breast cancer. Exemestane is the irreversible aromatase inhibitor used when a woman is no longer sensitive to tamoxifen."], ["Those no longer sensitive to tamoxifen", "Correct. Exemestane, an irreversible aromatase inhibitor that lowers estrogen by about 90 percent, is used in women no longer sensitive to tamoxifen. Its toxicities include nausea, hot flashes, edema and fatigue, with more visual disturbances and bone fractures."]], "c": 3, "cite": "Oncology Jax Pharmacology.pptx, Slide 59", "qid": "f5hefc"}, {"topic": "Warfarin monitoring", "io": "List commonly used protocols and patient monitoring for hematologic drugs", "q": "Why is warfarin followed with the international normalized ratio rather than the prothrombin time alone?", "opts": [["Prothrombin time misses factor VII", "The prothrombin time does measure factor VII, along with factors II and X. The international normalized ratio (INR) is used because the prothrombin time varies from lab to lab and needs normalizing."], ["Prothrombin time varies from lab to lab", "Correct. The prothrombin time is a measured value that varies from lab to lab, depending on the reagent. The international normalized ratio (INR) is calculated from it and normalizes for each reagent's International Sensitivity Index, so results compare everywhere."], ["The ratio measures warfarin levels", "Warfarin levels are not measured; the international normalized ratio (INR) is calculated from the patient's prothrombin time against a reference. Its purpose is to correct the lab-to-lab variation in the prothrombin time."], ["The ratio needs no blood sample", "The international normalized ratio (INR) is calculated from a prothrombin time, which is a blood test. It is used because it normalizes the prothrombin time, which varies between labs."]], "c": 1, "cite": "Hematologic Medications.pptx, Slide 50", "qid": "ketzkh"}, {"topic": "Antiplatelet drugs", "io": "Describe adverse effects of hematologic drugs", "q": "A 64-year-old woman receiving an infusion of a non-peptide glycoprotein IIb/IIIa inhibitor with heparin during an acute coronary event becomes dizzy, and her heart rate falls. Which drug's listed adverse effects match?", "opts": [["Heparin", "Heparin's listed toxicities are bleeding and heparin-induced thrombocytopenia, not bradycardia or dizziness. Those two are listed for tirofiban. A slowing heart rate during an infusion for a coronary event points to the glycoprotein IIb/IIIa inhibitor in the drip."], ["Aspirin", "Aspirin's problems are gastrointestinal effects and bleeding. Bradycardia with dizziness is listed for tirofiban. Aspirin does not slow the heart; a new bradycardia with dizziness during the infusion matches the glycoprotein IIb/IIIa inhibitor."], ["Ticagrelor", "Ticagrelor is not part of this infusion, and its listed effects are increased uric acid, major bleeding and dyspnea. Tirofiban lists bradycardia and dizziness. The tell is the heart rate: none of ticagrelor's listed effects slows the pulse."], ["Tirofiban", "Correct. Tirofiban, a non-peptide glycoprotein IIb/IIIa inhibitor with renal elimination, lists bleeding, bradycardia and dizziness as adverse effects. Both of her new findings are on that list. It is given with heparin."]], "c": 3, "cite": "Hematologic Medications.pptx, Slide 28", "qid": "1p3jhe5"}, {"topic": "Low molecular weight heparin", "io": "Outline appropriate patient education for hematologic drugs", "q": "A patient going home on enoxaparin after hip surgery asks how it is given. What is the correct teaching?", "opts": [["A tablet taken with food", "Enoxaparin is not an oral drug; the oral anticoagulants are warfarin, dabigatran, rivaroxaban, apixaban and edoxaban. Enoxaparin is given as a subcutaneous injection, without routine laboratory monitoring."], ["A continuous intravenous drip", "A continuous intravenous infusion, adjusted by the activated partial thromboplastin time, describes unfractionated heparin in the hospital. Enoxaparin is given as a subcutaneous injection and needs no routine monitoring."], ["An intramuscular injection", "Intramuscular injection is not a route for low molecular weight heparin. Enoxaparin is given as a subcutaneous injection, and outside renal failure or extremes of weight it needs no routine monitoring."], ["A subcutaneous injection", "Correct. Low molecular weight heparin such as enoxaparin is given subcutaneously as a fixed or weight-adjusted dose, and routine monitoring is not needed, which makes it practical outside the hospital."]], "c": 3, "cite": "Hematologic Medications.pptx, Slide 41", "qid": "1vy3usv"}, {"topic": "Potassium-sparing diuretics and aldosterone antagonists", "io": "Describe adverse effects of diuretics and heart failure drugs.", "q": "A 60-year-old man with advanced heart failure takes spironolactone and reports breast tenderness and enlargement. He wants to keep the benefit of the drug. Which change is most appropriate?", "opts": [["Switch to amiloride", "Amiloride is a potassium-sparing diuretic, and it is not the drug listed with less effect on androgen receptors; that drug is eplerenone."], ["Switch to eplerenone", "Correct. Eplerenone has less effect on androgen receptors and is listed with no gynecomastia, so it keeps the aldosterone antagonist benefit."], ["Add a thiazide diuretic", "A thiazide does nothing to relieve the androgen receptor effect and adds potassium loss and hyperglycemia."], ["Switch to acetazolamide", "A carbonic anhydrase inhibitor is a weak diuretic that causes metabolic acidosis and does not block aldosterone, so it would not keep the benefit."]], "c": 1, "cite": "Diuretics and Heart Failure Drugs.pptx, Slides 38, 26, 27, 31, 73", "qid": "rwm2zt"}, {"topic": "Skin supportive care", "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer", "q": "How is most chemotherapy extravasation managed locally?", "opts": [["Salt rinses and chlorhexidine", "Salt rinses and chlorhexidine are oral hygiene for mucositis, not a skin measure. Extravasation is managed locally with cold or hot compresses depending on the drug, plus hyaluronidase to aid absorption."], ["Cold or hot compresses by drug", "Correct. Extravasation of anthracyclines, vinca alkaloids or taxanes causes severe tissue damage; most can be managed with cold or hot compresses, the choice depending on the drug, and hyaluronidase can aid absorption."], ["Leucovorin at the site", "Leucovorin is the reduced folate that rescues cells from methotrexate; it is not a local extravasation treatment. Cold or hot compresses are used, depending on the drug."], ["Restarting the same vein", "Continuing to infuse into the same site is not a treatment. Extravasation is managed with cold or hot compresses depending on the drug, with hyaluronidase to aid absorption."]], "c": 1, "cite": "Oncology Jax Pharmacology.pptx, Slide 84", "qid": "1yzffyi"}, {"topic": "Inpatient pneumonia treatment", "io": "Identify respiratory drug classes and commonly prescribed drugs for pulmonary infections, asthma, and COPD/COLD", "q": "Which beta-lactam is listed for intravenous use in hospitalized patients with community-acquired pneumonia outside the intensive care unit?", "opts": [["Cefpodoxime", "Cefpodoxime is an outpatient beta-lactam for patients with resistance risk factors; the ward choices are cefotaxime, ceftriaxone and high-dose ampicillin."], ["Cefepime", "Cefepime is an antipseudomonal fourth-generation cephalosporin for broad nosocomial coverage, not a listed community-acquired ward choice."], ["Cefotaxime", "Correct. The intravenous beta-lactams for ward patients are cefotaxime, ceftriaxone and high-dose ampicillin, each given with a macrolide or doxycycline."], ["Ceftazidime", "Ceftazidime is an antipseudomonal cephalosporin that is rarely used; the ward beta-lactams are cefotaxime, ceftriaxone and high-dose ampicillin."]], "c": 2, "cite": "Pulmonology-2.pptx, Slide 15", "qid": "11ugp3a"}, {"topic": "Flecainide", "io": "Summarize side effects and toxic manifestations of antiarrhythmic drugs", "q": "Which arrhythmia can flecainide cause that resists treatment?", "opts": [["Atrial flutter", "Supraventricular arrhythmias are among flecainide's indications; the arrhythmia it can cause that resists treatment is ventricular tachycardia."], ["Ventricular tachycardia", "Correct. Flecainide's toxicity list includes ventricular tachycardia resistant to treatment, a form of the proarrhythmia every antiarrhythmic can cause."], ["Sinus bradycardia", "Bradycardia is listed for propafenone, through its beta-blocking activity; flecainide's treatment-resistant arrhythmia is ventricular tachycardia."], ["Complete heart block", "Heart block is listed for propranolol and digoxin; flecainide's treatment-resistant arrhythmia is ventricular tachycardia."]], "c": 1, "cite": "Antiarrhythmics.pptx, Slide 23", "qid": "1aqy8al"}, {"topic": "Thiazide calcium effects", "io": "Describe adverse effects of diuretics and heart failure drugs", "q": "Which electrolyte abnormality can thiazides cause that loop diuretics do not?", "opts": [["Hypokalemia", "Loop diuretics cause hypokalemia too, so it does not distinguish thiazides; hypercalcemia does."], ["Hypomagnesemia", "Loop diuretics also waste magnesium; hypercalcemia is the thiazide-specific abnormality."], ["Hypercalcemia", "Correct. Because thiazides decrease renal calcium excretion, serum calcium can rise, so hypercalcemia is a listed adverse effect."], ["Hyperkalemia", "Thiazides increase potassium loss and do not cause hyperkalemia; hypercalcemia is the thiazide-specific abnormality."]], "c": 2, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 27", "qid": "116bt2k"}, {"topic": "Anthracyclines", "io": "Describe the molecular mechanisms of action for different classes of cancer medications", "q": "Why is the heart especially injured by the anthracyclines?", "opts": [["It concentrates acrolein", "Acrolein is the cyclophosphamide and ifosfamide metabolite that injures the bladder. The heart is injured by anthracyclines because it cannot detoxify free radicals well."], ["Its cells divide rapidly", "Heart muscle is not among the rapidly dividing tissues (marrow, gut, hair, reproductive cells). Its anthracycline injury comes from a limited ability to detoxify free radicals."], ["It cannot detoxify their free radicals well", "Correct. Anthracycline cardiomyopathy is due to the limited ability of the myocardium to detoxify free radicals, which the drugs generate. Dexrazoxane protects the heart by chelating iron so the free radicals are not generated."], ["The drug precipitates in its vessels", "Precipitation is methotrexate's mechanism of kidney injury, in the renal tubules. Anthracyclines injure the heart through free radicals the myocardium cannot detoxify well."]], "c": 2, "cite": "Oncology Jax Pharmacology.pptx, Slide 42", "qid": "qp3rcl"}, {"topic": "Spacers and holding chambers", "io": "Outline appropriate patient education for drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "What does a spacer or valve holding chamber do to the particles the patient inhales?", "opts": [["Raises the share of large, heavy particles", "The chamber retains the large particles rather than delivering more of them; what reaches the patient is a higher proportion of small, respirable particles."], ["Turns the liquid medication into a powder", "Medication in powder form belongs to the dry powder inhaler; a spacer leaves a higher proportion of small, respirable particles by retaining large ones."], ["Raises the total dose that is delivered", "A bigger overall dose is a feature of the nebulizer; a spacer retains large particles so a higher proportion of small, respirable particles is inhaled."], ["Raises the share of small, respirable particles", "Correct. Spacers and valve holding chambers are intended to retain the large particles emitted from the inhaler, leaving a higher proportion of smaller, respirable particles."]], "c": 3, "cite": "Pulmonology-2.pptx, Slide 95", "qid": "1huwnxy"}, {"topic": "Beta blockers in heart failure", "io": "Identify diuretics and heart failure drug classes and commonly prescribed diuretics and heart failure drugs", "q": "Which three beta blockers reduce mortality in heart failure?", "opts": [["Carvedilol, metoprolol succinate, bisoprolol", "Correct. Carvedilol, metoprolol succinate XL (extended release) and bisoprolol are the beta blockers with a mortality benefit in heart failure, even though beta blockers were classically considered contraindicated in it. To use them, the patient should be stable first (in hospital preferred), start at very low doses and titrate up slowly over 6 to 8 weeks."], ["Metoprolol tartrate, atenolol, nadolol", "Metoprolol is half right, but the form with a mortality benefit is metoprolol succinate XL (extended release), not the tartrate salt, and atenolol and nadolol are not on the list at all. The named three are carvedilol, metoprolol succinate XL and bisoprolol. The tell: the wrong form of metoprolol does not earn the benefit."], ["Propranolol, labetalol, acebutolol", "None of these three is among the beta blockers with a mortality benefit, and the benefit is not a class effect: beta blockers were classically considered contraindicated in heart failure. Only carvedilol, metoprolol succinate XL (extended release) and bisoprolol carry it. The tell: this option has neither carvedilol nor bisoprolol."], ["Esmolol, timolol, labetalol", "Esmolol, timolol and labetalol are beta blockers, but none is among the three with a mortality benefit in heart failure. Those three, carvedilol, metoprolol succinate XL (extended release) and bisoprolol, are started in a stable patient at very low doses and titrated up slowly. The tell: the right set includes a metoprolol; this one has none."]], "c": 0, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 57", "qid": "gc97f0"}, {"topic": "Dosing and administration", "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer", "q": "Many chemotherapy regimens are count dependent. Which counts are monitored before a dose?", "opts": [["Hemoglobin and red cells", "Red cell indices are not the listed counts; anemia appears months after chemotherapy because red cells live about 120 days. Count-dependent regimens follow platelets and the absolute neutrophil count."], ["Monocytes and eosinophils", "These cell counts are not what count-dependent chemotherapy follows. The listed counts are platelets and the absolute neutrophil count, which recover on different timescales after each dose."], ["Lymphocytes and basophils", "Lymphocyte and basophil counts are not the listed triggers for dosing. Count-dependent regimens are timed to recovery of the platelets and the absolute neutrophil count."], ["Platelets and neutrophils", "Correct. Many regimens are count dependent because the blood-forming system needs varying time to recover, so platelets and the absolute neutrophil count (ANC) are monitored before the next dose, along with renal and hepatic function."]], "c": 3, "cite": "Oncology Jax Pharmacology.pptx, Slide 79", "qid": "14820yt"}, {"topic": "Clopidogrel, prasugrel and ticagrelor", "io": "Identify hematologic drug classes and commonly used hematologic drugs", "q": "Which drug belongs to the ADP (adenosine diphosphate) receptor blocker class?", "opts": [["Eptifibatide", "Eptifibatide is a peptide inhibitor of fibrinogen binding to glycoprotein IIb/IIIa, given by infusion. The ADP (adenosine diphosphate) receptor blockers are clopidogrel, ticagrelor and prasugrel."], ["Prasugrel", "Correct. The ADP (adenosine diphosphate) receptor blockers are clopidogrel, ticagrelor and prasugrel; all bind the P2Y12 receptor and are synergistic with aspirin. Abciximab, eptifibatide and tirofiban are glycoprotein IIb/IIIa blockers."], ["Tirofiban", "Tirofiban is a non-peptide glycoprotein IIb/IIIa blocker given by infusion with heparin. Prasugrel, with clopidogrel and ticagrelor, makes up the ADP (adenosine diphosphate) receptor blocker class."], ["Abciximab", "Abciximab is a monoclonal antibody glycoprotein IIb/IIIa blocker given by infusion. The ADP (adenosine diphosphate) receptor blockers are clopidogrel, ticagrelor and prasugrel."]], "c": 1, "cite": "Hematologic Medications.pptx, Slide 22", "qid": "1a4ryyu"}, {"topic": "Varenicline", "io": "Describe adverse effects of drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "Which side effects are listed for varenicline?", "opts": [["Tachyarrhythmias and hypertension", "Tachyarrhythmias and hypertension are the reason for caution with nicotine replacement in cardiovascular problems; varenicline causes nausea, sleep disturbance and headache."], ["Orange tears, sweat and urine", "Orange-colored secretions are a rifampin effect; varenicline's listed side effects are nausea, sleep disturbance and headache."], ["Nausea, sleep disturbance and headache", "Correct. Varenicline's listed side effects are nausea, sleep disturbance and headache, and it carries a black box warning for neuropsychiatric events."], ["Oral thrush and growth delay", "Oral candidiasis and growth suppression in children belong to inhaled corticosteroids; varenicline causes nausea, sleep disturbance and headache."]], "c": 2, "cite": "Pulmonology-2.pptx, Slide 107", "qid": "48nsoy"}, {"topic": "Iron therapy", "io": "Identify indications for commonly used hematologic drugs", "q": "Which patients are more likely to need intravenous rather than oral iron?", "opts": [["Those with mild constipation", "Constipation is a common oral iron effect, but it alone does not move a patient to intravenous iron. Patients on renal replacement therapy are the ones more likely to need it."], ["Those starting iron for the first time", "A first start is when oral therapy is preferred, because it has fewer side effects and is cheaper. Patients on renal replacement therapy are more likely to need intravenous iron."], ["Those on renal replacement therapy", "Correct. Patients on renal replacement therapy are more likely to need intravenous iron; in chronic kidney disease oral iron alone may be insufficient because only about 10 percent is absorbed. Slower infusions limit its infusion reactions."], ["Those with a hemoglobin above 13", "A hemoglobin above 13 g/dL is a level to avoid with an erythropoiesis stimulating agent, not a reason for intravenous iron. Patients on renal replacement therapy are more likely to need it."]], "c": 2, "cite": "Hematologic Medications.pptx, Slides 66, 63", "qid": "19c8qqs"}, {"topic": "Propranolol", "io": "Identify indications for commonly used antiarrhythmic drugs", "q": "Which arrhythmias are a listed indication for propranolol?", "opts": [["Torsades de pointes", "Torsades de pointes is treated with intravenous magnesium sulfate; propranolol is listed for supraventricular arrhythmias."], ["Refractory ventricular tachycardia", "Recurrent ventricular tachycardia resistant to other drugs is an amiodarone (class III) indication; propranolol is listed for supraventricular arrhythmias."], ["Supraventricular arrhythmias", "Correct. Propranolol is listed for supraventricular arrhythmias, ventricular ectopic beats and myocardial infarction."], ["Sustained ventricular arrhythmias", "Life-threatening sustained ventricular arrhythmias are a flecainide (class IC) indication; propranolol is listed for supraventricular arrhythmias."]], "c": 2, "cite": "Antiarrhythmics.pptx, Slide 27", "qid": "wcmbdy"}, {"topic": "Interactions", "io": "Discuss potential drug-drug, drug-food, and drug-herb interactions with diuretics and heart failure drugs", "q": "Which diuretic-related abnormality raises the risk of digoxin toxicity?", "opts": [["Hypokalemia", "Correct. Hypokalemia, especially from loop or thiazide diuretics, raises digitalis toxicity and arrhythmia risk, together with hypomagnesemia."], ["Hyperuricemia", "Hyperuricemia from diuretics causes gout but does not raise digitalis toxicity; potassium and magnesium loss does."], ["Hyponatremia", "Hyponatremia from loop diuretics can cause seizures but is not the electrolyte problem that raises digitalis toxicity; hypokalemia is."], ["Hypophosphatemia", "Phosphate is not the electrolyte named; the diuretic interaction with digitalis is hypokalemia and hypomagnesemia causing arrhythmias."]], "c": 0, "cite": "Diuretics and Heart Failure Drugs.pptx, Slide 19", "qid": "1ctjpn3"}, {"topic": "Acute bronchitis", "io": "Identify indications for drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "Which drug group is part of the supportive care for acute bronchitis?", "opts": [["Antihistamines", "Antihistamines may be avoided in acute bronchitis because they dehydrate bronchial secretions and may prolong symptoms; antitussives are part of supportive care."], ["Sympathomimetics", "Sympathomimetics may be avoided because they dehydrate bronchial secretions and may prolong symptoms; antitussives are part of supportive care."], ["Antitussives", "Correct. Supportive care for acute bronchitis is analgesics, antipyretics, antitussives and fluids."], ["Macrolides", "Routine antibiotics such as macrolides are not recommended for acute bronchitis; supportive care is analgesics, antipyretics, antitussives and fluids."]], "c": 2, "cite": "Pulmonology-2.pptx, Slide 7", "qid": "3esy8f"}, {"topic": "Treatment approaches", "io": "Identify respiratory drug classes and commonly prescribed drugs for pulmonary infections, asthma, and COPD/COLD", "q": "Besides short-acting beta-2 agonists and systemic corticosteroids, which drug group is a quick-relief asthma medication?", "opts": [["Leukotriene modifiers", "Leukotriene modifiers are long-term controller medications, alongside inhaled corticosteroids and mast cell stabilizers; anticholinergics are for quick relief."], ["Anticholinergics", "Correct. The quick-relief medications are short-acting beta-2 agonists, anticholinergics and systemic corticosteroids."], ["Mast cell stabilizers", "Mast cell stabilizers are long-term controllers that must be taken regularly; the third quick-relief group is the anticholinergics."], ["Methylxanthines", "Methylxanthines such as theophylline are long-term controller medications; anticholinergics are listed among the quick-relief medications."]], "c": 1, "cite": "Pulmonology-2.pptx, Slide 67", "qid": "h8acxi"}, {"topic": "Asthma basics", "io": "Describe the molecular mechanism of action of drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "Which type of inflammation of the bronchial mucosa characterizes asthma?", "opts": [["Eosinophilic", "Correct. Asthma is widespread, reversible narrowing of the bronchial airways with eosinophilic inflammation of the bronchial mucosa and a marked increase in bronchial responsiveness."], ["Neutrophilic", "Neutrophilic inflammation is not how asthma is characterized; the inflammation of the bronchial mucosa that characterizes asthma is eosinophilic."], ["Granulomatous", "Granulomatous inflammation is not how asthma is described; asthma is eosinophilic inflammation of the bronchial mucosa, with thickening of that mucosa."], ["Lymphocytic", "Lymphocytic inflammation is not how asthma is characterized; the inflammation of the bronchial mucosa that characterizes asthma is eosinophilic."]], "c": 0, "cite": "Pulmonology-2.pptx, Slide 57", "qid": "1tjpjgf"}, {"topic": "Purine analogs", "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer", "q": "Why can two patients given the same mercaptopurine regimen have very different toxicity?", "opts": [["Tumor doubling time", "Doubling time reflects how aggressive the tumor is, not how the patient handles the drug. The variation in mercaptopurine toxicity comes from pharmacogenetic differences in enzyme expression."], ["Albumin binding level", "Albumin displacement raises the toxicity of methotrexate, which is highly protein bound. Mercaptopurine toxicity varies with pharmacogenetic changes in enzyme expression."], ["Inherited enzymes", "Correct. Pharmacogenetic changes in enzyme expression can lead to worsened toxicity with mercaptopurine and thioguanine, which is why genetics can make a patient a better or worse candidate and guide the regimen."], ["Their urine pH", "Urine pH matters for methotrexate, which precipitates in the renal tubules unless the urine is alkalinized. Mercaptopurine toxicity varies with inherited enzyme expression."]], "c": 2, "cite": "Oncology Jax Pharmacology.pptx, Slide 32", "qid": "349epl"}, {"topic": "Beta-2 agonists", "io": "Describe the molecular mechanism of action of drugs used for pulmonary infections, asthma, and COPD/COLD", "q": "Beta-2 agonists relax airway smooth muscle by increasing which intracellular messenger?", "opts": [["Cyclic guanosine monophosphate", "Cyclic guanosine monophosphate rises, with cyclic adenosine monophosphate, when theophylline inhibits phosphodiesterase; beta-2 agonists act by increasing cyclic adenosine monophosphate."], ["Intracellular calcium", "Calcium entering through L-type channels or released from the sarcoplasmic reticulum binds calmodulin and drives contraction; beta-2 agonists raise cyclic adenosine monophosphate instead."], ["Cyclic adenosine monophosphate", "Correct. Beta-2 agonists increase cyclic adenosine monophosphate, which inhibits myosin light chain kinase and relaxes airway smooth muscle."], ["Acetylcholine", "Acetylcholine acts on muscarinic receptors, which ipratropium blocks to cause bronchodilation; beta-2 agonists act by increasing cyclic adenosine monophosphate."]], "c": 2, "cite": "Pulmonology-2.pptx, Slide 68", "qid": "6y848l"}, {"topic": "Bronchitis and community-acquired pneumonia", "io": "List commonly used protocols and patient monitoring for pulmonary infections, asthma, and COPD/COLD", "q": "A 34-year-old man has had a cough, low-grade fever and chest soreness for three days, starting after a cold. He is diagnosed with acute bronchitis and is otherwise well. Which approach is recommended?", "opts": [["A macrolide such as azithromycin", "Antibiotics are considered only when symptoms persist beyond 5 days and bacteria may be involved; at three days, routine antibiotics are not recommended and care is supportive."], ["Doxycycline for possible Mycoplasma", "Doxycycline is preferred once Mycoplasma is documented, because of macrolide resistance; nothing documents it here, so supportive care without an antibiotic is the approach."], ["A respiratory fluoroquinolone", "A respiratory fluoroquinolone is avoided unless there was recent antibiotic exposure, because of the risk of resistant Streptococcus pneumoniae; this self-limited illness needs supportive care."], ["Symptomatic care, no antibiotic", "Correct. Acute bronchitis is usually viral (rhinovirus, coronavirus, influenza, adenovirus) and generally self-limited, so care is symptomatic and supportive (analgesics, antipyretics, antitussives, fluids); routine antibiotics are not recommended."]], "c": 3, "cite": "Pulmonology-2.pptx, Slide 8", "qid": "1cu1ys"}, {"topic": "Inhalers and status asthmaticus", "io": "List commonly used protocols and patient monitoring for pulmonary infections, asthma, and COPD/COLD", "q": "A 32-year-old woman in status asthmaticus is intubated after continuous nebulized albuterol, intravenous steroids and magnesium have failed. Which drug may be added now that she is intubated?", "opts": [["Salmeterol", "Salmeterol is a long-acting beta-2 agonist controller that is not used alone for asthma and is not part of the status asthmaticus algorithm; ketamine is added if intubated."], ["Cromolyn sodium", "Cromolyn sodium is a preventive mast cell stabilizer that must be taken before an antigen insult; the status asthmaticus algorithm adds ketamine once she is intubated."], ["Omalizumab", "Omalizumab is a subcutaneous anti-immunoglobulin E antibody for long-term control; the status asthmaticus algorithm adds ketamine when the patient is intubated."], ["Ketamine", "Correct. Ketamine is used in status asthmaticus once the patient is intubated: a dissociative anesthetic (N-methyl-D-aspartate receptor antagonist) that increases catecholamine release and causes bronchodilation."]], "c": 3, "cite": "Pulmonology-2.pptx, Slide 99", "qid": "u3uvxd"}, {"topic": "Anemia", "io": "List commonly used protocols and patient monitoring for hematologic drugs", "q": "A 61-year-old woman with chronic kidney disease has been on epoetin alfa for three months, but her hemoglobin keeps drifting down. Which is the most likely gap in her therapy?", "opts": [["Iron is not being supplemented", "Correct. Hemoglobin may still decrease if iron is not correctly supplemented, and most patients with chronic kidney disease receiving an erythropoiesis stimulating agent require iron. Iron status should be checked to confirm the gap."], ["The hemoglobin target is too low", "Raising the target does not explain a falling hemoglobin, and keeping it above 13 g/dL increases mortality. The usual gap is missing iron. Iron status is checked to catch this."], ["She needs an anticoagulant", "An anticoagulant would add bleeding risk and does nothing for red cell production. The usual gap is iron. Most patients with chronic kidney disease on these agents need iron, and hemoglobin falls without it."], ["The agent causes hemolysis", "Hemolysis is not a listed effect. A falling hemoglobin on the agent usually means iron is not being supplemented. Most patients with chronic kidney disease on these agents need iron, and iron status is checked to catch the gap."]], "c": 0, "cite": "Hematologic Medications.pptx, Slides 61, 63", "qid": "1mjabf4"}, {"topic": "Oral anticoagulants and reversal", "io": "Summarize side effects and toxic manifestations of hematologic drugs", "q": "A 68-year-old man received andexanet alfa for a rivaroxaban-related bleed. Over the next days, which complication should the team watch for most closely?", "opts": [["A new thrombosis", "Correct. Andexanet alfa carries a boxed warning for secondary thrombosis, including myocardial infarction, ischemic stroke, venous thromboembolism and death, because reversing the factor Xa inhibitor leaves the patient unprotected."], ["Recurrent heavy bleeding", "Andexanet alfa is given to stop bleeding; its boxed warning points the other way, to new clots. Thrombosis is the watch point. That boxed warning covers myocardial infarction, stroke, venous thromboembolism and death."], ["Heparin-induced thrombocytopenia", "Heparin-induced thrombocytopenia follows heparin exposure, not andexanet alfa. The boxed warning is secondary thrombosis. That warning lists myocardial infarction, ischemic stroke, venous thromboembolism and death."], ["Hemorrhagic cystitis", "Hemorrhagic cystitis comes from acrolein, a chemotherapy metabolite. After andexanet alfa the concern is secondary thrombosis. That boxed warning lists myocardial infarction, ischemic stroke, venous thromboembolism and death."]], "c": 0, "cite": "Hematologic Medications.pptx, Slide 59", "qid": "155admi"}, {"topic": "Taxanes", "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer", "q": "Which taxane is listed with fluid retention?", "opts": [["Paclitaxel", "Paclitaxel is the other taxane, but its listed toxicities are neurotoxicity (peripheral neuropathies) and hypersensitivity, not fluid retention. Fluid retention is the listed docetaxel toxicity, and both taxanes cause myelosuppression."], ["Docetaxel", "Correct. Docetaxel's listed toxicity is fluid retention, while paclitaxel's are neurotoxicity (peripheral neuropathy) and hypersensitivity. Both taxanes cause myelosuppression, and both require pretreatment with corticosteroids to limit side effects."], ["Vincristine", "Vincristine is a vinca alkaloid whose dose-limiting toxicity is neurotoxicity with paralytic ileus and constipation. The taxane with fluid retention is docetaxel."], ["Vinorelbine", "Vinorelbine is a vinca alkaloid, not a taxane, and its listed dose limit is myelosuppression, not fluid retention. Among the taxanes, fluid retention belongs to docetaxel, while paclitaxel causes neuropathy and hypersensitivity."]], "c": 1, "cite": "Oncology Jax Pharmacology.pptx, Slide 36", "qid": "12v9stp"}, {"topic": "Aspirin and other NSAIDs", "io": "List commonly used protocols and patient monitoring for hematologic drugs", "q": "Which of these reversible NSAIDs (nonsteroidal anti-inflammatory drugs) has the LONGEST-lasting effect on platelet cyclooxygenase?", "opts": [["Piroxicam", "Correct. Among the reversible inhibitors, piroxicam's platelet effect lasts the longest, about 72 hours, against 48 hours for naproxen, diclofenac and indomethacin and 24 hours for ibuprofen. All of these still have very little antiplatelet activity."], ["Ibuprofen", "Ibuprofen's platelet effect is among the shortest, about 24 hours, because it is a reversible inhibitor. Piroxicam lasts longest of the reversible NSAIDs (nonsteroidal anti-inflammatory drugs), about 72 hours."], ["Naproxen", "Naproxen's effect lasts about 48 hours, in the middle group with diclofenac and indomethacin. Piroxicam outlasts it at about 72 hours among the reversible NSAIDs (nonsteroidal anti-inflammatory drugs)."], ["Indomethacin", "Indomethacin lasts about 48 hours, grouped with naproxen and diclofenac. The longest-acting reversible NSAID (nonsteroidal anti-inflammatory drug) on the list is piroxicam, about 72 hours."]], "c": 0, "cite": "Hematologic Medications.pptx, Slide 19", "qid": "1lgp9bm"}, {"topic": "Toxicity and education", "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer", "q": "Which chemotherapy effect on hair should a patient be warned about?", "opts": [["Alopecia", "Correct. Hair cells grow rapidly, so chemotherapy causes alopecia. It is very distressing for patients, and there is no good pharmacotherapy to prevent it, so warning the patient ahead of time matters."], ["Hirsutism", "Hirsutism (excess hair) is not a listed chemotherapy effect on hair. Hair cells are among the cells with the highest growth rates, so chemotherapy kills them and causes alopecia, which has no good pharmacotherapy."], ["Hair turning red", "The red discoloration listed with chemotherapy is of the urine and sweat, an anthracycline effect, not of the hair. What happens to the rapidly dividing hair cells is that they are killed, so the effect to warn about is alopecia."], ["Faster hair growth", "Chemotherapy kills rapidly dividing cells, and hair cells are among those with the highest growth rates, so the hair is lost rather than grown faster. The effect to warn about is alopecia, which has no good pharmacotherapy."]], "c": 0, "cite": "Oncology Jax Pharmacology.pptx, Slides 23, 84", "qid": "16hom26"}];
+const LTR = ["A","B","C","D","E","F","G","H"];   /* the book questions run to seven choices */
+/* The objective chip used to be built as ioLabel(q.io) unconditionally,
+   so any quiz whose stored io already began with "Objective" rendered as
+   "Objective Objective a - ...". 2,075 questions across Semester 2 did. The
+   data is fixed, but building the label here instead means a pool that stores
+   the prefix can never resurrect the bug -- and it handles the plural form
+   ("Objectives b, c & d") that a blind strip would have turned into
+   "Objective s b, c & d". */
+function ioLabel(io){
+  io = String(io == null ? "" : io).trim();
+  // A label that already opens with its own heading word is left alone: a
+  // picture-identification quiz groups by anatomical region or by disease
+  // category, and "Objective Region — Cornea" reads as a mistake.
+  return /^(objectives?|region|category|group|topic)\b/i.test(io) ? io : "Objective " + io;
+}
+let order=[], idx=0, score=0, answers=[];
+/* Running comparison against the class, filled in by showClassPicks. */
+var classCmp={sum:0,n:0}, classSeen={};
+let deferFeedback=false, flagNav=false, hardCutoff=false, cutoffMs=0, flagged=new Set(), autoSubmitTriggered=false;
+let crossedOut = {};
+function isCrossed(qi,ci){ return !!(crossedOut[qi] && crossedOut[qi].has(ci)); }
+function toggleCross(qi,ci){
+  if(!crossedOut[qi]) crossedOut[qi] = new Set();
+  const s = crossedOut[qi];
+  if(s.has(ci)) s.delete(ci); else s.add(ci);
+  saveProgress();
+}
+function addCrossToggle(b,i){
+  if(isCrossed(idx,i)) b.classList.add("crossed");
+  const x = document.createElement("span");
+  x.className = "cross-toggle";
+  x.title = "Cross out this choice";
+  x.innerHTML = "&#10005;";
+  x.onclick = (e)=>{ e.stopPropagation(); toggleCross(idx,i); renderQ(); };
+  b.appendChild(x);
+}
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+let timerAccumMs=0, timerStartedAt=null, timerInterval=null;
+function currentElapsedMs(){ return timerAccumMs + (timerStartedAt ? Date.now()-timerStartedAt : 0); }
+function fmtTime(ms){
+  let s=Math.floor(ms/1000); const h=Math.floor(s/3600); s-=h*3600;
+  const m=Math.floor(s/60); s-=m*60;
+  const pad=n=>String(n).padStart(2,"0");
+  return h>0 ? (h+":"+pad(m)+":"+pad(s)) : (pad(m)+":"+pad(s));
+}
+function updateTimerDisplay(){
+  const el=document.getElementById('timerpill'); if(!el) return;
+  if(deferFeedback && hardCutoff){
+    const remain = Math.max(0, cutoffMs - currentElapsedMs());
+    el.textContent = fmtTime(remain);
+    el.classList.toggle('danger', remain <= cutoffMs*0.2);
+    if(remain <= 0 && !autoSubmitTriggered){ autoSubmitTriggered = true; submitExam(true); }
+  } else {
+    el.textContent = fmtTime(currentElapsedMs());
+  }
+}
+function startTimerInterval(){ if(timerInterval) clearInterval(timerInterval); timerInterval=setInterval(updateTimerDisplay,1000); updateTimerDisplay(); }
+function stopTimerInterval(){ if(timerInterval){clearInterval(timerInterval); timerInterval=null;} }
+function pauseQuiz(){
+  timerAccumMs = currentElapsedMs(); timerStartedAt = null; stopTimerInterval();
+  saveProgress();
+  window.openPauseOverlay({ onResume: function(){ timerStartedAt = Date.now(); startTimerInterval(); } });
+}
+function applyExamModeUI(){
+  document.getElementById('scoretxt').classList.toggle('hidden', holdFeedback());
+  document.getElementById('examtoolbar').classList.toggle('hidden', !flagNav);
+  document.getElementById('timerpill').classList.add('examctl-timer');
+  if (flagNav && viewMode !== "scroll" && window.startExamModeTour) window.startExamModeTour();
+}
+
+const PKEY = "qp:"+location.pathname, CKEY = "qc:"+location.pathname;
+/* Saved-progress signature (2026-09-27). The saved attempt stores `order`
+   (indices into QUESTIONS) and `answers`, so after a page is re-rendered with
+   different questions a resumed attempt would land on new questions carrying
+   the old answers. QSIG is a short hash of the stems; it is saved with the
+   progress, and a saved attempt whose signature differs is discarded on load.
+   A saved attempt with NO signature predates this guard: it is discarded only
+   on pages rendered with progress_sig_strict=True (render.py), so re-rendering
+   an unchanged quiz never wipes the attempts students already have in flight.
+   Only the resumable qp: state is discarded -- never qc: (completion) or the
+   qm: missed-question records theme.js writes. */
+const PROGRESS_SIG_STRICT = false;
+const QSIG = (function(){ let h = 0x811c9dc5; const s = QUESTIONS.map(q => q.q).join("\n");
+  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return QUESTIONS.length + "-" + (h >>> 0).toString(36); })();
+let progressDiscarded = false;
+function saveProgress(){ const co={}; for(const k in crossedOut) co[k]=Array.from(crossedOut[k]); localStorage.setItem(PKEY, JSON.stringify({sig: QSIG, idx, score, answers, order, timerMs: currentElapsedMs(), deferFeedback, flagNav, hardCutoff, cutoffMs, viewMode, flagged: Array.from(flagged), crossedOut: co})); }
+function clearProgress(){ localStorage.removeItem(PKEY); }
+function loadProgress(){
+  let s; try { s = JSON.parse(localStorage.getItem(PKEY)); } catch(e){ s = null; }
+  if(!s || typeof s !== 'object') return null;
+  const stale = (s.sig === undefined || s.sig === null) ? PROGRESS_SIG_STRICT : s.sig !== QSIG;
+  if(stale){ try { localStorage.removeItem(PKEY); } catch(e){} progressDiscarded = true; return null; }
+  return s;
+}
+function markCompleted(score, total, timeMs){ localStorage.setItem(CKEY, JSON.stringify({score, total, timeMs, sig: QSIG})); }
+function saveReview(){ try{ const c=document.getElementById('results').cloneNode(true); c.querySelectorAll('button, a.btn, .result-actions').forEach(n=>n.remove()); const cur=JSON.parse(localStorage.getItem(CKEY)||'{}'); localStorage.setItem(CKEY, JSON.stringify(Object.assign(cur,{reviewHTML:c.innerHTML}))); }catch(e){} }
+
+var viewMode = 'paged';
+function setView(v){
+  viewMode = v;
+  document.querySelectorAll('#view-seg .seg-btn').forEach(function(b){
+    b.classList.toggle('is-on', b.getAttribute('data-view')===v);
+  });
+}
+
+/* Choose which questions this attempt uses.
+
+   NOT a slice. Every set on this site is built with deliberate objective
+   coverage and an even spread of correct answers across A-D; taking the first
+   N throws both away, and a student drilling 15 of 30 would get a quiz that
+   silently skips an objective or lands five answers on B.
+
+   Round-robin across objectives first, so coverage degrades as slowly as the
+   count allows. Then rebalance answer positions by swapping in questions with
+   under-represented letters where the objective mix permits. Below the number
+   of objectives, full coverage is arithmetically impossible and the sample just
+   spreads as widely as it can. */
+function pickOrder(n){
+  var all = QUESTIONS.map(function(_,i){ return i; });
+  if(!n || n >= all.length) return all;
+
+  var byIO = {};
+  all.forEach(function(i){ (byIO[QUESTIONS[i].io] = byIO[QUESTIONS[i].io] || []).push(i); });
+  Object.keys(byIO).forEach(function(k){ shuffleArray(byIO[k]); });
+
+  var ios = Object.keys(byIO); shuffleArray(ios);
+  var picked = [], r = 0;
+  while(picked.length < n){
+    var progressed = false;
+    for(var k=0;k<ios.length && picked.length<n;k++){
+      var bucket = byIO[ios[k]];
+      if(bucket.length > r){ picked.push(bucket[r]); progressed = true; }
+    }
+    if(!progressed) break;
+    r++;
+  }
+
+  /* Option count is derived, not assumed: five-option quizzes must have their E
+     keys counted here or the rebalance silently ignores them. */
+  var NOPTS = QUESTIONS.reduce(function(m,q){ return Math.max(m, q.opts.length); }, 4);
+
+  /* Answer-position rebalance. Count letters, then for each over-represented
+     letter try to swap a question out for an unpicked one with a scarce letter
+     from the SAME objective, so coverage is never traded away for balance. */
+  var chosen = {}; picked.forEach(function(i){ chosen[i]=true; });
+  function counts(){
+    var c=[]; for(var z=0;z<NOPTS;z++) c.push(0);
+    picked.forEach(function(i){ c[QUESTIONS[i].c]++; }); return c;
+  }
+  for(var pass=0; pass<40; pass++){
+    var c = counts(), hi=0, lo=0;
+    for(var L=1;L<NOPTS;L++){ if(c[L]>c[hi]) hi=L; if(c[L]<c[lo]) lo=L; }
+    if(c[hi]-c[lo] <= 1) break;
+    var swapped=false;
+    for(var p=0;p<picked.length && !swapped;p++){
+      var out = picked[p];
+      if(QUESTIONS[out].c !== hi) continue;
+      var pool = byIO[QUESTIONS[out].io] || [];
+      for(var q=0;q<pool.length;q++){
+        var cand = pool[q];
+        if(chosen[cand] || QUESTIONS[cand].c !== lo) continue;
+        picked[p]=cand; delete chosen[out]; chosen[cand]=true; swapped=true; break;
+      }
+    }
+    if(!swapped) break;
+  }
+  return picked;
+}
+
+function chosenLength(){
+  var el = document.getElementById('length-input');
+  if(!el) return QUESTIONS.length;
+  var v = parseInt(el.value, 10);
+  if(!v || v < 1) return QUESTIONS.length;
+  return Math.min(v, QUESTIONS.length);
+}
+
+/* ---- scroll view -------------------------------------------------------- */
+/* Shares all state with the paged view: same order, answers, flagged, timer and
+   saved progress. Only the presentation differs, so switching cannot desync
+   scoring. */
+function renderScroll(){
+  var quiz = document.getElementById('quiz');
+  var body = quiz.querySelector('.qbody');
+  body.innerHTML =
+    '<div class="topbar">' +
+      '<span id="counter"></span>' +
+      '<div class="bar"><span id="barfill"></span></div>' +
+      '<span class="score" id="timerpill">00:00</span>' +
+      '<button type="button" class="examctl-btn" id="pausebtn" onclick="pauseQuiz()">&#10074;&#10074; Pause</button>' +
+      '<span class="score" id="scoretxt">Score 0</span>' +
+    '</div>' +
+    '<div class="scrollwrap">' +
+      '<div class="scrollcol" id="scrollcol"></div>' +
+      '<aside class="palette"><h4>Questions</h4><div class="palette-grid" id="palgrid"></div>' +
+      '<p class="palette-foot" id="palfoot"></p>' +
+      '<button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="submitExam()">Submit &rarr;</button></aside>' +
+    '</div>';
+
+  var col = document.getElementById('scrollcol');
+  order.forEach(function(qi, i){
+    var q = QUESTIONS[qi];
+    var d = document.createElement('div');
+    d.className = 'sq'; d.id = 'sq-'+i;
+    d.innerHTML =
+      '<div class="sq-head"><span class="sq-num">Question ' + (i+1) + ' of ' + order.length + '</span>' +
+      '<button type="button" class="sq-flag" data-i="' + i + '">&#9873; Flag</button></div>' +
+      '<div class="qmeta"><span class="tag tag-topic" data-topic="' + String(q.topic).replace(/"/g,'&quot;') + '" style="display:none"></span>' +
+      '<span class="tag tag-io">' + ioLabel(q.io) + '</span></div>' +
+      figHTML(q) + '<div class="qtext"></div><div class="opts"></div>' +
+      '<div class="expl" id="sexpl-' + i + '"></div>';
+    d.querySelector('.qtext').textContent = q.q;
+    var wrap = d.querySelector('.opts');
+    q.opts.forEach(function(o, oi){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.setAttribute('data-i', oi);
+      b.innerHTML = '<span class="ltr">' + LTR[oi] + '</span><span class="optlabel">' + o[0] + '</span>';
+      b.onclick = function(){ chooseAt(i, oi); };
+      wrap.appendChild(b);
+    });
+    d.querySelector('.sq-flag').onclick = function(){ toggleFlagAt(i); };
+    col.appendChild(d);
+  });
+  buildPalette();
+  order.forEach(function(_, i){ if(answers[i]!==null) paintScrollAnswer(i); });
+  syncScrollChrome();
+}
+
+function buildPalette(){
+  var g = document.getElementById('palgrid'); if(!g) return;
+  g.innerHTML = '';
+  order.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.className = 'pal'; b.textContent = (i+1);
+    b.onclick = function(){
+      var el = document.getElementById('sq-'+i);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    g.appendChild(b);
+  });
+  paintPalette();
+}
+
+function paintPalette(){
+  var g = document.getElementById('palgrid'); if(!g) return;
+  Array.prototype.forEach.call(g.children, function(b, i){
+    b.classList.toggle('answered', answers[i]!==null);
+    b.classList.toggle('flagged', flagged.has(i));
+  });
+  var foot = document.getElementById('palfoot');
+  if(foot){
+    var left = order.length - answers.filter(function(a){ return a!==null; }).length;
+    foot.textContent = left ? left + ' unanswered' : 'All answered';
+  }
+}
+
+function syncScrollChrome(){
+  var c = document.getElementById('counter');
+  var done = answers.filter(function(a){ return a!==null; }).length;
+  if(c) c.textContent = done + ' of ' + order.length + ' answered';
+  var bf = document.getElementById('barfill');
+  if(bf) bf.style.width = (100*done/order.length) + '%';
+  var st = document.getElementById('scoretxt');
+  if(st){ st.textContent = 'Score ' + score; st.classList.toggle('hidden', holdFeedback()); }
+}
+
+function toggleFlagAt(i){
+  if(flagged.has(i)) flagged.delete(i); else flagged.add(i);
+  var btn = document.querySelector('#sq-'+i+' .sq-flag');
+  if(btn){
+    btn.classList.toggle('flagged', flagged.has(i));
+    btn.innerHTML = flagged.has(i) ? '&#9873; Flagged' : '&#9873; Flag';
+  }
+  paintPalette(); saveProgress();
+}
+
+/* Answering from the scroll view. Mirrors choose() but targets a given index
+   rather than the current one, since every question is on screen at once. */
+function holdFeedback(){
+  // "All on a page" is the exam-style layout -- it has a Submit button and a
+  // question palette -- so it always holds grading until submit, whether or not
+  // Exam Mode is on. Grading live while showing a Submit button was incoherent,
+  // and locking the answer meant you could not revise before submitting.
+  return deferFeedback || viewMode === 'scroll';
+}
+
+function chooseAt(i, oi){
+  if(!holdFeedback() && answers[i]!==null) return;
+  var q = QUESTIONS[order[i]];
+  var first = answers[i]===null;
+  answers[i] = oi;
+  if(!holdFeedback() && first && oi===q.c) score++;
+  paintScrollAnswer(i);
+  paintPalette(); syncScrollChrome(); saveProgress();
+  if(!holdFeedback() && typeof recordAnswerStat === 'function'){
+    try{ recordAnswerStat(oi===q.c); }catch(e){}
+  }
+}
+
+function paintScrollAnswer(i){
+  // Scroll topic reveal. It must follow holdFeedback(), NOT merely "has been
+  // answered". In this view grading is deferred to Submit, so revealing the
+  // condition name the moment a choice is made would hand over the answer while
+  // the choice can still be changed -- the same defect one click later.
+  if(!holdFeedback() && answers[i]!==null){
+    var _c=document.getElementById('sq-'+i);
+    if(_c){ var _t=_c.querySelector('.tag-topic');
+      if(_t && _t.getAttribute('data-topic')){ _t.textContent=_t.getAttribute('data-topic');
+        _t.style.display=''; } }
+  }
+  var d = document.getElementById('sq-'+i); if(!d) return;
+  var q = QUESTIONS[order[i]], a = answers[i];
+  Array.prototype.forEach.call(d.querySelectorAll('.opt'), function(b, oi){
+    b.classList.remove('selected-exam','correct','wrong');
+    if(holdFeedback()){ if(a===oi) b.classList.add('selected-exam'); return; }
+    if(a===null) return;
+    if(oi===q.c) b.classList.add('correct');
+    else if(oi===a) b.classList.add('wrong');
+  });
+  var ex = document.getElementById('sexpl-'+i);
+  if(ex && !holdFeedback() && a!==null){
+    ex.innerHTML = '<b>' + (a===q.c ? 'Correct.' : 'Not quite.') + '</b> ' +
+                   q.opts[q.c][1] + ' <span class="cite">' + q.cite + '</span>';
+    ex.classList.add('show');
+  }
+}
+
+(function(){
+  var el = document.getElementById('length-input');
+  if(el){
+    el.value = QUESTIONS.length;
+    el.max = QUESTIONS.length;
+    var hint = document.getElementById('length-hint');
+    if(hint) hint.textContent = 'of ' + QUESTIONS.length + ' \u00b7 sampled to keep objectives covered';
+  }
+})();
+function startExam(){
+  clearProgress();
+  document.getElementById('resume-banner').style.display='none';
+  document.getElementById('resultsfoot').style.display='none';
+  order = pickOrder(chosenLength());
+  if(document.getElementById('shuffle-toggle') && document.getElementById('shuffle-toggle').checked) shuffleArray(order);
+  deferFeedback = !!(document.getElementById('defer-feedback-toggle') && document.getElementById('defer-feedback-toggle').checked);
+  flagNav = true;   // standard on every quiz since 2026-08-19
+  hardCutoff = deferFeedback && !!(document.getElementById('hard-cutoff-toggle') && document.getElementById('hard-cutoff-toggle').checked);
+  cutoffMs = hardCutoff ? order.length*60000 : 0;
+  idx=0; score=0; answers=new Array(order.length).fill(null);
+  flagged = new Set(); autoSubmitTriggered = false; crossedOut = {};
+  applyExamModeUI();
+  timerAccumMs=0; timerStartedAt=Date.now(); startTimerInterval();
+  document.getElementById('start').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  if(viewMode==='scroll') renderScroll(); else renderQ();
+}
+
+function resumeQuiz(){
+  const saved = loadProgress();
+  if(!saved) return;
+  order = (saved.order && saved.order.length) ? saved.order : QUESTIONS.map((_,i)=>i);
+  idx = saved.idx; score = saved.score; answers = saved.answers;
+  timerAccumMs = saved.timerMs || 0; timerStartedAt = Date.now(); startTimerInterval();
+  deferFeedback = !!saved.deferFeedback; flagNav = !!saved.flagNav; hardCutoff = !!saved.hardCutoff; cutoffMs = saved.cutoffMs || 0;
+  flagged = new Set(saved.flagged || []); autoSubmitTriggered = false;
+  crossedOut = {}; for(const k in (saved.crossedOut||{})) crossedOut[k] = new Set(saved.crossedOut[k]);
+  applyExamModeUI();
+  document.getElementById('resume-banner').style.display='none';
+  document.getElementById('resultsfoot').style.display='none';
+  document.getElementById('start').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  if(saved.viewMode) setView(saved.viewMode);
+  if(viewMode==='scroll') renderScroll(); else renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+(function checkForSavedProgress(){
+  const saved = loadProgress();
+  if(progressDiscarded){ const n = document.getElementById('stale-note'); if(n) n.style.display = 'block'; }
+  if(!saved) return;
+  document.getElementById('resume-text').textContent = 'Question '+(saved.idx+1)+' of '+((saved.order && saved.order.length) || QUESTIONS.length)+' — Score: '+saved.score;
+  document.getElementById('resume-banner').style.display='block';
+})();
+
+/* Markup for a question's picture, or '' when it has none. Kept in one place
+   because the same figure has to appear in three renderers: the live question
+   card, the Exam Mode scroll column, and the end-of-quiz review. */
+function audioFigHTML(q){
+  var label = String(q.alt || 'Recording for this question').replace(/"/g,'&quot;');
+  var cap = q.credit ? '<figcaption>' + q.credit + '</figcaption>' : '';
+  return '<figure class="qfig qaudio"><audio controls preload="none" aria-label="' + label +
+         '" src="' + q.audio + '"></audio>' + cap + '</figure>';
+}
+function figHTML(q){
+  if(q && q.audio) return audioFigHTML(q);
+  if(!q || !q.img) return '';
+  var alt = String(q.alt || '').replace(/"/g,'&quot;');
+  var cap = q.slide ? '<figcaption>' + q.slide + '</figcaption>' : '';
+  return '<figure class="qfig"><img src="' + q.img + '" alt="' + alt +
+         '" loading="lazy" decoding="async">' + cap + '</figure>';
+}
+
+function renderQ(){
+  const q = QUESTIONS[order[idx]];
+  document.getElementById('counter').textContent = `Question ${idx+1} of ${order.length}`;
+  document.getElementById('barfill').style.width = (100*idx/order.length)+'%';
+  document.getElementById('scoretxt').textContent = `Score ${score}`;
+  // The topic names the condition, so showing it above an unanswered stem
+  // hands over the answer. Hidden while the question is live; revealed with
+  // the explanation, where it is useful for looking the condition up.
+  var _tp = document.getElementById('qtopic');
+  _tp.textContent = ''; _tp.style.display = 'none';
+  /* The class-picks note is a sibling of #opts, so clearing #opts.innerHTML
+     below does not touch it. Without this it outlived the question it belonged
+     to and sat under later, unanswered stems. */
+  var _cp0 = document.getElementById('classpicks');
+  if(_cp0 && _cp0.parentNode) _cp0.parentNode.removeChild(_cp0);
+  document.getElementById('qio').textContent = ioLabel(q.io);
+  document.getElementById('qtext').textContent = q.q;
+  var _fig = document.getElementById('qfig');
+  if(_fig){
+    // Replaced rather than re-src'd so theme.js's MutationObserver arms the new
+    // <img> for click-to-enlarge; swapping src on a live node fires nothing.
+    _fig.innerHTML = '';
+    _fig.classList.toggle('qaudio', !!q.audio);
+    if(q.audio){
+      _fig.innerHTML = audioFigHTML(q).replace(/^<figure[^>]*>|<\/figure>$/g, '');
+      _fig.hidden = false;
+    } else if(q.img){
+      var _im = document.createElement('img');
+      _im.src = q.img; _im.alt = q.alt || ''; _im.decoding = 'async';
+      _fig.appendChild(_im);
+      if(q.slide){
+        var _cp = document.createElement('figcaption');
+        _cp.textContent = q.slide; _fig.appendChild(_cp);
+      }
+      _fig.hidden = false;
+    } else {
+      _fig.hidden = true;
+    }
+  }
+  document.getElementById('prevbtn').disabled = (idx===0);
+
+  if(flagNav){
+    document.getElementById('flagbtn').classList.toggle('flagged', flagged.has(idx));
+    document.getElementById('flagbtn').innerHTML = flagged.has(idx) ? '&#9873; Flagged' : '&#9873; Flag';
+    document.getElementById("navbadge").textContent = (order.length-answers.filter(a=>a!==null).length) > 0 ? " \u00b7 " + (order.length-answers.filter(a=>a!==null).length) + " left" : "";
+  }
+  if(deferFeedback){
+    const wrap=document.getElementById('opts'); wrap.innerHTML='';
+    q.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.setAttribute('data-i',i);
+      if(answers[idx]===i) b.classList.add('selected-exam');
+      b.innerHTML=`<span class="ltr">${LTR[i]}</span><span class="optlabel">${o[0]}</span>`;
+      b.onclick=()=>choose(i);
+      addCrossToggle(b,i);
+      wrap.appendChild(b);
+    });
+    document.getElementById('expl').classList.remove('show');
+    document.getElementById('nextbtn').style.display='inline-block';
+    document.getElementById('nextbtn').textContent = (idx===order.length-1)?'Submit exam \u2192':'Next \u2192';
+    return;
+  }
+
+  const wrap=document.getElementById('opts'); wrap.innerHTML='';
+  const isAnswered = answers[idx]!==null;
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.setAttribute('data-i',i);
+    b.innerHTML=`<span class="ltr">${LTR[i]}</span><span class="optlabel">${o[0]}</span>`;
+    b.onclick=()=>choose(i);
+    if(!isAnswered) addCrossToggle(b,i);
+    wrap.appendChild(b);
+  });
+  document.getElementById('nextbtn').textContent = (idx===order.length-1)?'See results \u2192':'Next \u2192';
+  if(isAnswered){
+    revealAnswer(answers[idx], false);
+  } else {
+    document.getElementById('expl').classList.remove('show');
+    document.getElementById('nextbtn').style.display='none';
+  }
+}
+
+/* Stable per-question id for the class response distribution. Keyed on the
+   stem, not its position, so re-rendering or reshuffling a form keeps the
+   counts attached to the right question. Scoped by quiz slug so a hash
+   collision would have to happen inside a single 65-question file. */
+function _quizSlug(){
+  var parts = decodeURIComponent(location.pathname).split('/').filter(Boolean);
+  var rel = parts.slice(-2).join('/').replace(/\.html$/i,'');
+  return rel.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+}
+var _SLUG = _quizSlug();
+function qidFor(q){
+  /* Prefer the id stored on the question. It IS the hash this code used to
+     compute, frozen when it was written, so every response recorded so far
+     keeps matching -- but it no longer moves when a stem is reworded. Rewriting
+     the Pharmacology stems silently orphaned 286 of the 670 live documents,
+     and those questions restarted at zero with nothing to show it. */
+  if(q && q.qid) return _SLUG + '__' + q.qid;
+  var t = q && q.q ? q.q : '', h = 2166136261;
+  for(var i=0;i<t.length;i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return _SLUG + '__' + h.toString(36);
+}
+
+/* Render "what the class picked" onto the option rows. Own answer included, so
+   the numbers move the moment you answer rather than after a refresh. */
+function showClassPicks(q, sel){
+  if(!window.ClassStats || !ClassStats.getPicks) return;
+  var qid = qidFor(q), n = q.opts.length;
+  var counted = false;
+  try{ counted = ClassStats.recordPick(qid, sel, n); }catch(e){}
+  ClassStats.getPicks(qid).then(function(d){
+    /* Async: the user may have moved on before this landed, and painting then
+       puts percentages under a stem they have not answered. */
+    if(QUESTIONS[order[idx]] !== q || answers[idx] === null) return;
+    var c=[], total=0;
+    for(var i=0;i<n;i++){ var v=(d && +d['c'+i]) || 0; c.push(v); total+=v; }
+    /* Bank how the REST of the class did on this one, before our own answer is
+       folded in below -- comparing yourself against a number you are inside of
+       flatters you on every question you got right. Counted once per question
+       even if it is revisited. */
+    if(total > 0 && !classSeen[qid]){
+      classSeen[qid] = 1;
+      classCmp.sum += (c[q.c] || 0) / total;
+      classCmp.n++;
+    }
+    if(counted){ c[sel]+=1; total+=1; }          // our own write may not have landed yet
+    if(!total) return;
+    document.querySelectorAll('#opts .opt').forEach(function(el){
+      var i=+el.getAttribute('data-i');
+      if(i<0||i>=n||el.querySelector('.pct')) return;
+      var pct = Math.round(c[i]/total*100);
+      var lab=document.createElement('span'); lab.className='pct'; lab.textContent=pct+'%';
+      el.appendChild(lab);
+      var bar=document.createElement('span'); bar.className='pctbar'; bar.style.width='0';
+      el.appendChild(bar);
+      requestAnimationFrame(function(){ bar.style.width = pct + '%'; });
+    });
+    var host=document.getElementById('opts');
+    if(host && !document.getElementById('classpicks')){
+      var note=document.createElement('div'); note.id='classpicks';
+      note.className='classpicks' + (total<5 ? ' thin' : '');
+      note.textContent = total<5
+        ? 'What the class picked \u2014 only ' + total + (total===1?' response':' responses') + ' so far.'
+        : 'What the class picked \u2014 ' + total + ' responses.';
+      host.parentNode.insertBefore(note, host.nextSibling);
+    }
+  });
+}
+
+function choose(sel){
+  const q = QUESTIONS[order[idx]];
+  if(deferFeedback){
+    answers[idx]=sel;
+    saveProgress();
+    renderQ();
+    return;
+  }
+  if(answers[idx]!==null) return;
+  answers[idx]=sel;
+  if(sel===q.c) score++;
+  if(window.trackAnswerStreak) window.trackAnswerStreak(sel===q.c);
+  saveProgress();
+  revealAnswer(sel, true);
+}
+
+function revealAnswer(sel, scroll){
+  const q = QUESTIONS[order[idx]];
+  const correct=q.c;
+  document.getElementById('scoretxt').textContent = `Score ${score}`;
+  document.querySelectorAll('#opts .opt').forEach(el=>{
+    const i=+el.getAttribute('data-i');
+    el.classList.add('locked');
+    if(i===correct) el.classList.add('correct');
+    else if(i===sel) el.classList.add('wrong');
+    else el.classList.add('dim');
+    el.onclick=null;
+    const ct=el.querySelector('.cross-toggle'); if(ct) ct.remove();
+  });
+  const v=document.getElementById('verdict');
+  if(sel===correct){ v.className='verdict ok'; v.textContent='Correct.'; }
+  else { v.className='verdict bad'; v.textContent='Not quite \u2014 the correct answer is '+LTR[correct]+'.'; }
+  const rows=document.getElementById('erows'); rows.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const r=document.createElement('div');
+    const isC=(i===correct);
+    r.className='erow '+(isC?'c':'x');
+    r.innerHTML=`<span class="mk">${isC?'\u2713':'\u2717'}</span><b>${LTR[i]}.</b> ${o[1]}`;
+    rows.appendChild(r);
+  });
+  var _tp2 = document.getElementById('qtopic');
+  if(_tp2){ _tp2.textContent = q.topic; _tp2.style.display = ''; }
+  document.getElementById('cite').textContent='Source: '+q.cite;
+  try{ showClassPicks(q, sel); }catch(e){}
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('nextbtn').style.display='inline-block';
+  if(scroll) document.getElementById('nextbtn').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function prevQ(){
+  if(idx===0) return;
+  idx--;
+  saveProgress();
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleFlag(){
+  if(flagged.has(idx)) flagged.delete(idx); else flagged.add(idx);
+  saveProgress();
+  renderQ();
+}
+
+function openNav(){
+  window.openQuestionNav({
+    total: order.length,
+    current: idx,
+    getStatus: function(i){ return { answered: answers[i]!==null, flagged: flagged.has(i) }; },
+    onJump: function(i){ idx = i; saveProgress(); renderQ(); window.scrollTo({top:0,behavior:'smooth'}); },
+    onSubmit: function(){ submitExam(); }
+  });
+}
+
+function submitExam(auto){
+  if(!auto){
+    const unanswered = order.length - answers.filter(a=>a!==null).length;
+    if(unanswered > 0){
+      if(!confirm(unanswered+" question"+(unanswered>1?"s":"")+" unanswered. Submit anyway?")) return;
+    }
+  }
+  showResults();
+}
+
+function nextQ(){
+  if(idx<order.length-1){ idx++; saveProgress(); renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else submitExam();
+}
+function examReviewHTML(){
+  let out = '';
+  order.forEach((qi, i)=>{
+    const q = QUESTIONS[qi];
+    const a = answers[i];
+    const isCorrect = (a !== null && a === q.c);
+    const you = a===null ? '\u2014 (not answered)' : LTR[a]+'. '+q.opts[a][0];
+    out += `<div class="mitem"${isCorrect?' style="border-left-color:var(--ok)"':''}>
+      <div class="mq">Q${i+1}. ${q.q}</div>
+      ${figHTML(q)}
+      <div class="ma ${isCorrect?'key':'you'}">Your answer: ${you}</div>
+      ${isCorrect ? '' : `<div class="ma key"><b>Correct:</b> ${LTR[q.c]}. ${q.opts[q.c][0]}</div>`}
+      <div class="mc">${q.opts[q.c][1]} &middot; ${q.cite}</div>
+    </div>`;
+  });
+  return `<div class="missed"><h3>Full review \u2014 every question</h3>${out}</div>`;
+}
+/* "You vs the class", shown only when enough of the questions you saw have been
+   answered by other people. Below that it is noise: one classmate's single
+   answer is not an average. */
+function classCompareHTML(pct){
+  if(classCmp.n < 5) return '';
+  var cls = Math.round(classCmp.sum / classCmp.n * 100);
+  var diff = pct - cls;
+  var verdict = diff > 4 ? 'ahead of the class' : (diff < -4 ? 'behind the class' : 'right about the class average');
+  return '<div class="vs">' +
+    '<h3>You vs the class</h3>' +
+    '<div class="vsrow"><span class="vslab">You</span>' +
+      '<span class="vsbar"><i class="you" style="width:' + pct + '%"></i></span>' +
+      '<span class="vsnum">' + pct + '%</span></div>' +
+    '<div class="vsrow"><span class="vslab">Class</span>' +
+      '<span class="vsbar"><i class="them" style="width:' + cls + '%"></i></span>' +
+      '<span class="vsnum">' + cls + '%</span></div>' +
+    '<div class="vsnote">You are <b>' + verdict + '</b> on the ' + classCmp.n +
+      ' question' + (classCmp.n===1?'':'s') + ' others have also answered.</div>' +
+  '</div>';
+}
+
+function showResults(){
+  stopTimerInterval();
+  const finalMs=currentElapsedMs();
+  if(holdFeedback()) score = answers.reduce((acc,a,i)=> acc + ((a!==null && a===QUESTIONS[order[i]].c) ? 1 : 0), 0);
+  clearProgress();
+  markCompleted(score, QUESTIONS.length, finalMs);
+  document.getElementById('quiz').style.display='none';
+  const pct=Math.round(100*score/QUESTIONS.length);
+  const stat={};
+  QUESTIONS.forEach(q=>{
+    const k=q.io; if(!stat[k]) stat[k]={c:0,n:0};
+    stat[k].n++;
+  });
+  answers.forEach((a,i)=>{
+    const q=QUESTIONS[order[i]];
+    if(a===q.c) stat[q.io].c++;
+  });
+  let brows='';
+  Object.keys(stat).sort().forEach(k=>{
+    const s=stat[k]; const p=Math.round(100*s.c/s.n);
+    brows+=`<div class="brow"><span class="bname">${k}</span>
+      <span class="bbar"><span style="width:${p}%"></span></span>
+      <span class="bpct">${s.c}/${s.n}</span></div>`;
+  });
+  let missed='';
+  answers.forEach((a,i)=>{
+    const q=QUESTIONS[order[i]];
+    if(a!==q.c){
+      const you = a===null?'\u2014 (skipped)':LTR[a]+'. '+q.opts[a][0];
+      missed+=`<div class="mitem">
+        <div class="mq">Q${i+1}. ${q.q}</div>
+        ${figHTML(q)}
+        <div class="ma you"><b>Your answer:</b> ${you}</div>
+        <div class="ma key"><b>Correct:</b> ${LTR[q.c]}. ${q.opts[q.c][0]}</div>
+        <div class="mc">${q.opts[q.c][1]} &middot; ${q.cite}</div>
+      </div>`;
+    }
+  });
+  const missCount=QUESTIONS.length-score;
+  const missBlock = holdFeedback() ? examReviewHTML() : missCount===0
+    ? `<div class="perfect">Perfect score \u2014 every question correct.</div>`
+    : `<div class="missed"><h3>Review of missed questions (${missCount})</h3>${missed}</div>`;
+  const r=document.getElementById('results');
+  r.innerHTML=`
+    <h2>Your results</h2>
+    <div class="big">
+      <div class="ring" style="--p:${pct}"><i><b>${pct}%</b><s>${score}/${QUESTIONS.length}</s></i></div>
+      <div class="tally">
+        <div><span class="n">${score}</span> correct &nbsp;&middot;&nbsp; <span class="n">${missCount}</span> missed</div>
+        <div style="color:var(--muted);font-size:13.5px;margin-top:4px">out of ${QUESTIONS.length} questions</div>
+        <div style="color:var(--muted);font-size:13.5px;margin-top:4px">Time: ${fmtTime(finalMs)}</div>
+      </div>
+    </div>
+    ${classCompareHTML(pct)}
+    <div class="breakdown"><h3>Performance by objective</h3>${brows}</div>
+    ${missBlock}
+    <div class="resbtns">
+      <button class="btn btn-primary" onclick="startExam()">Restart quiz</button>
+      <a class="btn btn-ghost" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">\u2190 Back to Homepage</a>
+    </div>`;
+  r.style.display='block';
+  document.getElementById('resultsfoot').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  saveReview();
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(document.getElementById('quiz').style.display==='none') return;
+  const k=e.key;
+  if(k==='ArrowLeft'){ e.preventDefault(); prevQ(); return; }
+  if(flagNav && k.toLowerCase()==='f'){ e.preventDefault(); toggleFlag(); return; }
+  if(deferFeedback){
+    if(k==='ArrowRight' || k==='Enter'){ e.preventDefault(); nextQ(); return; }
+    const map={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'a':0,'b':1,'c':2,'d':3,'e':4};
+    const i=map[k.toLowerCase()];
+    if(i!==undefined && i<QUESTIONS[order[idx]].opts.length){ e.preventDefault(); choose(i); }
+    return;
+  }
+  if(answers[idx]===null){
+    const map={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'a':0,'b':1,'c':2,'d':3,'e':4};
+    const i=map[k.toLowerCase()];
+    if(i!==undefined && i<QUESTIONS[order[idx]].opts.length){ e.preventDefault(); choose(i); }
+  } else if(k==='Enter' || k==='ArrowRight'){ e.preventDefault(); nextQ(); }
+});
+</script>
+<script>
+(function () {
+  var indicator = document.getElementById("pull-refresh");
+  var path = indicator.querySelector("path");
+  var pathLength = 420;
+  var threshold = 70;
+  var maxPull = 90;
+  var startY = 0;
+  var pulling = false;
+  var refreshing = false;
+
+  document.addEventListener("touchstart", function (e) {
+    if (window.scrollY === 0 && !refreshing) {
+      startY = e.touches[0].clientY;
+      pulling = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (e) {
+    if (!pulling || refreshing) return;
+    var delta = e.touches[0].clientY - startY;
+    if (delta > 0) {
+      var dist = Math.min(delta * 0.5, maxPull);
+      indicator.style.height = dist + "px";
+      var progress = Math.min(dist / threshold, 1);
+      path.style.strokeDashoffset = pathLength * (1 - progress);
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchend", function () {
+    if (!pulling || refreshing) return;
+    pulling = false;
+    var currentHeight = parseInt(indicator.style.height || "0", 10);
+    if (currentHeight >= threshold * 0.5) {
+      refreshing = true;
+      indicator.style.height = maxPull + "px";
+      indicator.classList.add("refreshing");
+      setTimeout(function () { location.reload(); }, 500);
+    } else {
+      indicator.style.height = "0px";
+      path.style.strokeDashoffset = pathLength;
+    }
+  });
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    function showSWUpdateBanner() {
+      if (document.getElementById("sw-update-banner")) return;
+      const bar = document.createElement("div");
+      bar.id = "sw-update-banner";
+      bar.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:4000;background:#2563eb;color:#fff;text-align:center;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:10px 16px;";
+      bar.innerHTML = "A new version of this site is available. <button style=\"margin-left:10px;background:#fff;color:#2563eb;border:none;border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:13px;\">Refresh</button>";
+      bar.querySelector("button").addEventListener("click", () => location.reload());
+      document.body.prepend(bar);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController) showSWUpdateBanner();
+    });
+    window.addEventListener("load", () => { navigator.serviceWorker.register("../sw.js").catch(() => {}); });
+  }
+</script>
+</body>
+</html>
