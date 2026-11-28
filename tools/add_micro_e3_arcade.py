@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Add the Microbiology Exam 3 Arcade decks -- Lectures 14-18 so far (Lectures 14 to 19 as they land).
+"""Add the Microbiology Exam 3 Arcade decks -- Lectures 14-19, the full Exam 3 block.
 
 One deck per lecture (arcade_content_policy), authored from the deck's slides by way of the Exam 3 study guide:
 `cards` (Study/Learn/Sprint, one atomic fact each) and `matchCards` (Match: term -> short tag). Which-antibiotic
@@ -28,12 +28,15 @@ FOOD_ICON = ('<circle cx="14" cy="12" r="6"/>'
 # an icosahedral capsid (Lecture 18, DNA viruses)
 VIRUS_ICON = ('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>'
               '<path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/>')
+# a round enveloped virion with spikes (Lecture 19, RNA viruses)
+RNA_VIRUS_ICON = ('<circle cx="12" cy="12" r="6"/>'
+                  '<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>')
 # a worm (Lecture 17, parasites)
 PARASITE_ICON = ('<path d="M4 16c2-4 4-4 6 0s4 4 6 0 3-6 4-8"/>'
                  '<circle cx="20" cy="7" r="1.2"/>')
 
 C = {}
-for frag in ("l14_cards.json", "l15_cards.json", "l16_cards.json", "l17_cards.json", "l18_cards.json"):
+for frag in ("l14_cards.json", "l15_cards.json", "l16_cards.json", "l17_cards.json", "l18_cards.json", "l19_cards.json"):
     C.update(json.load(open(os.path.join(HERE, "micro_e3", frag), encoding="utf-8")))
 
 
@@ -48,6 +51,7 @@ DECKS = [
     deck("micro-food-safety", "Food Safety", "accent4", FOOD_ICON),
     deck("micro-parasites", "Parasites of Medical Importance", "accent1", PARASITE_ICON),
     deck("micro-dna-viruses", "DNA Viruses of Medical Importance", "accent3", VIRUS_ICON),
+    deck("micro-rna-viruses", "RNA Viruses of Medical Importance", "accent2", RNA_VIRUS_ICON),
 ]
 
 if __name__ == "__main__":
