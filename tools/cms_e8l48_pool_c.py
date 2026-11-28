@@ -115,7 +115,7 @@ S(T_HEMO, IO_A,
   C(77), "avoid"),
 
 S(T_HEMO, IO_A,
-  "Which agent is effective in patients with severe hemophilia A?",
+  "For severe hemophilia A, which agent is effective?",
   [["Emicizumab",
     "Correct. Emicizumab facilitates the conversion of prothrombin to thrombin without the use of factor VIII and is effective in patients with severe hemophilia A, where desmopressin cannot be used."],
    ["Desmopressin",

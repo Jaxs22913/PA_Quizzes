@@ -57,6 +57,9 @@ LEC_NAME = {"l46": "L46 Cytopenias and Hemochromatosis", "l48": "L48 Hemostasis 
             "l51": "L51 Transfusion Therapy"}
 HOURS = {"l46": 3, "l48": 4, "l49": 2, "l50": 2, "l51": 2}     # calendar-data.js
 PER_FORM = 60
+MASTER_EXCLUDE = [
+    "Severe neutropenia is an absolute neutrophil count",   # option "1,500 cells" contains option "500 cells" (item quality)
+]
 N_REG = 12
 SKEW_CAP = 0.40
 SEED = int(os.environ.get("CMS_E8_MASTERS_SEED", "20261127"))
@@ -207,6 +210,11 @@ def build(dry_run=False):
           "every item not already flagged" if DRAFT else "clean blind + audit records only"))
     POOL = [POOL[i] for i in keep]
     STATE = [states[i] for i in keep]
+    # Master-only exclusions: items that fail a hard item-quality rule (check_item_quality.py) and appear in no topic set.
+    drop = [i for i, q in enumerate(POOL) if any(q["q"].startswith(x) for x in MASTER_EXCLUDE)]
+    POOL = [q for i, q in enumerate(POOL) if i not in drop]
+    STATE = [s for i, s in enumerate(STATE) if i not in drop]
+    print("master-only exclusions: %d" % len(drop))
 
     topic_used = used_in_topic_sets()
     for q in POOL:
