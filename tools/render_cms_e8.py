@@ -75,6 +75,43 @@ SPEC = {
    intro="Find the cell first (mature B lymphocytes in the blood, a lymph node mass, or plasma cells in the marrow), "
          "then stage it from what the stem gives you, then decide between watching and treating. Every laboratory "
          "value comes with its normal range."),
+ "l48io": dict(sets="cms_e8l48_sets.json",
+   files=["hemostasis-thrombosis-quiz.html", "hemostasis-thrombosis-quiz-version-2.html"],
+   title="Disorders of Hemostasis and Thrombosis Quiz %d — CMS I Exam 8",
+   h1="Hemostasis &amp; Thrombosis &mdash; Quiz %d",
+   sub=SUB % 48,
+   chips=["Cascade and clotting tests", "Thrombocytopenia", "Immune thrombocytopenia", "Thrombotic microangiopathy",
+          "Heparin-induced thrombocytopenia", "Disseminated intravascular coagulation", "von Willebrand disease", "Platelet function", "Hemophilia",
+          "Vitamin K and cirrhosis", "Inherited thrombophilias", "Antiphospholipid syndrome"]),
+ "l48vig": dict(sets="cms_e8l48_vig_sets.json",
+   files=["hemostasis-thrombosis-vignettes.html", "hemostasis-thrombosis-vignettes-version-2.html"],
+   title="Disorders of Hemostasis and Thrombosis Vignettes %d — CMS I Exam 8",
+   h1="Hemostasis &amp; Thrombosis &mdash; Vignettes %d",
+   sub=SUB % 48,
+   chips=["Read PT, PTT and platelets", "Score the 4T's", "Bleeding or clotting", "Drugs to avoid",
+          "Comorbidities", "Across the lifespan"],
+   intro="Start with the platelet count, the prothrombin time and the partial thromboplastin time: which are abnormal "
+         "tells you platelet problem, factor problem or both. Then look at the smear (fragmented red cells or not), "
+         "the drug list (heparin, aspirin, warfarin) and whether the patient is bleeding or clotting. Every laboratory "
+         "value comes with its normal range."),
+ "l51io": dict(sets="cms_e8l51_sets.json",
+   files=["transfusion-therapy-quiz.html", "transfusion-therapy-quiz-version-2.html"],
+   title="Transfusion Therapy Quiz %d — CMS I Exam 8",
+   h1="Transfusion Therapy &mdash; Quiz %d",
+   sub=SUB % 51,
+   chips=["Blood components", "Packed red cells", "Modified red cells", "Ordering and testing", "Blood types",
+          "Platelets", "Fresh frozen plasma", "Cryoprecipitate", "Massive transfusion", "Transfusion reactions"]),
+ "l51vig": dict(sets="cms_e8l51_vig_sets.json",
+   files=["transfusion-therapy-vignettes.html", "transfusion-therapy-vignettes-version-2.html"],
+   title="Transfusion Therapy Vignettes %d — CMS I Exam 8",
+   h1="Transfusion Therapy &mdash; Vignettes %d",
+   sub=SUB % 51,
+   chips=["Transfuse or not", "Pick the product", "Pick the modification", "Name the reaction", "First step",
+          "Comorbidities", "Across the lifespan"],
+   intro="Decide first whether the numbers call for a transfusion at all, then which product fixes the problem "
+         "(oxygen delivery, platelets, factors or fibrinogen), then whether this patient needs a modified unit. For "
+         "a reaction, the timing and the clues decide which one it is, and the first step is always the same: stop "
+         "the transfusion. Every laboratory value comes with its normal range."),
 }[sys.argv[1] if len(sys.argv) > 1 else "l46io"]
 
 S = json.load(open(os.path.join(HERE, SPEC["sets"]), encoding="utf-8"))
