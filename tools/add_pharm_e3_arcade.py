@@ -27,12 +27,14 @@ import check_pharm_e3_wood as W
 import _pharm_e3_arcade_l9 as A
 import _pharm_e3_arcade_l10 as A10
 import _pharm_e3_arcade_l11 as A11
+import _pharm_e3_arcade_l12 as A12
+import _pharm_e3_arcade_l13 as A13
 
-MODULES = [("L9", A), ("L10", A10), ("L11", A11)]     # (lecture whose slides and transcript prove the cards, deck module)
-DECKS = A.DECKS + A10.DECKS + A11.DECKS
+MODULES = [(l, m) for l, m in (("L9", A), ("L10", A10), ("L11", A11), ("L12", A12), ("L13", A13))]     # (lecture whose slides and transcript prove the cards, deck module)
+DECKS = A.DECKS + A10.DECKS + A11.DECKS + A12.DECKS + A13.DECKS
 ROOT = os.path.dirname(HERE)
 ARCADE = os.path.join(ROOT, "arcade.js")
-SCRATCH = "/private/tmp/claude-501/-Users-jaxonluke/b4e97bec-9eca-4a9e-a6f9-0420a51ae967/scratchpad/arcade_e3_dryrun.js"
+SCRATCH = os.path.join(os.environ.get("TMPDIR", "/tmp"), "arcade_e3_dryrun.js")
 OPEN, CLOSE = "  // <!--PHARME3-DECKS-->", "  // <!--/PHARME3-DECKS-->"
 
 

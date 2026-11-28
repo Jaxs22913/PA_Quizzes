@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the Pharmacology I Exam 3 cram sheet (Lectures 9, 10 and 11 so far; Lectures 12 and 13 are added as delivered).
+"""Build the Pharmacology I Exam 3 cram sheet (Lectures 9 to 13).
 
 REFUSES TO WRITE unless every row verifies: each `verify` substring must appear on the slide it cites
 (pharm_e3_lib.slide_text, picture-slide text included) and each `quotes` substring in the recording transcript
@@ -18,10 +18,12 @@ import check_pharm_e3_wood as W
 import _pharm_e3_cram_l9 as C9
 import _pharm_e3_cram_l10 as C10
 import _pharm_e3_cram_l11 as C11
+import _pharm_e3_cram_l12 as C12
+import _pharm_e3_cram_l13 as C13
 
 OUT = os.path.join(os.path.dirname(HERE), "Pharmacology I Exam 3/pharm-exam-3-cram-sheet.html")
-T = C9.T + C10.T + C11.T
-LECS = [("L9", C9.REG), ("L10", C10.REG), ("L11", C11.REG)]
+T = C9.T + C10.T + C11.T + C12.T + C13.T
+LECS = [(l, m.REG) for l, m in (("L9", C9), ("L10", C10), ("L11", C11), ("L12", C12), ("L13", C13))]
 
 DOSE = re.compile(r"\b\d+(\.\d+)?\s*(mg|mcg|µg)\b", re.I)
 BRIT = re.compile(r"\b(colour|flavour|oedema|anaemia|haemoglobin|paediatric|foetus|oestrogen|litre|behaviour|centre|programme|tumour)\w*", re.I)
@@ -62,17 +64,17 @@ if fails:
     sys.exit("cram verification failed -- refusing to write the page")
 
 html = render(
-    title="Pharmacology I Exam 3 Cram Sheet &mdash; Lectures 9 to 11 so far",
+    title="Pharmacology I Exam 3 Cram Sheet &mdash; Lectures 9 to 13",
     kicker="Pharmacology I &middot; Exam 3 &middot; Class of 2028",
     h1="Pharmacology I Exam 3 Cram Sheet",
-    sub="Lecture 9 (diuretics and heart failure drugs), Lecture 10 (antiarrhythmic drugs) and Lecture 11 (pulmonary infections, asthma and chronic obstructive pulmonary disease), Adam Wood Pharm.D. DABAT. "
-        "Lectures 12 and 13 are added as delivered. "
+    sub="Lecture 9 (diuretics and heart failure drugs), Lecture 10 (antiarrhythmic drugs), Lecture 11 (pulmonary infections, asthma and chronic obstructive pulmonary disease), "
+        "Lecture 12 (hematologic drugs) and Lecture 13 (oncology drugs), Adam Wood Pharm.D. DABAT. "
         "&#9733; = professor emphasized (from the recording); a star only sets weight and adds no fact the slides lack. "
         "Rows marked FLAG or &ldquo;Current guidelines differ&rdquo; say where a slide and the pharmacology disagree; "
         "the slides are what is tested.",
     topics=T,
     guide_href="pharm-exam-3-study-guide.html",
-    footer_note="Exam 3 covers Lectures 9 to 13 &mdash; this sheet covers Lectures 9 to 11 so far. "
+    footer_note="Exam 3 covers Lectures 9 to 13, and so does this sheet. "
                 "The <a href=\"pharm-exam-3-study-guide.html\">study guide</a> has the full "
                 "treatment.")
 

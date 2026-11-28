@@ -18,6 +18,8 @@ LECTURES = {
     "L9": {"n": 9, "title": "Diuretics and Heart Failure Drugs", "deck": "Diuretics and Heart Failure Drugs.pptx"},
     "L10": {"n": 10, "title": "Antiarrhythmic Drugs", "deck": "Antiarrhythmics.pptx"},
     "L11": {"n": 11, "title": "Drugs for Pulmonary Infections, Asthma and Chronic Obstructive Pulmonary Disease", "deck": "Pulmonology-2.pptx"},
+    "L12": {"n": 12, "title": "Hematologic Medications", "deck": "Hematologic Medications.pptx"},
+    "L13": {"n": 13, "title": "Oncology Pharmacology", "deck": "Oncology Jax Pharmacology.pptx"},
 }
 KINDS = ("indications", "sideeffects", "contra")
 _cache = {}
