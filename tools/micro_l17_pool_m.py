@@ -41,12 +41,12 @@ Q(ENT, IO1,
    "Correct. In pinworm infection, swallowed eggs hatch in the small intestine and develop into adults; the anal "
    "itching occurs when mature females emerge from the intestine to release their eggs."),
   [("Larvae burrowing into skin",
-    "Larvae burrowing into the skin is how hookworms enter, through bare feet, before travelling to the lungs. "
+    "Larvae penetrating the skin and migrating to the lungs is life cycle B, as in Strongyloides. "
     "Pinworm eggs are swallowed, and the itching comes from females emerging at the anus to lay eggs.",
-    "hookworm skin entry borrowed"),
+    "Strongyloides skin entry borrowed"),
    ("Larvae encysting in muscle",
     "Larvae encysting in muscle, heart and brain is Trichinella spiralis, acquired from undercooked pork. Pinworm "
-    "adults stay in the intestine, and the itching comes from females emerging to release eggs.",
+    "larvae do not encyst in muscle; the itching comes from females emerging to release eggs.",
     "Trichinella borrowed"),
    ("Worm masses blocking the bowel",
     "Accumulation of worms in an organ causes blockage, one general mechanism of worm pathology, but it does not "
