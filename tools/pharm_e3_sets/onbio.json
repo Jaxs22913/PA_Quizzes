@@ -1,0 +1,789 @@
+{
+ "onbio1": [
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Small molecule inhibitors",
+   "slot": "class",
+   "q": "What does targeted small-molecule therapy aim at?",
+   "opts": [
+    [
+     "Every rapidly dividing cell in the body",
+     "Hitting all rapidly dividing cells is traditional chemotherapy, which is why marrow, gut, hair and reproductive cells suffer. Targeted small-molecule therapy aims at specific receptors on the cancer's growth pathways instead.",
+     "reversed direction or value"
+    ],
+    [
+     "The patient's own immune response",
+     "Boosting the host immune system is the aim of the biologics (growth factors, vaccines, monoclonal antibodies, cytokines) and immunotherapies such as interferon alfa. Targeted small molecules act on specific receptors driving tumor growth.",
+     "adjacent fact"
+    ],
+    [
+     "The hormone the tumor depends on",
+     "Starving a tumor of its hormone is hormonal therapy, which antagonizes receptors or stops sex hormone production. Targeted small molecules act on specific receptors, such as tyrosine kinases, that drive tumor growth.",
+     "adjacent fact"
+    ],
+    [
+     "Specific receptors that drive tumor growth",
+     "Correct. Targeted therapy uses small molecules that target specific extracellular receptors, unlike traditional chemotherapy, which hits all rapidly dividing cells. Biologics are the other group: growth factors, vaccines, monoclonal antibodies and cytokines that boost the host immune system."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 21"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "Which monitoring targets the listed toxicities of bevacizumab?",
+   "opts": [
+    [
+     "Hearing tests and nerve checks",
+     "Hearing and nerve checks fit the platinum analogs, which cause ototoxicity and peripheral neuropathy. Bevacizumab's listed toxicities call for blood pressure and urine protein monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "Urine checks for blood",
+     "Checking the urine for blood fits cyclophosphamide and ifosfamide, whose acrolein causes hemorrhagic cystitis. Bevacizumab calls for blood pressure and urine protein monitoring.",
+     "adjacent fact"
+    ],
+    [
+     "Blood pressure and urine protein",
+     "Correct. Bevacizumab, the antibody to vascular endothelial growth factor, lists severe hypertension, proteinuria and congestive heart failure. Checking blood pressure and urine protein (urinalysis is part of organ monitoring) follows those toxicities directly."
+    ],
+    [
+     "Pulmonary function testing",
+     "Lung checks fit the alkylating agents, which can cause pulmonary fibrosis (busulfan especially). Bevacizumab's listed toxicities point to blood pressure and urine protein instead.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slides 71, 79"
+  },
+  {
+   "topic": "Interferon alfa",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which adverse effects of interferon alfa involve mood and behavior?",
+   "opts": [
+    [
+     "Hot flashes and impotence",
+     "Hot flashes and impotence come from lowering testosterone with leuprolide and goserelin. Interferon alfa's mood and behavior effects are depression, confusion and aggressive behavior.",
+     "adjacent fact"
+    ],
+    [
+     "Seizures and pulmonary fibrosis",
+     "Seizures with pulmonary fibrosis and hepatotoxicity are busulfan's listed toxicities. Interferon alfa's neuropsychiatric effects are depression, confusion and aggressive behavior.",
+     "adjacent fact"
+    ],
+    [
+     "Ataxia, nystagmus, dysarthria",
+     "Ataxia, nystagmus and dysarthria make up the cerebellar syndrome of the pyrimidine analogs. Interferon alfa's mood and behavior effects are depression, confusion and aggressive behavior.",
+     "adjacent fact"
+    ],
+    [
+     "Depression and confusion",
+     "Correct. Interferon alfa's listed adverse effects include dizziness, confusion, depression, aggressive behavior, decreased mental status, visual problems and coma, beside the flu-like symptoms that diminish with time. Mood changes need watching throughout therapy."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 75"
+  },
+  {
+   "topic": "Aldesleukin and immunotherapy",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Immunotherapies",
+   "slot": "physiology",
+   "q": "Why do tumor cells provoke a weaker immune attack than foreign cells?",
+   "opts": [
+    [
+     "They carry no surface antigens",
+     "Tumor cells do carry surface proteins, tumor-associated cell surface antigens, and these are susceptible to attack by the patient's immune system. The problem is that they are less antigenic than foreign cells.",
+     "reversed direction or value"
+    ],
+    [
+     "They divide too slowly to be seen",
+     "Growth rate is not the reason given, and many tumors are not slow growing. Tumor cells provoke a weaker attack because they are less antigenic than foreign cells.",
+     "adjacent fact"
+    ],
+    [
+     "They are less antigenic",
+     "Correct. Tumor cells express proteins on their surface, tumor-associated cell surface antigens, that the patient's immune system can attack, but tumor cells are less antigenic than foreign cells. Immunotherapy tries to strengthen that weaker response."
+    ],
+    [
+     "They are hidden behind the blood-brain barrier",
+     "The blood-brain barrier explains why some drugs (such as lipophilic nitrosoureas or intrathecal agents) are needed to reach the brain, not why the immune response is weak. Tumor cells are simply less antigenic than foreign cells.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 72"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which antigen does rituximab target?",
+   "opts": [
+    [
+     "CD52 on T and B cells",
+     "CD52 on T and B cells is alemtuzumab's target, which induces cellular cytotoxicity and lowers T cells, opening the door to opportunistic infections. Rituximab targets CD20 on B lymphocytes.",
+     "adjacent fact"
+    ],
+    [
+     "CD20 on B lymphocytes",
+     "Correct. Rituximab is a chimeric human-murine antibody to the CD20 antigen on B lymphocytes. CD20 regulates a step in cell-cycle activation, and blocking it leads to complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity."
+    ],
+    [
+     "Vascular endothelial growth factor",
+     "Vascular endothelial growth factor is bevacizumab's target; blocking it stops angiogenesis and causes hypertension and proteinuria. Rituximab targets the CD20 antigen on B lymphocytes, killing them by complement lysis and apoptosis.",
+     "adjacent fact"
+    ],
+    [
+     "The epidermal growth factor receptor",
+     "The epidermal growth factor receptor's tyrosine kinase is inhibited by the small molecule gefitinib, which works inside the cell. Rituximab is an antibody to CD20 on the surface of B lymphocytes.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 68"
+  },
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "physiology",
+   "q": "Which of these is a receptor tyrosine kinase?",
+   "opts": [
+    [
+     "RAS, inside the cell",
+     "RAS is listed among the enzymatic tyrosine kinases (with MAP and MEEK), the intracellular group, not among the receptor tyrosine kinases. The epidermal growth factor receptor is a receptor tyrosine kinase.",
+     "adjacent fact"
+    ],
+    [
+     "The epidermal growth factor receptor",
+     "Correct. Receptor tyrosine kinases include the insulin receptor and the receptors for epidermal, platelet-derived, fibroblast and vascular endothelial growth factors; they are a critical part of signal transduction. Gefitinib inhibits the epidermal growth factor receptor's tyrosine kinase."
+    ],
+    [
+     "CD20 on B lymphocytes",
+     "CD20 is a surface antigen on B lymphocytes, the target of rituximab, and it regulates a step in cell-cycle activation; it is not a kinase. The epidermal growth factor receptor is a receptor tyrosine kinase.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "MAP kinase, inside the cell",
+     "MAP kinase is listed with RAS and MEEK as an enzymatic tyrosine kinase, inside the cell. The receptor tyrosine kinases are surface receptors such as the epidermal growth factor receptor.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 63"
+  },
+  {
+   "topic": "Aldesleukin and immunotherapy",
+   "io": "Discuss appropriate patient education related to commonly used oncology drug classes",
+   "slot": "education",
+   "q": "What must a patient understand before starting aldesleukin?",
+   "opts": [
+    [
+     "Serious effects occur at normal doses",
+     "Correct. Patients should understand that serious adverse effects occur with normal therapeutic doses of aldesleukin: capillary leak with hypotension, arrhythmias, pulmonary edema and central nervous system changes. Pregnancy and breastfeeding should also be avoided."
+    ],
+    [
+     "Serious effects need an overdose",
+     "The opposite is stressed: serious adverse effects occur with NORMAL therapeutic doses of aldesleukin, such as capillary leak with hypotension, so patients should understand the risk before starting.",
+     "reversed direction or value"
+    ],
+    [
+     "Breastfeeding is safe during therapy",
+     "Pregnancy and breastfeeding should be avoided with aldesleukin, so breastfeeding is not safe during therapy. Patients must also understand that serious adverse effects occur with normal therapeutic doses.",
+     "reversed direction or value"
+    ],
+    [
+     "Flu-like effects mean it is failing",
+     "Fever, chills and myalgia are expected adverse effects of aldesleukin, not a sign of failure. What patients must understand is that serious adverse effects occur with normal therapeutic doses.",
+     "common lay belief"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 78"
+  },
+  {
+   "topic": "Aldesleukin and immunotherapy",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "contraindication",
+   "q": "In which patient must aldesleukin be used with extreme caution?",
+   "opts": [
+    [
+     "One with osteoporosis",
+     "Osteoporosis is not among aldesleukin's listed cautions; it matters for exemestane's bone fractures. Aldesleukin needs extreme caution in cardiac, pulmonary, renal or hepatic disease or seizure disorders.",
+     "adjacent fact"
+    ],
+    [
+     "One with heart or lung disease",
+     "Correct. Aldesleukin is used with extreme caution in patients with cardiac, pulmonary, renal or hepatic disease or seizure disorders. Its capillary leak syndrome, arrhythmias, pulmonary edema and central nervous system effects explain why those organs matter."
+    ],
+    [
+     "One with prior hair loss",
+     "Prior hair loss is not a listed caution; alopecia follows many chemotherapies and has no good pharmacotherapy. Aldesleukin needs extreme caution in cardiac, pulmonary, renal or hepatic disease or seizure disorders.",
+     "adjacent fact"
+    ],
+    [
+     "One taking tamoxifen",
+     "Tamoxifen is not listed as a caution for aldesleukin. The listed cautions are cardiac, pulmonary, renal or hepatic disease and seizure disorders, because of capillary leak, arrhythmias and edema.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 78"
+  },
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which adverse effects are listed for gefitinib?",
+   "opts": [
+    [
+     "Edema with nausea",
+     "Edema with nausea and vomiting is imatinib's listed profile, the myeloid tyrosine kinase inhibitor. Gefitinib lists diarrhea, rash and dry skin as well as nausea and vomiting.",
+     "adjacent fact"
+    ],
+    [
+     "Severe hypertension",
+     "Severe hypertension, with proteinuria and heart failure, is bevacizumab's listed profile, from blocking vascular endothelial growth factor. Gefitinib, an oral tyrosine kinase inhibitor, lists diarrhea, rash, dry skin, nausea and vomiting.",
+     "adjacent fact"
+    ],
+    [
+     "Opportunistic infections",
+     "Opportunistic infections from decreased T cells are listed for alemtuzumab, which binds CD52. Gefitinib's listed effects are diarrhea, rash, dry skin, nausea and vomiting.",
+     "adjacent fact"
+    ],
+    [
+     "Diarrhea, rash and dry skin",
+     "Correct. Gefitinib, the epidermal growth factor receptor tyrosine kinase inhibitor, lists diarrhea, rash, nausea, vomiting and dry skin. The skin and gut effects distinguish it from imatinib, whose listed effects are nausea, vomiting and edema."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 66"
+  },
+  {
+   "topic": "Interferon alfa",
+   "io": "Discuss appropriate patient education related to commonly used oncology drug classes",
+   "slot": "education",
+   "q": "What should a patient starting interferon alfa be told about its flu-like symptoms?",
+   "opts": [
+    [
+     "They lessen with time on daily dosing",
+     "Correct. Interferon alfa's flu-like symptoms (fever, chills, myalgia, headache) and hair loss diminish with time with daily administration. Knowing this helps the patient continue therapy while staying alert to its neuropsychiatric effects."
+    ],
+    [
+     "They mean the drug must be stopped",
+     "Flu-like symptoms are expected with interferon alfa and diminish with time on daily administration, so they are not by themselves a reason to stop. The neuropsychiatric effects (depression, confusion, aggressive behavior) are the ones to report.",
+     "wrong stage or severity"
+    ],
+    [
+     "They worsen steadily with each dose",
+     "The reverse is listed: interferon alfa's flu-like symptoms (fever, chills, myalgia, headache) diminish with time with daily administration. Teaching that they will worsen would discourage a patient who should expect them to ease.",
+     "reversed direction or value"
+    ],
+    [
+     "They signal an infection to treat",
+     "The fever, chills and myalgia are a known adverse effect of interferon alfa and diminish with time on daily dosing; they are not by themselves a sign of infection.",
+     "competing diagnosis"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 75"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which antigen does alemtuzumab bind?",
+   "opts": [
+    [
+     "CD20 on B cells",
+     "CD20 on B lymphocytes is rituximab's target. Alemtuzumab binds CD52, found on both T and B cells, which is why it lowers T cells and invites opportunistic infections.",
+     "adjacent fact"
+    ],
+    [
+     "Vascular endothelial growth factor",
+     "Vascular endothelial growth factor is bevacizumab's target, and blocking it stops angiogenesis. Alemtuzumab binds CD52 on T and B cells and induces cellular cytotoxicity, which explains its loss of T cells.",
+     "adjacent fact"
+    ],
+    [
+     "CD52 on T and B cells",
+     "Correct. Alemtuzumab binds the CD52 antigen on T and B lymphoma cells and induces cellular cytotoxicity. Because it removes T cells, its toxicities include decreased T cells and opportunistic infections, plus infusion reactions."
+    ],
+    [
+     "Myeloid tyrosine kinases",
+     "Myeloid tyrosine kinases are inhibited by imatinib, a small molecule taken orally that acts inside the cell. Alemtuzumab is an antibody that binds CD52 on the surface of T and B cells.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 70"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Monoclonal antibodies",
+   "slot": "indication",
+   "q": "Why does rituximab work against non-Hodgkin lymphoma?",
+   "opts": [
+    [
+     "Most of its cells express CD52",
+     "CD52 is alemtuzumab's target, found on both T and B cells, which is why alemtuzumab lowers T cells. Rituximab is effective in non-Hodgkin lymphoma because about 90 percent of those cells express CD20.",
+     "adjacent fact"
+    ],
+    [
+     "Most of its cells express CD20",
+     "Correct. About 90 percent of non-Hodgkin lymphoma cells express the CD20 antigen, the target of rituximab. Blocking CD20 triggers complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity of those cells."
+    ],
+    [
+     "Its cells depend on new blood vessels",
+     "Dependence on new blood vessels is the rationale for bevacizumab, the antibody to vascular endothelial growth factor. Rituximab works in non-Hodgkin lymphoma because most of the cells express CD20.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Its cells are driven by estrogen",
+     "Estrogen dependence is the rationale for tamoxifen and the aromatase inhibitors in breast cancer. Rituximab works because about 90 percent of non-Hodgkin lymphoma cells express CD20.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 68"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which toxicity is characteristic of rituximab infusions?",
+   "opts": [
+    [
+     "Capillary leak syndrome",
+     "Capillary leak syndrome with hypotension needing pressors is aldesleukin's signature. Rituximab's listed toxicity is an infusion-related flu-like syndrome, with urticaria and bronchospasm.",
+     "adjacent fact"
+    ],
+    [
+     "Severe hypertension",
+     "Severe hypertension with proteinuria and heart failure is bevacizumab's profile, from blocking angiogenesis. Rituximab's listed toxicity is an infusion-related flu-like syndrome, with urticaria, bronchospasm and nausea.",
+     "adjacent fact"
+    ],
+    [
+     "Cardiomyopathy",
+     "Cardiomyopathy is the anthracycline toxicity, from free radicals the heart cannot detoxify. Rituximab's listed toxicity is an infusion-related flu-like syndrome, with urticaria and bronchospasm.",
+     "adjacent fact"
+    ],
+    [
+     "Infusion flu-like syndrome",
+     "Correct. Rituximab's toxicities are an infusion-related flu-like syndrome, nausea and vomiting, urticaria, bronchospasm and mild myelosuppression. The reaction comes with the infusion, so patients are watched while it runs."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 69"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Why are opportunistic infections a risk with alemtuzumab?",
+   "opts": [
+    [
+     "It lowers T cells",
+     "Correct. Alemtuzumab binds CD52 on T and B cells and induces cellular cytotoxicity, so its listed toxicities are infusion reactions, decreased T cells and opportunistic infections. Losing T cells removes a key defense against such infections."
+    ],
+    [
+     "It lowers platelets",
+     "Platelet loss raises bleeding risk rather than opportunistic infection, and it is not alemtuzumab's listed effect. Alemtuzumab binds CD52 on T and B cells and decreases T cells, which opens the door to opportunistic infections.",
+     "adjacent fact"
+    ],
+    [
+     "It blocks new blood vessels",
+     "Blocking angiogenesis is bevacizumab, whose toxicities are severe hypertension, proteinuria and heart failure. Alemtuzumab's infection risk comes from decreased T cells after it binds CD52.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It causes capillary leak",
+     "Capillary leak syndrome belongs to aldesleukin (interleukin-2) and causes hypotension and edema, not infection. Alemtuzumab raises opportunistic infection risk because it lowers T cells.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 70"
+  }
+ ],
+ "onbio2": [
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which toxicities are listed for bevacizumab?",
+   "opts": [
+    [
+     "Diarrhea, rash and dry skin",
+     "Diarrhea, rash and dry skin are gefitinib's listed effects, the epidermal growth factor receptor tyrosine kinase inhibitor. Bevacizumab lists severe hypertension, proteinuria and heart failure.",
+     "adjacent fact"
+    ],
+    [
+     "Hypertension and proteinuria",
+     "Correct. Bevacizumab, the antibody to vascular endothelial growth factor that blocks angiogenesis, lists severe hypertension, proteinuria and congestive heart failure. Blood pressure and urine protein are therefore the things to follow."
+    ],
+    [
+     "Flu-like syndrome and urticaria",
+     "An infusion-related flu-like syndrome with urticaria and bronchospasm is rituximab's profile. Bevacizumab lists severe hypertension, proteinuria and heart failure.",
+     "adjacent fact"
+    ],
+    [
+     "Depression, confusion, aggression",
+     "Depression, confusion and aggressive behavior are interferon alfa's neuropsychiatric effects. Bevacizumab lists severe hypertension, proteinuria and heart failure.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 71"
+  },
+  {
+   "topic": "Interferon alfa",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which is one of interferon alfa's actions?",
+   "opts": [
+    [
+     "It blocks vascular endothelial growth factor",
+     "Blocking vascular endothelial growth factor, and so angiogenesis, is bevacizumab's action. Interferon alfa works on immune cells: it raises natural killer cell cytotoxicity and macrophage activity.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It binds CD52 on lymphocytes",
+     "Binding CD52 on T and B cells is alemtuzumab, which lowers T cells. Interferon alfa does the reverse kind of thing: it boosts natural killer cells and macrophages.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It inhibits myeloid tyrosine kinases",
+     "Inhibiting myeloid tyrosine kinases is imatinib, a small molecule. Interferon alfa is an immunotherapy that raises natural killer cell cytotoxicity and macrophage phagocytosis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It boosts natural killer cell cytotoxicity",
+     "Correct. Interferon alfa increases the cytotoxicity of natural killer cells, increases the phagocytic ability of macrophages and increases the ability of macrophages to present processed antigen to T-helper cells. It is an immunotherapy that strengthens the host's attack on tumor cells."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 73"
+  },
+  {
+   "topic": "Aldesleukin and immunotherapy",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Immunotherapies",
+   "slot": "class",
+   "q": "Aldesleukin is a recombinant form of which cytokine?",
+   "opts": [
+    [
+     "Interleukin-2",
+     "Correct. Aldesleukin is interleukin-2 (IL-2), the T-cell growth factor. Interleukins serve as molecular messengers between leukocytes, and interleukin-2 regulates the proliferation, differentiation and recruitment of T cells, B cells and thymocytes."
+    ],
+    [
+     "Interferon alfa",
+     "Interferon alfa is a separate immunotherapy that boosts natural killer cells and macrophages and causes flu-like and neuropsychiatric effects. Aldesleukin is interleukin-2, the T-cell growth factor.",
+     "adjacent fact"
+    ],
+    [
+     "Erythropoietin",
+     "Erythropoietin is the growth factor that drives red blood cell production in the hematopoiesis figure. Aldesleukin is recombinant interleukin-2, the T-cell growth factor, which is why it is grouped with the immunotherapies.",
+     "adjacent fact"
+    ],
+    [
+     "Thrombopoietin",
+     "Thrombopoietin is the growth factor shown driving platelet production from megakaryocytes. Aldesleukin is recombinant interleukin-2, the T-cell growth factor, which is why it is grouped with the immunotherapies.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slides 76, 81"
+  },
+  {
+   "topic": "Interferon alfa",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "contraindication",
+   "q": "Which patient should not receive interferon alfa?",
+   "opts": [
+    [
+     "One with osteoporosis",
+     "Osteoporosis is not a listed contraindication to interferon alfa; it matters for exemestane, which causes more bone fractures, and raloxifene treats it. Interferon alfa is contraindicated in pregnancy.",
+     "adjacent fact"
+    ],
+    [
+     "One who is pregnant",
+     "Correct. Interferon alfa is contraindicated in pregnancy and should not be used while breastfeeding, because it passes to the fetus. Its other concerns are flu-like symptoms and neuropsychiatric effects such as depression and confusion."
+    ],
+    [
+     "One with prostate cancer",
+     "Prostate cancer is a treatment target for anti-androgens and leuprolide, not a listed contraindication to interferon alfa. Interferon alfa is contraindicated in pregnancy because it passes to the fetus.",
+     "adjacent fact"
+    ],
+    [
+     "One with hot flashes",
+     "Hot flashes are an adverse effect of tamoxifen, the aromatase inhibitors and leuprolide, not a contraindication to interferon alfa. Interferon alfa is contraindicated in pregnancy.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 75"
+  },
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Small molecule inhibitors",
+   "slot": "class",
+   "q": "Gefitinib inhibits the tyrosine kinase of which receptor?",
+   "opts": [
+    [
+     "Vascular endothelial growth factor",
+     "Vascular endothelial growth factor is blocked by the antibody bevacizumab, which stops angiogenesis and causes severe hypertension, proteinuria and heart failure. Gefitinib inhibits the epidermal growth factor receptor's tyrosine kinase.",
+     "adjacent fact"
+    ],
+    [
+     "The myeloid tyrosine kinases",
+     "The myeloid tyrosine kinases are imatinib's target, decreasing the kinases responsible for proliferation, with nausea, vomiting and edema. Gefitinib targets the epidermal growth factor receptor.",
+     "adjacent fact"
+    ],
+    [
+     "The insulin receptor",
+     "The insulin receptor is listed as a receptor tyrosine kinase, but no drug here targets it. Gefitinib inhibits the epidermal growth factor receptor tyrosine kinase.",
+     "adjacent fact"
+    ],
+    [
+     "Epidermal growth factor receptor",
+     "Correct. Gefitinib is an epidermal growth factor tyrosine kinase inhibitor (the receptor is also called ErbB1 or human epidermal growth factor receptor 1). Its listed adverse effects are diarrhea, rash, nausea, vomiting and dry skin."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slides 66, 63"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Monoclonal antibodies",
+   "slot": "class",
+   "q": "What does the ending -ximab, as in rituximab, mean?",
+   "opts": [
+    [
+     "A humanized antibody",
+     "Humanized antibodies end in -umab, as in alemtuzumab and bevacizumab. The -ximab ending marks a chimeric antibody, such as rituximab, a human-murine antibody to CD20.",
+     "adjacent fact"
+    ],
+    [
+     "A chimeric antibody",
+     "Correct. Antibody names ending in -ximab are chimeric and those ending in -umab are humanized. Rituximab is a chimeric human-murine antibody to CD20 on B lymphocytes, which fits its -ximab name; the 'xi' is the tell for a mouse-human mix."
+    ],
+    [
+     "A tyrosine kinase inhibitor",
+     "Tyrosine kinase inhibitors such as imatinib and gefitinib are small molecules, not antibodies. The -ximab ending marks a chimeric monoclonal antibody, such as rituximab.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A recombinant cytokine",
+     "Recombinant cytokines are immunotherapies such as interferon alfa and aldesleukin (interleukin-2), and their names carry no antibody ending. The -ximab ending marks a chimeric monoclonal antibody, as in rituximab.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slides 67, 68"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: Monoclonal antibodies",
+   "slot": "class",
+   "q": "What does the ending -umab, as in bevacizumab, mean?",
+   "opts": [
+    [
+     "A chimeric antibody",
+     "Chimeric antibodies end in -ximab, such as rituximab, a human-murine antibody to CD20 on B lymphocytes. The -umab ending, as in bevacizumab and alemtuzumab, marks a humanized antibody instead.",
+     "adjacent fact"
+    ],
+    [
+     "An aromatase inhibitor",
+     "Aromatase inhibitors are small hormonal drugs (anastrozole, letrozole, exemestane) that lower estrogen, and their names end in -ozole or -stane. The -umab ending marks a humanized monoclonal antibody.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A growth factor analog",
+     "Growth factors are a group of biologics, but no -umab name denotes one. The -umab ending marks a humanized monoclonal antibody, as with bevacizumab and alemtuzumab.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A humanized antibody",
+     "Correct. Antibody names ending in -umab are humanized and those ending in -ximab are chimeric. Alemtuzumab and bevacizumab are -umab antibodies; rituximab is the chimeric example. Bevacizumab's -umab ending is the tell that it is humanized."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 67"
+  },
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which adverse effect is listed for imatinib?",
+   "opts": [
+    [
+     "Edema",
+     "Correct. Imatinib, an oral myeloid tyrosine kinase inhibitor, lists nausea, vomiting and edema. It decreases the myeloid tyrosine kinases responsible for cell proliferation; gefitinib, the epidermal growth factor receptor inhibitor, lists diarrhea, rash and dry skin instead."
+    ],
+    [
+     "Capillary leak",
+     "Capillary leak syndrome, with hypotension that often needs pressors, is aldesleukin's (interleukin-2's) signature toxicity. Imatinib lists nausea, vomiting and edema.",
+     "adjacent fact"
+    ],
+    [
+     "Proteinuria",
+     "Proteinuria, with severe hypertension and heart failure, is listed for bevacizumab, the antibody to vascular endothelial growth factor. Imatinib lists nausea, vomiting and edema.",
+     "adjacent fact"
+    ],
+    [
+     "Dry skin",
+     "Dry skin, with diarrhea and rash, is listed for gefitinib, the epidermal growth factor receptor tyrosine kinase inhibitor. Imatinib lists nausea, vomiting and edema.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 66"
+  },
+  {
+   "topic": "Tyrosine kinases and their inhibitors",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How does imatinib act?",
+   "opts": [
+    [
+     "It binds CD20 on B lymphocytes",
+     "Binding CD20 on B lymphocytes is rituximab, a chimeric monoclonal antibody that kills by complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity. Imatinib is a small molecule that inhibits myeloid tyrosine kinases.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It blocks the epidermal growth factor receptor",
+     "Blocking the epidermal growth factor receptor tyrosine kinase is gefitinib, which causes diarrhea, rash and dry skin. Imatinib inhibits the myeloid tyrosine kinases that drive cell proliferation.",
+     "adjacent fact"
+    ],
+    [
+     "It inhibits myeloid tyrosine kinases",
+     "Correct. Imatinib is an oral myeloid tyrosine kinase inhibitor: it decreases the myeloid tyrosine kinases responsible for cell proliferation. Its listed effects are nausea, vomiting and edema, while gefitinib lists diarrhea, rash and dry skin."
+    ],
+    [
+     "It neutralizes a growth factor in the blood",
+     "Neutralizing a circulating growth factor is bevacizumab, an antibody to vascular endothelial growth factor that blocks angiogenesis. Imatinib is a small molecule inhibiting myeloid tyrosine kinases inside the cell.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 66"
+  },
+  {
+   "topic": "Aldesleukin and immunotherapy",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which is the signature toxicity of aldesleukin?",
+   "opts": [
+    [
+     "Hemorrhagic cystitis",
+     "Hemorrhagic cystitis is caused by acrolein from cyclophosphamide and ifosfamide and is prevented by mesna. Aldesleukin's signature toxicity is capillary leak syndrome with hypotension.",
+     "adjacent fact"
+    ],
+    [
+     "Hand-foot syndrome",
+     "Hand-foot syndrome is listed for fluorouracil and capecitabine. Aldesleukin's signature toxicity is capillary leak syndrome with hypotension that may need pressors.",
+     "adjacent fact"
+    ],
+    [
+     "Capillary leak syndrome",
+     "Correct. Aldesleukin's listed adverse effects include capillary leak syndrome with hypotension (many patients need pressor therapy), arrhythmias, pulmonary edema, central nervous system edema with mental changes or seizures, hepatotoxicity and myelosuppression."
+    ],
+    [
+     "Cerebellar syndrome",
+     "Cerebellar syndrome is the pyrimidine analog toxicity (cytarabine, fluorouracil), with dysarthria, nystagmus and ataxia. Aldesleukin's signature toxicity is capillary leak syndrome with hypotension, often needing pressors.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 77"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "While rituximab is infusing, which reactions should the team watch for?",
+   "opts": [
+    [
+     "Urticaria and bronchospasm",
+     "Correct. Rituximab's listed toxicities include an infusion-related flu-like syndrome, nausea and vomiting, urticaria, bronchospasm and mild myelosuppression. Hives and airway narrowing are the reactions to watch during the infusion."
+    ],
+    [
+     "Hearing loss and tinnitus",
+     "Hearing damage (ototoxicity) is a platinum analog toxicity, with nephrotoxicity and neuropathy. During rituximab the listed reactions are the infusion-related flu-like syndrome, urticaria and bronchospasm.",
+     "adjacent fact"
+    ],
+    [
+     "Bloody urine",
+     "Bloody urine is the hemorrhagic cystitis of cyclophosphamide and ifosfamide, from acrolein. During rituximab the reactions to watch are urticaria and bronchospasm within an infusion-related flu-like syndrome.",
+     "adjacent fact"
+    ],
+    [
+     "Slurred speech and nystagmus",
+     "Slurred speech and nystagmus are the cerebellar syndrome of the pyrimidine analogs cytarabine and fluorouracil. During rituximab the listed infusion reactions are urticaria and bronchospasm.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 69"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How does bevacizumab act?",
+   "opts": [
+    [
+     "It binds CD20 on B lymphocytes",
+     "Binding CD20 on B lymphocytes is rituximab, the chimeric antibody. Bevacizumab is an antibody to vascular endothelial growth factor, which blocks angiogenesis; its hypertension and proteinuria follow from that.",
+     "adjacent fact"
+    ],
+    [
+     "It inhibits the epidermal growth factor receptor",
+     "Inhibiting the epidermal growth factor receptor tyrosine kinase is gefitinib, a small molecule. Bevacizumab is an antibody to vascular endothelial growth factor that blocks angiogenesis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It activates natural killer cells",
+     "Raising natural killer cell cytotoxicity is an action of interferon alfa, an immunotherapy. Bevacizumab blocks vascular endothelial growth factor and with it angiogenesis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It blocks vascular endothelial growth factor",
+     "Correct. Bevacizumab is an antibody to vascular endothelial growth factor (VEGF), the signal for angiogenesis, so it blocks the new blood vessels a tumor needs. Its listed toxicities are severe hypertension, proteinuria and heart failure."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 71"
+  },
+  {
+   "topic": "Monoclonal antibodies",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How does blocking CD20 with rituximab kill the cell?",
+   "opts": [
+    [
+     "It blocks new blood vessel growth",
+     "Blocking angiogenesis is bevacizumab's effect, through its antibody to vascular endothelial growth factor. Rituximab kills CD20-bearing cells by complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It cross-links the cell's DNA",
+     "Cross-linking DNA is the alkylating agent mechanism. Rituximab is an antibody that works at the cell surface: blocking CD20 brings complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Complement lysis and apoptosis",
+     "Correct. Blocking CD20 leads to complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity. CD20 sits on B lymphocytes and regulates a step in cell-cycle activation, which is why rituximab removes B cells."
+    ],
+    [
+     "It stops the cell's kinase signals",
+     "Stopping kinase signaling is what tyrosine kinase inhibitors such as imatinib and gefitinib do. Rituximab blocks CD20, which leads to complement-mediated lysis, apoptosis and antibody-mediated cytotoxicity.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 68"
+  }
+ ]
+}

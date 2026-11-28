@@ -42,7 +42,7 @@ def Q(topic, io, slot, q, key, wrong, slide):
     assert len(wrong) == 3
     return {"topic": topic, "io": io, "slot": slot, "q": q,
             "opts": [[key[0], "Correct. " + key[1]]] + [[t, e] for t, e in wrong],
-            "c": 0, "cite": "%s, Slide %d" % (D, slide)}
+            "c": 0, "cite": "%s, Slide %d" % (D, slide) if isinstance(slide, int) else "%s, Slides %s" % (D, ", ".join(str(s) for s in slide))}
 
 
 QUESTIONS = [
@@ -162,13 +162,13 @@ Q("Nephron sites", IO_CLASS, "class",
 Q("Nephron sites", IO_CLASS, "class",
   "Amiloride acts at which site?",
   ("Collecting duct",
-   "Potassium-sparing diuretics act in the collecting duct, where about 2 to 3 percent of the sodium is reabsorbed under aldosterone control."),
+   "Amiloride is a potassium-sparing diuretic, and potassium-sparing diuretics act in the collecting duct, where about 2 to 3 percent of the sodium is reabsorbed under aldosterone control."),
   [("Distal convoluted tubule",
     "The distal tubule is the thiazide site; potassium-sparing diuretics act in the collecting duct."),
    ("Proximal convoluted tubule",
     "The proximal tubule is where carbonic anhydrase inhibitors act; potassium-sparing diuretics act in the collecting duct."),
    ("Thick ascending limb of the loop of Henle",
-    "The thick ascending limb is the loop diuretic site; potassium-sparing diuretics act in the collecting duct.")], 11),
+    "The thick ascending limb is the loop diuretic site; potassium-sparing diuretics act in the collecting duct.")], [11, 31, 39]),
 
 Q("Nephron sites", IO_MOA, "physiology",
   "Which two hormones act on the collecting duct?",
@@ -352,7 +352,7 @@ Q("Loop adverse effects", IO_AE, "adverse effect",
 Q("Loop adverse effects", IO_AE, "adverse effect",
   "A patient on a loop diuretic develops hearing loss. Which structure can be damaged?",
   ("The cochlea of the inner ear",
-   "Loop diuretics can damage the cochlea, the hearing organ of the inner ear; this is classically described as hair-cell damage, though the effect is often reversible."),
+   "Loop diuretics can damage the cochlea, the hearing organ of the inner ear; this is classically described as hair-cell damage."),
   [("The tympanic membrane",
     "The tympanic membrane is not the target of loop diuretic ototoxicity; the structure that can be damaged is the cochlea of the inner ear."),
    ("The ossicles of the middle ear",

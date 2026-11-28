@@ -1,0 +1,615 @@
+{
+ "hmplt1": [
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Two weeks after starting daily ibuprofen, a patient reports upper abdominal discomfort and heartburn. What is the most likely explanation?",
+   "opts": [
+    [
+     "Irreversible platelet inhibition",
+     "Ibuprofen is a reversible cyclooxygenase inhibitor with very little antiplatelet activity, and platelet inhibition would cause bruising or bleeding, not heartburn. Dyspepsia and reflux are its gastrointestinal side effects.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "A gastrointestinal drug effect",
+     "Correct. Dyspepsia and gastroesophageal reflux symptoms are listed gastrointestinal side effects of the NSAIDs (nonsteroidal anti-inflammatory drugs), alongside peptic ulcer disease and gastrointestinal bleeding, so new heartburn on ibuprofen fits the drug."
+    ],
+    [
+     "Heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia follows 5-10 days of heparin and causes a falling platelet count with clotting, not heartburn. Upper abdominal discomfort on ibuprofen is a gastrointestinal NSAID (nonsteroidal anti-inflammatory drug) effect.",
+     "competing diagnosis"
+    ],
+    [
+     "A thromboxane A2 excess",
+     "NSAIDs (nonsteroidal anti-inflammatory drugs) lower cyclooxygenase products such as thromboxane A2 rather than raising them. The heartburn is a listed gastrointestinal side effect: dyspepsia and reflux.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 20"
+  },
+  {
+   "topic": "Aspirin's mechanism",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "mechanism",
+   "q": "Which cyclooxygenase enzyme, blocked in platelets, gives aspirin its antiplatelet effect?",
+   "opts": [
+    [
+     "Cyclooxygenase-2, cutting prostacyclin",
+     "Cyclooxygenase-2 in endothelial cells makes prostacyclin, which inhibits platelets; aspirin inhibits it only partially. The antiplatelet effect comes from blocking cyclooxygenase-1 and thromboxane A2 in platelets.",
+     "reversed direction or value"
+    ],
+    [
+     "Cyclooxygenase-1, cutting prostacyclin",
+     "Prostacyclin in humans comes from cyclooxygenase-2 in endothelial cells, not cyclooxygenase-1, and it opposes clotting. Aspirin's antiplatelet effect is the loss of thromboxane A2 made by cyclooxygenase-1.",
+     "adjacent fact"
+    ],
+    [
+     "Cyclooxygenase-2, cutting thromboxane A2",
+     "Thromboxane A2 is made through cyclooxygenase-1 in platelets; cyclooxygenase-2 inhibitors block prostacyclin and not thromboxane A2. Aspirin's antiplatelet action is cyclooxygenase-1 blockade.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Cyclooxygenase-1, cutting thromboxane A2",
+     "Correct. In platelets aspirin blocks cyclooxygenase-1 and so inhibits thromboxane A2 for the life of the platelet. Thromboxane A2 normally stimulates platelet activation, so losing it is the antiplatelet effect."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 15, 18"
+  },
+  {
+   "topic": "Platelet activation",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "When collagen is exposed in an injured vessel, which platelet glycoprotein binds von Willebrand factor?",
+   "opts": [
+    [
+     "Glycoprotein IIb/IIIa",
+     "Glycoprotein IIb/IIIa is exposed only after ADP and thromboxane A2 change the platelet's shape, and it binds fibrinogen to cross-link platelets. Adhesion to von Willebrand factor is by glycoprotein Ib.",
+     "wrong stage or severity"
+    ],
+    [
+     "Glycoprotein Ib",
+     "Correct. Once collagen is exposed, platelet glycoprotein Ib binds von Willebrand factor and collagen binds glycoprotein Ia/IIa, which releases thromboxane A2 and ADP. Those then expose glycoprotein IIb/IIIa for aggregation."
+    ],
+    [
+     "Glycoprotein Ia/IIa",
+     "Glycoprotein Ia/IIa is the receptor that binds collagen itself, and that contact triggers the platelet to release thromboxane A2 and ADP (adenosine diphosphate). The receptor that grabs von Willebrand factor is a different one, glycoprotein Ib.",
+     "adjacent fact"
+    ],
+    [
+     "The P2Y12 receptor",
+     "The P2Y12 receptor responds to ADP and helps activate platelets; it is the target of clopidogrel. Binding von Willebrand factor at the site of injury is done by glycoprotein Ib.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 11"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "A patient stops daily aspirin before a planned procedure and asks how long the antiplatelet effect lasts. Which answer is correct?",
+   "opts": [
+    [
+     "About 24 hours, like ibuprofen",
+     "Twenty-four hours is the platelet effect of ibuprofen and diflunisal, which are reversible inhibitors. Aspirin binds irreversibly, so its effect lasts the life of the platelet, 7-10 days.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "About 72 hours, like piroxicam",
+     "Seventy-two hours is the platelet effect of piroxicam, the longest of the reversible NSAIDs (nonsteroidal anti-inflammatory drugs). Aspirin's irreversible acetylation lasts the life of the platelet, 7-10 days.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "7-10 days, the platelet life span",
+     "Correct. Aspirin irreversibly acetylates cyclooxygenase-1, so thromboxane A2 stays inhibited for the life of each platelet, 7-10 days. The effect fades only as new platelets replace the inhibited ones."
+    ],
+    [
+     "Until the next dose is due",
+     "That is how a short-acting reversible drug behaves, not aspirin. Aspirin irreversibly acetylates cyclooxygenase, so its antiplatelet effect lasts the life of the platelet, 7-10 days.",
+     "common lay belief"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 15, 19"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Which of these reversible NSAIDs (nonsteroidal anti-inflammatory drugs) has the LONGEST-lasting effect on platelet cyclooxygenase?",
+   "opts": [
+    [
+     "Piroxicam",
+     "Correct. Among the reversible inhibitors, piroxicam's platelet effect lasts the longest, about 72 hours, against 48 hours for naproxen, diclofenac and indomethacin and 24 hours for ibuprofen. All of these still have very little antiplatelet activity."
+    ],
+    [
+     "Ibuprofen",
+     "Ibuprofen's platelet effect is among the shortest, about 24 hours, because it is a reversible inhibitor. Piroxicam lasts longest of the reversible NSAIDs (nonsteroidal anti-inflammatory drugs), about 72 hours.",
+     "reversed direction or value"
+    ],
+    [
+     "Naproxen",
+     "Naproxen's effect lasts about 48 hours, in the middle group with diclofenac and indomethacin. Piroxicam outlasts it at about 72 hours among the reversible NSAIDs (nonsteroidal anti-inflammatory drugs).",
+     "adjacent fact"
+    ],
+    [
+     "Indomethacin",
+     "Indomethacin lasts about 48 hours, grouped with naproxen and diclofenac. The longest-acting reversible NSAID (nonsteroidal anti-inflammatory drug) on the list is piroxicam, about 72 hours.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 19"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Identify indications for commonly used hematologic drugs",
+   "slot": "drug choice",
+   "q": "A clinician wants an antiplatelet effect from a cyclooxygenase inhibitor that persists between doses for about a week. Which drug fits?",
+   "opts": [
+    [
+     "Ibuprofen",
+     "Ibuprofen is a reversible cyclooxygenase inhibitor whose platelet effect lasts about 24 hours, with very little antiplatelet activity. A lasting antiplatelet effect from cyclooxygenase blockade comes from aspirin's irreversible acetylation.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Naproxen",
+     "Naproxen inhibits cyclooxygenase reversibly for about 48 hours and has very little platelet inhibitory activity. The cyclooxygenase inhibitor whose antiplatelet effect lasts the platelet's life is aspirin.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Aspirin",
+     "Correct. Aspirin irreversibly acetylates cyclooxygenase-1 and inhibits thromboxane A2 for the life of the platelet, 7-10 days. The other NSAIDs (nonsteroidal anti-inflammatory drugs) are reversible inhibitors with very little platelet inhibitory activity."
+    ],
+    [
+     "Diclofenac",
+     "Diclofenac is a reversible cyclooxygenase inhibitor whose effect fades in about 48 hours, with very little platelet inhibitory activity. Aspirin is the cyclooxygenase inhibitor that blocks platelets for 7-10 days, so its effect persists between doses.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slides 15, 19"
+  },
+  {
+   "topic": "Reversible or irreversible",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "How do nonaspirin NSAIDs (nonsteroidal anti-inflammatory drugs) differ from aspirin in their effect on platelets?",
+   "opts": [
+    [
+     "Irreversible, with a stronger effect",
+     "Irreversible inhibition is what sets aspirin apart; it acetylates cyclooxygenase for the life of the platelet. The other NSAIDs (nonsteroidal anti-inflammatory drugs) are reversible inhibitors with very little antiplatelet activity.",
+     "reversed direction or value"
+    ],
+    [
+     "Reversible, with little platelet effect",
+     "Correct. Ibuprofen, naproxen, diclofenac, indomethacin and piroxicam inhibit cyclooxygenase reversibly, so they have very little platelet inhibitory activity and the effect lasts 24-72 hours, against 7-10 days for aspirin."
+    ],
+    [
+     "They block P2Y12 receptors instead",
+     "P2Y12 blockade is the mechanism of clopidogrel, prasugrel and ticagrelor. NSAIDs (nonsteroidal anti-inflammatory drugs) inhibit cyclooxygenase like aspirin, but reversibly, with little effect on platelets.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They act on platelets for 7-10 days",
+     "Seven to 10 days is aspirin's duration, set by irreversible acetylation and the platelet's life span. The other NSAIDs (nonsteroidal anti-inflammatory drugs) are reversible and last 24-72 hours.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 19"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Why can a selective cyclooxygenase-2 inhibitor raise the risk of clots rather than lower it?",
+   "opts": [
+    [
+     "It removes prostacyclin but leaves thromboxane A2",
+     "Correct. Prostacyclin in humans comes from cyclooxygenase-2 in endothelial cells and inhibits platelet activation, while thromboxane A2 from platelet cyclooxygenase-1 stimulates it. A cyclooxygenase-2 inhibitor blocks prostacyclin and not thromboxane A2."
+    ],
+    [
+     "It irreversibly blocks platelet cyclooxygenase-1",
+     "Irreversible blockade of platelet cyclooxygenase-1 is aspirin's action, which lowers thromboxane A2 and prevents clots. A cyclooxygenase-2 inhibitor raises clot risk by blocking prostacyclin while sparing thromboxane A2.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It increases fibrinogen binding to platelets",
+     "Fibrinogen binding to glycoprotein IIb/IIIa follows activation by ADP and thromboxane A2; a cyclooxygenase-2 inhibitor does not act on it. The problem is lost prostacyclin with thromboxane A2 left untouched.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It inactivates factors V and VIII",
+     "Inactivating factors V and VIII is the work of activated protein C, which lowers clot risk. A cyclooxygenase-2 inhibitor raises clot risk because it blocks prostacyclin but not thromboxane A2.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 18"
+  },
+  {
+   "topic": "Prostaglandins",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "Which effect on platelets does prostacyclin (prostaglandin I2) have?",
+   "opts": [
+    [
+     "It stimulates platelet activation",
+     "Stimulating platelet activation is the action of thromboxane A2, the mediator aspirin aims to suppress. Prostacyclin (prostaglandin I2) has the opposite effect and inhibits platelet activation.",
+     "reversed direction or value"
+    ],
+    [
+     "It digests fibrin",
+     "Digesting fibrin is plasmin's role in fibrinolysis, where it also inactivates factors V, VIII and XII. Prostacyclin (prostaglandin I2) acts on platelets instead, inhibiting their activation.",
+     "adjacent fact"
+    ],
+    [
+     "It inhibits platelet activation",
+     "Correct. Prostacyclin (prostaglandin I2) inhibits platelet activation, while thromboxane A2 stimulates it; the two are made from the same cyclooxygenase products. That balance is why sparing prostacyclin matters when cyclooxygenase is blocked."
+    ],
+    [
+     "It binds von Willebrand factor",
+     "Binding von Willebrand factor is the job of platelet glycoprotein Ib, the first contact of platelets with an injured vessel. Prostacyclin (prostaglandin I2) instead inhibits platelet activation.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 8"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Identify contraindications for hematologic drugs",
+   "slot": "contraindication",
+   "q": "A patient with active peptic ulcer disease needs a pain reliever. Why should a regular NSAID (nonsteroidal anti-inflammatory drug) be avoided?",
+   "opts": [
+    [
+     "They injure the gut and bleed",
+     "Correct. The listed NSAID (nonsteroidal anti-inflammatory drug) side effects are gastrointestinal, dyspepsia, reflux and peptic ulcer disease, plus bleeding that is mainly gastrointestinal. An active ulcer is the setting where those effects do the most harm."
+    ],
+    [
+     "They block platelets for a week",
+     "Irreversible platelet blockade for 7-10 days is aspirin's property; the other NSAIDs (nonsteroidal anti-inflammatory drugs) are reversible, with very little antiplatelet activity. The concern in an ulcer is their gastrointestinal injury and bleeding.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They raise thromboxane A2",
+     "NSAIDs (nonsteroidal anti-inflammatory drugs) inhibit cyclooxygenase, so they lower rather than raise its products. The reason to avoid them with an active ulcer is that they cause peptic ulcer disease and gastrointestinal bleeding.",
+     "reversed direction or value"
+    ],
+    [
+     "They block vitamin K recycling",
+     "Inhibiting vitamin K epoxide reductase is warfarin's mechanism, not that of the NSAIDs (nonsteroidal anti-inflammatory drugs). They are avoided in an active ulcer because they cause peptic ulcers and gastrointestinal bleeding.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 20"
+  },
+  {
+   "topic": "Hemostasis",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "Which local mediator drives vasospasm, the first step of hemostasis after a vessel is injured?",
+   "opts": [
+    [
+     "Prostacyclin",
+     "Prostacyclin (prostaglandin I2) works against this step: it inhibits platelet activation and causes vasodilation. The vasospasm that follows injury is driven by thromboxane A2, the mediator with the opposite effects.",
+     "reversed direction or value"
+    ],
+    [
+     "Plasmin",
+     "Plasmin belongs to the last step, fibrinolysis, where it digests fibrin and breaks the clot into split products. Vasospasm is the first step and is driven by local mediators such as thromboxane A2.",
+     "wrong stage or severity"
+    ],
+    [
+     "Tissue factor",
+     "Tissue factor starts the fibrin clot, the third step, by activating the extrinsic pathway of the cascade. The first step, vasospasm, is driven by local mediators such as thromboxane A2.",
+     "wrong stage or severity"
+    ],
+    [
+     "Thromboxane A2",
+     "Correct. Hemostasis runs in four steps: vasospasm, driven by local mediators such as thromboxane A2, then the platelet plug, the fibrin clot and finally fibrinolysis by plasmin. Thromboxane A2 also stimulates platelet activation, which is why aspirin targets it."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 5, 8, 17"
+  }
+ ],
+ "hmplt2": [
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Why are higher aspirin doses NOT more effective as antiplatelet therapy?",
+   "opts": [
+    [
+     "They stop acetylating the enzyme",
+     "Aspirin's acetylation of cyclooxygenase does not stop at higher doses. The problem is extra inhibition of endothelial prostacyclin (prostaglandin I2), which removes a natural brake on platelets.",
+     "reversed direction or value"
+    ],
+    [
+     "They also inhibit prostacyclin",
+     "Correct. Cyclooxygenase is maximally inhibited at a low dose; higher doses also inhibit prostacyclin (prostaglandin I2) in the endothelium, which limits the antiplatelet activity, because prostacyclin itself inhibits platelet activation."
+    ],
+    [
+     "They raise thromboxane A2 levels",
+     "Aspirin lowers thromboxane A2 at every dose by blocking platelet cyclooxygenase-1. Higher doses limit the benefit because they also inhibit prostacyclin (prostaglandin I2) in the endothelium.",
+     "reversed direction or value"
+    ],
+    [
+     "They shorten the effect to 24 hours",
+     "The effect of aspirin lasts the life of the platelet, 7-10 days, whatever the dose, because the binding is irreversible. Higher doses are limited by inhibition of endothelial prostacyclin (prostaglandin I2).",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 15"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "Which gastrointestinal adverse effect is listed for the NSAIDs (nonsteroidal anti-inflammatory drugs)?",
+   "opts": [
+    [
+     "Vascular access thrombosis",
+     "Vascular access thrombosis is an adverse effect of the erythropoiesis stimulating agents used in chronic kidney disease, and it is not gastrointestinal. The NSAID (nonsteroidal anti-inflammatory drug) list is dyspepsia, reflux, peptic ulcer disease and bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Increased uric acid",
+     "Increased uric acid is a listed adverse effect of ticagrelor, an ADP (adenosine diphosphate) receptor blocker, not of the NSAIDs (nonsteroidal anti-inflammatory drugs). Their gastrointestinal effects are dyspepsia, reflux, peptic ulcer disease and bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Peptic ulcer disease",
+     "Correct. NSAIDs (nonsteroidal anti-inflammatory drugs) cause gastrointestinal side effects, dyspepsia, gastroesophageal reflux symptoms and peptic ulcer disease, along with gastrointestinal bleeding and bruising."
+    ],
+    [
+     "Hypokalemia",
+     "Hypokalemia is listed among the adverse reactions of idarucizumab, the dabigatran reversal antibody, and it is not a gastrointestinal effect. NSAIDs (nonsteroidal anti-inflammatory drugs) cause dyspepsia, reflux, peptic ulcer disease and bleeding.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 20"
+  },
+  {
+   "topic": "Platelet activation",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "What binds glycoprotein IIb/IIIa to cross-link platelets into a plug?",
+   "opts": [
+    [
+     "Collagen",
+     "Collagen starts the process: exposed collagen binds glycoprotein Ia/IIa and triggers release of thromboxane A2 and ADP. The cross-link between platelets through glycoprotein IIb/IIIa is fibrinogen.",
+     "wrong stage or severity"
+    ],
+    [
+     "Fibrinogen",
+     "Correct. Fibrinogen binds glycoprotein IIb/IIIa on neighboring activated platelets and cross-links them into the platelet plug. Blocking that binding is how the glycoprotein IIb/IIIa receptor antagonists stop aggregation."
+    ],
+    [
+     "Thrombomodulin",
+     "Thrombomodulin sits on intact endothelium and, bound to thrombin, activates protein C to stop clotting. Platelets are cross-linked through glycoprotein IIb/IIIa by fibrinogen.",
+     "reversed direction or value"
+    ],
+    [
+     "Plasminogen",
+     "Plasminogen is the inactive precursor of plasmin, the enzyme that digests fibrin when a clot is broken down during fibrinolysis. The molecule that bridges glycoprotein IIb/IIIa receptors on two neighboring platelets, cross-linking them into a plug, is fibrinogen.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 12"
+  },
+  {
+   "topic": "Reversible or irreversible",
+   "io": "Identify hematologic drug classes and commonly used hematologic drugs",
+   "slot": "class",
+   "q": "Which drug inhibits cyclooxygenase IRREVERSIBLY?",
+   "opts": [
+    [
+     "Naproxen",
+     "Naproxen is a reversible cyclooxygenase inhibitor whose platelet effect lasts about 48 hours, with very little antiplatelet activity. Irreversible acetylation of cyclooxygenase is unique to aspirin here.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Diflunisal",
+     "Diflunisal is a reversible inhibitor whose platelet effect lasts about 24 hours, like ibuprofen. The irreversible cyclooxygenase inhibitor, effective for the platelet's whole life, is aspirin.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Piroxicam",
+     "Piroxicam is a reversible cyclooxygenase inhibitor, though its platelet effect is the longest of that group at about 72 hours. Aspirin alone acetylates cyclooxygenase irreversibly, so its effect lasts 7-10 days, the life span of the platelet.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Aspirin",
+     "Correct. Aspirin irreversibly acetylates cyclooxygenase, so its effect on platelet thromboxane A2 lasts 7-10 days. Ibuprofen, naproxen, diclofenac, indomethacin and piroxicam are reversible inhibitors with very little antiplatelet activity."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slides 15, 19"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "List commonly used protocols and patient monitoring for hematologic drugs",
+   "slot": "drug choice",
+   "q": "Which of these NSAIDs (nonsteroidal anti-inflammatory drugs) has the SHORTEST effect on platelet cyclooxygenase?",
+   "opts": [
+    [
+     "Aspirin",
+     "Aspirin has the LONGEST effect, 7-10 days, because it irreversibly acetylates cyclooxygenase for the life of the platelet. Among the drugs offered, ibuprofen is shortest at about 24 hours.",
+     "reversed direction or value"
+    ],
+    [
+     "Ibuprofen",
+     "Correct. Ibuprofen (like diflunisal) affects platelet cyclooxygenase for about 24 hours because it is a reversible inhibitor. Naproxen, diclofenac and indomethacin last about 48 hours, piroxicam about 72 hours and aspirin 7-10 days."
+    ],
+    [
+     "Diclofenac",
+     "Diclofenac's platelet effect lasts about 48 hours, which groups it with naproxen and indomethacin in the middle of the reversible NSAIDs. Ibuprofen, a reversible inhibitor whose effect lasts about 24 hours, is the shortest of these choices.",
+     "adjacent fact"
+    ],
+    [
+     "Piroxicam",
+     "Piroxicam sits at the opposite end: it lasts the longest of the reversible NSAIDs (nonsteroidal anti-inflammatory drugs), about 72 hours. The shortest effect among these choices is ibuprofen's, about 24 hours, because it binds cyclooxygenase reversibly.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 1,
+   "cite": "Hematologic Medications.pptx, Slide 19"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Describe adverse effects of hematologic drugs",
+   "slot": "adverse effect",
+   "q": "A patient on a long-term NSAID (nonsteroidal anti-inflammatory drug) notices new bruises on the forearms. How should this finding be read?",
+   "opts": [
+    [
+     "It signals heparin-induced thrombocytopenia",
+     "Heparin-induced thrombocytopenia needs heparin exposure for 5-10 days and causes clotting as platelets fall. Bruising on a long-term NSAID (nonsteroidal anti-inflammatory drug) is a common listed side effect of the drug itself.",
+     "competing diagnosis"
+    ],
+    [
+     "It means the NSAID irreversibly blocks platelets",
+     "Irreversible platelet blockade is aspirin's property; the other NSAIDs (nonsteroidal anti-inflammatory drugs) are reversible. Bruising is nonetheless a common listed side effect of the class.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It points to warfarin skin necrosis",
+     "Warfarin skin necrosis occurs in patients with protein C or S deficiency who take warfarin, not with an NSAID (nonsteroidal anti-inflammatory drug). Bruising on an NSAID is a common listed side effect.",
+     "competing diagnosis"
+    ],
+    [
+     "Bruising is a common NSAID side effect",
+     "Correct. Bleeding, mainly gastrointestinal, is a listed NSAID (nonsteroidal anti-inflammatory drug) side effect, and bruising is common, reported in up to a large share of patients. It belongs with dyspepsia, reflux and peptic ulcer disease on the side-effect list."
+    ]
+   ],
+   "c": 3,
+   "cite": "Hematologic Medications.pptx, Slide 20"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "A patient starting regular naproxen for joint pain asks what to watch for. Which warning fits this drug class?",
+   "opts": [
+    [
+     "Bruising and gastrointestinal bleeding",
+     "Correct. Bleeding is a listed NSAID (nonsteroidal anti-inflammatory drug) side effect, mainly gastrointestinal, and bruising is common. Dyspepsia, reflux and peptic ulcer disease are the other gastrointestinal effects to report."
+    ],
+    [
+     "Skin necrosis",
+     "Skin necrosis is listed as a toxicity of warfarin in patients with protein C or S deficiency, not of the NSAIDs (nonsteroidal anti-inflammatory drugs). For naproxen, warn about bruising and gastrointestinal bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Dyspnea starting with the first doses",
+     "Dyspnea is a listed adverse effect of ticagrelor, an ADP receptor blocker. NSAIDs (nonsteroidal anti-inflammatory drugs) such as naproxen call for a warning about bruising and gastrointestinal bleeding.",
+     "adjacent fact"
+    ],
+    [
+     "Hyperuricemia and gout attacks",
+     "Increased uric acid is listed for ticagrelor, not for the NSAIDs (nonsteroidal anti-inflammatory drugs). The warning for naproxen is bruising and gastrointestinal bleeding, plus dyspepsia and ulcers.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 20"
+  },
+  {
+   "topic": "Platelet activation",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "What causes the conformational change that exposes glycoprotein IIb/IIIa on an activated platelet?",
+   "opts": [
+    [
+     "Prostacyclin and plasmin",
+     "Prostacyclin inhibits platelet activation and plasmin digests fibrin; neither exposes the receptor. The shape change that exposes glycoprotein IIb/IIIa is caused by ADP and thromboxane A2.",
+     "reversed direction or value"
+    ],
+    [
+     "Antithrombin and heparin",
+     "Antithrombin and heparin act on the coagulation cascade, inactivating thrombin and factor Xa, not on platelet shape. Glycoprotein IIb/IIIa is exposed by ADP and thromboxane A2.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "ADP and thromboxane A2",
+     "Correct. Collagen binding through glycoprotein Ia/IIa releases thromboxane A2 and ADP, and these two cause the conformational change that exposes glycoprotein IIb/IIIa. Fibrinogen then binds it and cross-links the platelet plug."
+    ],
+    [
+     "Protein C and protein S",
+     "Proteins C and S are natural anticoagulants that inactivate clotting factors. The conformational change exposing glycoprotein IIb/IIIa is driven by ADP and thromboxane A2 released from the platelet.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Hematologic Medications.pptx, Slide 11"
+  },
+  {
+   "topic": "Hemostasis",
+   "io": "Describe the molecular mechanism of action of hematologic drugs",
+   "slot": "physiology",
+   "q": "Activated protein C keeps blood fluid by inactivating which clotting factors?",
+   "opts": [
+    [
+     "Factors V and VIII",
+     "Correct. When thrombomodulin binds thrombin on the endothelium, the complex activates protein C, which inactivates factors V and VIII. Plasmin also inactivates factors V and VIII, along with factor XII, while it digests fibrin."
+    ],
+    [
+     "Factors II and VII",
+     "Factors II and VII are vitamin K dependent factors made in the liver, the ones warfarin reduces. Activated protein C works further along, inactivating factors V and VIII after thrombomodulin binds thrombin.",
+     "adjacent fact"
+    ],
+    [
+     "Factors IX and XI",
+     "Factors IX and XI are among those heparin, through antithrombin III, helps inactivate, along with factors X and XII. Activated protein C targets a different pair: factors V and VIII.",
+     "adjacent fact"
+    ],
+    [
+     "Factors X and XIII",
+     "Factor X sits in the common pathway and factor XIII stabilizes fibrin; neither is the target of activated protein C. Protein C, activated by the thrombomodulin-thrombin complex, inactivates factors V and VIII.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 7"
+  },
+  {
+   "topic": "Aspirin and other NSAIDs",
+   "io": "Outline appropriate patient education for hematologic drugs",
+   "slot": "education",
+   "q": "A patient who takes ibuprofen for back pain asks whether it also protects against heart attacks the way daily aspirin does. What is the best answer?",
+   "opts": [
+    [
+     "No: its platelet effect is weak",
+     "Correct. Ibuprofen is a reversible cyclooxygenase inhibitor with very little platelet inhibitory activity, lasting about 24 hours. Aspirin irreversibly acetylates cyclooxygenase and blocks thromboxane A2 for the life of the platelet, 7-10 days."
+    ],
+    [
+     "Yes: it blocks platelets for a week",
+     "A week-long platelet block is aspirin's effect, from irreversible acetylation of cyclooxygenase. Ibuprofen is reversible, lasting about 24 hours, with very little platelet inhibitory activity.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Yes: it blocks the P2Y12 receptor",
+     "P2Y12 blockade belongs to clopidogrel, prasugrel and ticagrelor, not to ibuprofen. Ibuprofen is a reversible cyclooxygenase inhibitor with very little antiplatelet activity, so it is not a substitute for aspirin.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "No: it raises thromboxane A2",
+     "Ibuprofen inhibits cyclooxygenase, so it does not raise thromboxane A2. The real reason it is no substitute for aspirin is that its inhibition is reversible and brief, with little effect on platelets.",
+     "reversed direction or value"
+    ]
+   ],
+   "c": 0,
+   "cite": "Hematologic Medications.pptx, Slide 19"
+  }
+ ]
+}

@@ -14,7 +14,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmacology I Exam 3 Cram Sheet &mdash; Lectures 9 to 11 so far</title>
+<title>Pharmacology I Exam 3 Cram Sheet &mdash; Lectures 9 to 13</title>
 <style>
   :root{
     --ink:#161a24;--body:#2b3140;--muted:#6b7280;--line:#e4e7ef;--paper:#f6f7fb;--card:#fff;
@@ -93,8 +93,24 @@
     .logo-mark-ink { stroke: #e5e7eb; }
     .logo-mark-accent { stroke: var(--primary); }
   }
+  /* memory-aid box + footnote rows (render.py emits this block only when a
+     topic uses "mnemonic" or a {"note": ...} row); theme variables only, so
+     the designed dark mode (tools/dark_tokens.py) recolours it for free */
+  .mnem{margin:10px 0 0;padding:11px 15px 12px;background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--acc);border-radius:12px;box-shadow:var(--shadow);font-size:13.8px;color:var(--body)}
+  .mnem-k{font:700 11.5px/1.3 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink,var(--ink));margin:0 0 4px}
+  .mnem p{margin:0 0 5px}
+  .mnem p:last-child{margin-bottom:0}
+  .mnem-hook{font-weight:700;color:var(--ink)}
+  .mnem-key span{display:inline-block;margin:0 16px 3px 0}
+  .mnem-key b{color:var(--acc-ink,var(--ink))}
+  .mnem-brk{color:var(--muted);font-size:13px}
+  .mnem-brk b{color:var(--body)}
+  td.rnote{font-size:12.8px;font-style:italic;color:var(--muted)}
+  @media print{.mnem{box-shadow:none;break-inside:avoid}}
 </style>
-<!--DARK-TOKENS:BEGIN (tools/dark_tokens.py)--><style id="dark-tokens">:root[data-theme="dark"] body[data-dark="tokens"]{--ink:#e5e7eb;--body:#e5e7eb;--muted:#9aa1ac;--line:#2a2e37;--paper:#0f1115;--card:#191c22;--primary-l:#8c1d12;--primary:#da6756;}:root[data-theme="dark"] body[data-dark="tokens"] #hf-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-nephron{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-nephron"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-loops{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-loops"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-thiazides{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-thiazides"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-kspare{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-kspare"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-cai{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-cai"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-hf{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-hf"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-core{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-core"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-digoxin{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-digoxin"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-other{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-other"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-flags{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-flags"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-classes{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-classes"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1a{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1a"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1b{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1b"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1c{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1c"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-2{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-2"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-3{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-3"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-4{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-4"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-misc{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-misc"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-lookup{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-lookup"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-guidelines{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-guidelines"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-cap{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-cap"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-hap{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-hap"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-hapdrugs{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-hapdrugs"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-tb{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-tb"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-ana{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-ana"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-asthma{--acc-bg:#0c2536!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c91b8!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-asthma"]{color:#558ab1!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-bd{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-bd"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-ctl{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-ctl"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-inh{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-inh"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-copd{--acc-bg:#351b12!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#ba7d6a!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-copd"]{color:#b27663!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-lookup{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-lookup"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-guidelines{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-guidelines"]{color:#d46251!important}:root[data-theme="light"] body[data-dark="tokens"]{--primary-t:#8c1d12;}:root[data-theme="light"] body[data-dark="tokens"] #hf-cai{--acc-ink:#8b641f!important}:root[data-theme="light"] body[data-dark="tokens"] #aa-2{--acc-ink:#8b641f!important}:root[data-theme="light"] body[data-dark="tokens"] #pu-bd{--acc-ink:#8b641f!important}</style><!--DARK-TOKENS:END-->
+<!--DARK-TOKENS:BEGIN (tools/dark_tokens.py)--><style id="dark-tokens">:root[data-theme="dark"] body[data-dark="tokens"]{--ink:#e5e7eb;--body:#e5e7eb;--muted:#9aa1ac;--line:#2a2e37;--paper:#0f1115;--card:#191c22;--primary-l:#8c1d12;--primary:#da6756;}:root[data-theme="dark"] body[data-dark="tokens"] #hf-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-nephron{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-nephron"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-loops{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-loops"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-thiazides{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-thiazides"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-kspare{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-kspare"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-cai{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-cai"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-hf{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-hf"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-core{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-core"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-digoxin{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-digoxin"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-other{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-other"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #hf-flags{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hf-flags"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-classes{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-classes"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1a{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1a"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1b{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1b"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-1c{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-1c"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-2{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-2"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-3{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-3"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-4{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-4"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-misc{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-misc"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-lookup{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-lookup"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #aa-guidelines{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#aa-guidelines"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-cap{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-cap"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-hap{--acc-bg:#1e2038!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#7f87c9!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-hap"]{color:#7880c1!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-hapdrugs{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-hapdrugs"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-tb{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-tb"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-ana{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-ana"]{color:#c36e48!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-asthma{--acc-bg:#0c2536!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c91b8!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-asthma"]{color:#558ab1!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-bd{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-bd"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-ctl{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-ctl"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-inh{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-inh"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-copd{--acc-bg:#351b12!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#ba7d6a!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-copd"]{color:#b27663!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-lookup{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-lookup"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #pu-guidelines{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#pu-guidelines"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #crit-hm-labs{--acc-bg:#0e2919!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c9873!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#crit-hm-labs"]{color:#55916c!important}:root[data-theme="dark"] body[data-dark="tokens"] #crit-hm-reversal{--acc-bg:#0e2919!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c9873!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#crit-hm-reversal"]{color:#55916c!important}:root[data-theme="dark"] body[data-dark="tokens"] #crit-hm-esa{--acc-bg:#0e2919!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c9873!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#crit-hm-esa"]{color:#55916c!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-plt{--acc-bg:#36191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d16e73!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-plt"]{color:#c9676d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-hep{--acc-bg:#36191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d16e73!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-hep"]{color:#c9676d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-warf{--acc-bg:#36191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d16e73!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-warf"]{color:#c9676d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-doac{--acc-bg:#36191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d16e73!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-doac"]{color:#c9676d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-anem{--acc-bg:#36191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d16e73!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-anem"]{color:#c9676d!important}:root[data-theme="dark"] body[data-dark="tokens"] #hm-flags{--acc-bg:#311e08!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#9b8977!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#hm-flags"]{color:#938270!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-rules{--acc-bg:#361a16!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#dc6958!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-rules"]{color:#d46251!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-principles{--acc-bg:#0f2537!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#6d8fae!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-principles"]{color:#6688a7!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-antimet{--acc-bg:#052a21!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#4e9985!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-antimet"]{color:#46927d!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-mito{--acc-bg:#291c33!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#a877cd!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-mito"]{color:#a170c6!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-alk{--acc-bg:#35191b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#d26e74!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-alk"]{color:#ca676e!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-horm{--acc-bg:#2f2006!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#b4832b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-horm"]{color:#ad7c23!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-bio{--acc-bg:#0c2536!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#5c91b8!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-bio"]{color:#558ab1!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-antidote{--acc-bg:#0c291b!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#67967b!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-antidote"]{color:#608f74!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-unique{--acc-bg:#351b12!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#ba7d6a!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-unique"]{color:#b27663!important}:root[data-theme="dark"] body[data-dark="tokens"] #on-supp{--acc-bg:#351b10!important;--acc-zebra:rgba(255,255,255,.035)!important;--acc-ink:#cb754f!important}:root[data-theme="dark"] body[data-dark="tokens"] .toc a[href="#on-supp"]{color:#c36e48!important}:root[data-theme="light"] body[data-dark="tokens"]{--primary-t:#8c1d12;}:root[data-theme="light"] body[data-dark="tokens"] #hf-cai{--acc-ink:#8b641f!important}:root[data-theme="light"] body[data-dark="tokens"] #aa-2{--acc-ink:#8b641f!important}:root[data-theme="light"] body[data-dark="tokens"] #pu-bd{--acc-ink:#8b641f!important}:root[data-theme="light"] body[data-dark="tokens"] #on-horm{--acc-ink:#8b641f!important}</style><!--DARK-TOKENS:END-->
   <link rel="alternate" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" href="pharm-exam-3-cram-sheet.docx" title="Editable Word copy">
 </head>
 <body data-dark="tokens" data-dark-kind="cram">
@@ -122,7 +138,7 @@
   <header class="hero">
     <div class="kicker">Pharmacology I &middot; Exam 3 &middot; Class of 2028</div>
     <h1>Pharmacology I Exam 3 Cram Sheet</h1>
-    <p class="sub">Lecture 9 (diuretics and heart failure drugs), Lecture 10 (antiarrhythmic drugs) and Lecture 11 (pulmonary infections, asthma and chronic obstructive pulmonary disease), Adam Wood Pharm.D. DABAT. Lectures 12 and 13 are added as delivered. &#9733; = professor emphasized (from the recording); a star only sets weight and adds no fact the slides lack. Rows marked FLAG or &ldquo;Current guidelines differ&rdquo; say where a slide and the pharmacology disagree; the slides are what is tested.</p>
+    <p class="sub">Lecture 9 (diuretics and heart failure drugs), Lecture 10 (antiarrhythmic drugs), Lecture 11 (pulmonary infections, asthma and chronic obstructive pulmonary disease), Lecture 12 (hematologic drugs) and Lecture 13 (oncology drugs), Adam Wood Pharm.D. DABAT. &#9733; = professor emphasized (from the recording); a star only sets weight and adds no fact the slides lack. Rows marked FLAG or &ldquo;Current guidelines differ&rdquo; say where a slide and the pharmacology disagree; the slides are what is tested.</p>
     <div class="toc">
       <a href="#hf-rules" style="color:#6d170e"><span class="dot" style="background:#8c1d12"></span>Diuretics &amp; heart failure &middot; what he stressed</a>
       <a href="#hf-nephron" style="color:#253e53"><span class="dot" style="background:#2f4f6b"></span>Diuretics &middot; the nephron and where each class works</a>
@@ -159,6 +175,26 @@
       <a href="#pu-copd" style="color:#53291c"><span class="dot" style="background:#6b3524"></span>Chronic obstructive pulmonary disease &middot; drugs, smoking cessation, vaccines</a>
       <a href="#pu-lookup" style="color:#253e53"><span class="dot" style="background:#2f4f6b"></span>Pulmonary &middot; which drug causes it</a>
       <a href="#pu-guidelines" style="color:#6d170e"><span class="dot" style="background:#8c1d12"></span>Pulmonary &middot; slide versus guideline</a>
+      <a href="#hm-rules" style="color:#6d170e"><span class="dot" style="background:#8c1d12"></span>Hematologic &middot; what he stressed</a>
+      <a href="#crit-hm-labs" style="color:#18482d"><span class="dot" style="background:#1f5c3a"></span>Criteria &amp; Thresholds</a>
+      <a href="#crit-hm-reversal" style="color:#18482d"><span class="dot" style="background:#1f5c3a"></span>Antidotes and reversal</a>
+      <a href="#crit-hm-esa" style="color:#18482d"><span class="dot" style="background:#1f5c3a"></span>Anemia of chronic kidney disease: hemoglobin thresholds</a>
+      <a href="#hm-plt" style="color:#5f1822"><span class="dot" style="background:#7a1f2b"></span>Hematologic &middot; hemostasis and antiplatelet drugs</a>
+      <a href="#hm-hep" style="color:#5f1822"><span class="dot" style="background:#7a1f2b"></span>Hematologic &middot; heparins, fondaparinux, direct thrombin inhibitors</a>
+      <a href="#hm-warf" style="color:#5f1822"><span class="dot" style="background:#7a1f2b"></span>Hematologic &middot; warfarin</a>
+      <a href="#hm-doac" style="color:#5f1822"><span class="dot" style="background:#7a1f2b"></span>Hematologic &middot; oral anticoagulants</a>
+      <a href="#hm-anem" style="color:#5f1822"><span class="dot" style="background:#7a1f2b"></span>Hematologic &middot; anemia drugs</a>
+      <a href="#hm-flags" style="color:#463a2d"><span class="dot" style="background:#5a4a3a"></span>Hematologic &middot; corrections and conflicts</a>
+      <a href="#on-rules" style="color:#6d170e"><span class="dot" style="background:#8c1d12"></span>Oncology &middot; what he stressed</a>
+      <a href="#on-principles" style="color:#253e53"><span class="dot" style="background:#2f4f6b"></span>Oncology &middot; principles of chemotherapy</a>
+      <a href="#on-antimet" style="color:#185748"><span class="dot" style="background:#1f6f5c"></span>Oncology &middot; antimetabolites</a>
+      <a href="#on-mito" style="color:#5f3a7a"><span class="dot" style="background:#7a4a9c"></span>Oncology &middot; microtubule and topoisomerase drugs</a>
+      <a href="#on-alk" style="color:#6d252d"><span class="dot" style="background:#8c2f3a"></span>Oncology &middot; alkylating agents</a>
+      <a href="#on-horm" style="color:#906925"><span class="dot" style="background:#b8862f"></span>Oncology &middot; hormonal therapy: agonist or antagonist</a>
+      <a href="#on-bio" style="color:#3a6381"><span class="dot" style="background:#4a7fa5"></span>Oncology &middot; targeted therapy, antibodies, immunotherapy</a>
+      <a href="#on-antidote" style="color:#305340"><span class="dot" style="background:#3d6b52"></span>Oncology &middot; antidotes and protective drugs</a>
+      <a href="#on-unique" style="color:#53291c"><span class="dot" style="background:#6b3524"></span>Oncology &middot; which drug causes it (unique toxicities)</a>
+      <a href="#on-supp" style="color:#834325"><span class="dot" style="background:#a8562f"></span>Oncology &middot; monitoring, handling, supportive care</a>
     </div>
     <div class="note"><b>How to use this:</b> this is a condensed, night-before-the-exam reference, not a
       replacement for the full study guide — it assumes you've already learned the material and just need
@@ -799,8 +835,361 @@
     </div>
   </section>
 
+  <section class="topic" id="hm-rules" style="--acc:#8c1d12;--acc-bg:#efdfde;--acc-zebra:#f7efee;--acc-ink:#6d170e">
+    <div class="shead"><span class="dot" style="background:#8c1d12"></span><h2>Hematologic &middot; what he stressed</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">&#9733;&#9733; Which lab goes with which drug (&ldquo;very likely to be on the test&rdquo;)</td><td><b>Unfractionated heparin &rarr; aPTT</b> (activated partial thromboplastin time). <b>Low molecular weight heparin &rarr; anti-factor Xa</b>, and only in renal failure or at extremes of weight. <b>Warfarin &rarr; PT/INR.</b> Fondaparinux and the oral anticoagulants: no routine monitoring. He promised no trick here (52:20). Table below.</td></tr>
+          <tr><td class="h">&#9733;&#9733; Target INR: 2 to 3 (&ldquo;star this, underline it&rdquo;, 1:12:11)</td><td><b>2 to 3 for most patients</b>; <b>2.5 to 3.5 for higher-risk patients</b> (mechanical heart valves, warfarin resistance). The slide prints &ldquo;Target INR 2-3.5&rdquo;; his spoken numbers are keyed.</td></tr>
+          <tr><td class="h">&#9733;&#9733; Every antidote (&ldquo;I&rsquo;m a toxicologist&rdquo;, 41:33)</td><td>Heparin &rarr; <b>protamine sulfate</b>. Warfarin &rarr; <b>vitamin K1 (phytonadione)</b>; serious bleeding &rarr; <b>fresh frozen plasma + vitamin K</b>. Dabigatran &rarr; <b>idarucizumab</b>. Factor Xa inhibitors &rarr; <b>prothrombin complex concentrate</b> or <b>andexanet alfa</b>. Table below.</td></tr>
+          <tr><td class="h">&#9733;&#9733; Synergy = two DIFFERENT mechanisms</td><td>An ADP (P2Y12) receptor blocker <b>+ aspirin</b>: synergy. A glycoprotein IIb/IIIa blocker <b>+ aspirin</b>: synergy. <b>Two drugs of one class</b> (clopidogrel + ticagrelor; tirofiban + eptifibatide): <b>no</b> synergy (21:10, 30:15).</td></tr>
+          <tr><td class="h">&#9733; Factors X and II: &ldquo;10 and two&rdquo; on the steering wheel (33:57)</td><td>The two factors to know in the whole cascade: <b>X (Xa)</b> and <b>II (thrombin)</b>. Block either and fibrin cannot form.</td></tr>
+          <tr><td class="h">&#9733; Heparin-induced thrombocytopenia</td><td><b>5 to 10 days</b> in; antibodies to heparin + <b>platelet factor 4</b> activate platelets: platelets fall while the patient clots. <b>Stop heparin; give lepirudin, argatroban or danaparoid; no low molecular weight heparin or warfarin until the thrombosis resolves.</b></td></tr>
+          <tr><td class="h">&#9733; The heparin bridge</td><td>Warfarin first depletes <b>protein C</b> (half-life 4 to 6 hours): <b>hypercoagulable for 24 to 48 hours</b>. <b>Cover with heparin</b> in high-risk patients until warfarin is therapeutic.</td></tr>
+          <tr><td class="h">&#9733; Pick a direct thrombin inhibitor by the organ</td><td><b>Argatroban: hepatic</b> (poor kidneys). <b>Lepirudin, bivalirudin: renal</b> (poor liver).</td></tr>
+          <tr><td class="h">&#9733; One fact per oral anticoagulant</td><td><b>Apixaban</b>: the interactions one (P-glycoprotein substrate, CYP3A4). <b>Edoxaban</b>: not in atrial fibrillation with <b>creatinine clearance over 95 mL/min</b> (stroke). <b>Andexanet alfa</b>: boxed warning for thrombosis.</td></tr>
+          <tr><td class="h">&#9733; Erythropoiesis stimulating agents: never push hemoglobin to normal</td><td><b>Hemoglobin kept above 13 g/dL raises mortality (boxed warning).</b> Oral iron <b>blackens stools</b>: warn the patient it is not a bleed.</td></tr>
+          <tr><td class="h">Not tested</td><td>The whole clotting flowchart (4:22: know where the drugs act); <b>which drug is a prodrug</b> (26:30); percentages and half-lives as numbers; doses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="crit-hm-labs" style="--acc:#1f5c3a;--acc-bg:#e0e8e3;--acc-zebra:#eff4f1;--acc-ink:#18482d">
+    <div class="shead"><span class="dot" style="background:#1f5c3a"></span><h2>Which lab goes with which drug<span class="tag">Criteria &middot; Lecture 12 &middot; slides 36, 41&ndash;43, 50, 54&ndash;58, 60, 66</span></h2></div>
+    <div class="scroll">
+      <table style="min-width:0">
+        <thead><tr><th class="term" style="width:34%">Drug</th><th style="width:66%">Lab</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Unfractionated heparin</td><td><b>aPTT</b>; therapeutic ratio <b>1.5 to 2.5</b> (patient aPTT / normal control)</td></tr>
+          <tr><td class="h">Low molecular weight heparin</td><td><b>None routinely</b>; <b>anti-factor Xa</b> in renal failure and extremes of weight; <b>no effect on aPTT</b></td></tr>
+          <tr><td class="h">Fondaparinux</td><td><b>None</b> (selective factor Xa inhibitor)</td></tr>
+          <tr><td class="h">Lepirudin, argatroban</td><td><b>aPTT</b> (1.5 to 2.5 and 1.5 to 3 times normal)</td></tr>
+          <tr><td class="h">Warfarin</td><td><b>PT and INR</b>; INR normalizes the PT across laboratories; <b>target 2 to 3</b> (printed 2-3.5)</td></tr>
+          <tr><td class="h">Dabigatran, rivaroxaban, apixaban, edoxaban</td><td><b>No routine monitoring</b></td></tr>
+          <tr><td class="h">Epoetin alfa, darbepoetin alfa</td><td><b>Hemoglobin</b> (at least every 3 months; monthly on renal replacement therapy) + <b>iron status</b> every 3 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnem"><div class="mnem-k">Memory aid</div><p class="mnem-hook">&ldquo;Heparin plays PTT-tennis, the Low one counts X&rsquo;s, Warfarin flies INteRnational.&rdquo;</p><p class="mnem-key"><span><b>PTT-tennis</b> unfractionated heparin &rarr; aPTT (lepirudin and argatroban too)</span><span><b>Low counts X&rsquo;s</b> low molecular weight heparin &rarr; anti-factor Xa, only when needed</span><span><b>INteRnational</b> warfarin &rarr; INR (the International Normalized Ratio)</span><span><b>no gauge</b> fondaparinux and the four oral anticoagulants</span><span><b>Hb</b> the erythropoiesis stimulating agents &rarr; hemoglobin</span></p><p class="mnem-brk"><b>Where it breaks:</b> It does not carry the numbers: aPTT ratio 1.5 to 2.5, target INR 2 to 3.</p></div>
+  </section>
+
+  <section class="topic" id="crit-hm-reversal" style="--acc:#1f5c3a;--acc-bg:#e0e8e3;--acc-zebra:#eff4f1;--acc-ink:#18482d">
+    <div class="shead"><span class="dot" style="background:#1f5c3a"></span><h2>Antidotes and reversal<span class="tag">Criteria &middot; Lecture 12 &middot; slides 37, 52, 54&ndash;59</span></h2></div>
+    <div class="scroll">
+      <table style="min-width:0">
+        <thead><tr><th class="term" style="width:34%">Drug</th><th style="width:66%">Reverse with</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Unfractionated heparin</td><td><b>Protamine sulfate</b> (binds heparin)</td></tr>
+          <tr><td class="h">Warfarin, INR over 5</td><td><b>Vitamin K1 (phytonadione)</b>, by mouth, intravenously or subcutaneously</td></tr>
+          <tr><td class="h">Warfarin, serious bleeding at any INR</td><td><b>Fresh frozen plasma + vitamin K</b></td></tr>
+          <tr><td class="h">Dabigatran</td><td><b>Idarucizumab (Praxbind)</b>: monoclonal antibody; emergency surgery or uncontrolled bleeding; anaphylaxis</td></tr>
+          <tr><td class="h">Rivaroxaban, apixaban, edoxaban</td><td><b>Prothrombin complex concentrate</b>; <b>andexanet alfa</b> for apixaban and rivaroxaban (edoxaban theoretically): boxed warning for thrombosis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnem"><div class="mnem-k">Memory aid</div><p class="mnem-hook">Each drug has its own brake: &ldquo;Pro-Hep, K-Warf, Ida-Dabi, PCC/Andexanet for the X&rsquo;s.&rdquo;</p><p class="mnem-key"><span><b>Pro-Hep</b> protamine &rarr; heparin</span><span><b>K-Warf</b> vitamin K1 &rarr; warfarin (INR over 5)</span><span><b>+ plasma</b> serious warfarin bleed &rarr; fresh frozen plasma + vitamin K</span><span><b>Ida-Dabi</b> idarucizumab &rarr; dabigatran (an antibody made against it)</span><span><b>X&rsquo;s</b> rivaroxaban, apixaban, edoxaban (all &ldquo;-xaban&rdquo;: factor Xa) &rarr; prothrombin complex concentrate or andexanet (a decoy factor Xa)</span></p><p class="mnem-brk"><b>Where it breaks:</b> Andexanet is only theoretical for edoxaban, and it carries a thrombosis boxed warning.</p></div>
+  </section>
+
+  <section class="topic" id="crit-hm-esa" style="--acc:#1f5c3a;--acc-bg:#e0e8e3;--acc-zebra:#eff4f1;--acc-ink:#18482d">
+    <div class="shead"><span class="dot" style="background:#1f5c3a"></span><h2>Anemia of chronic kidney disease: hemoglobin thresholds<span class="tag">Criteria &middot; Lecture 12 &middot; slide 61</span></h2></div>
+    <div class="scroll">
+      <table style="min-width:0">
+        <thead><tr><th class="term" style="width:34%">Hemoglobin</th><th style="width:66%">What to do</th></tr></thead>
+        <tbody>
+          <tr><td class="h">9 to 10 g/dL</td><td><b>Consider an erythropoiesis stimulating agent</b> (every chronic kidney disease patient)</td></tr>
+          <tr><td class="h">Above 10 (above 11 on renal replacement therapy)</td><td><b>Discontinue</b> the agent</td></tr>
+          <tr><td class="h">Kept above 13 g/dL</td><td><b>Increased mortality: boxed warning</b></td></tr>
+          <tr><td class="h">Falling despite the agent</td><td><b>Iron not correctly supplemented</b>; check iron status</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnem"><div class="mnem-k">Memory aid</div><p class="mnem-hook">&ldquo;Start at 9, stop past 10 (11 on renal replacement), 13 is unlucky.&rdquo;</p><p class="mnem-key"><span><b>9</b> 9 to 10 g/dL: consider starting</span><span><b>10 (11)</b> above 10, or above 11 on renal replacement therapy: stop</span><span><b>13 unlucky</b> kept above 13: mortality, boxed warning</span><span><b>still falling</b> fix the iron</span></p><p class="mnem-brk"><b>Where it breaks:</b> The numbers are hemoglobin in g/dL; the start band is 9 to 10, not a single cutoff.</p></div>
+  </section>
+
+  <section class="topic" id="hm-plt" style="--acc:#7a1f2b;--acc-bg:#ece0e1;--acc-zebra:#f6eff0;--acc-ink:#5f1822">
+    <div class="shead"><span class="dot" style="background:#7a1f2b"></span><h2>Hematologic &middot; hemostasis and antiplatelet drugs</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Hemostasis: four steps</td><td><b>Vasospasm</b> (thromboxane A2) &rarr; <b>platelet plug</b> (collagen) &rarr; <b>fibrin clot</b> (prothrombin &rarr; thrombin; fibrinogen &rarr; fibrin) &rarr; <b>fibrinolysis</b> (plasmin).</td></tr>
+          <tr><td class="h">What keeps blood fluid</td><td><b>Thrombomodulin</b> binds thrombin &rarr; activates <b>protein C</b> &rarr; inactivates V and VIII. <b>Antithrombin III</b> inactivates thrombin; <b>heparin</b> boosts it 100- to 1000-fold. <b>Prostacyclin inhibits</b> platelets; <b>thromboxane A2 stimulates</b>. <b>Plasmin</b> digests fibrin.</td></tr>
+          <tr><td class="h">Platelet activation</td><td>Collagen exposed; <b>glycoprotein Ib binds von Willebrand factor</b>; platelets release <b>thromboxane A2 + ADP</b>, which expose <b>glycoprotein IIb/IIIa</b>; <b>fibrinogen cross-links</b> the plug there. Thrombin acts at PAR1/PAR4; ADP at <b>P2Y1/P2Y12</b>.</td></tr>
+          <tr><td class="h">Aspirin</td><td><b>Irreversibly acetylates COX-1 and COX-2.</b> Blocks thromboxane A2 for the <b>life of the platelet (7 to 10 days)</b>; partially blocks prostacyclin. <b>Higher doses block prostacyclin and limit the benefit.</b> COX-2 inhibitors block prostacyclin, not thromboxane A2.</td></tr>
+          <tr><td class="h">Other anti-inflammatories</td><td><b>Reversible</b>, very little platelet effect: ibuprofen and diflunisal 24 hours; naproxen, diclofenac, indomethacin 48; piroxicam 72. Side effects (aspirin and the others): <b>dyspepsia, reflux, peptic ulcer, gastrointestinal bleeding</b>; bruising.</td></tr>
+          <tr><td class="h">ADP (P2Y12) receptor blockers</td><td><b>Clopidogrel, prasugrel, ticagrelor.</b> Block ADP at the platelet; blocking one receptor type limits activation. <b>2 to 3 days</b> to effect (maximal 8 to 11): <b>loading dose</b>. <b>Synergistic with aspirin.</b> Prevent <b>stroke, myocardial infarction, peripheral artery disease events, angioplasty clots</b>.</td></tr>
+          <tr><td class="h">Clopidogrel / prasugrel / ticagrelor: adverse effects</td><td><b>Clopidogrel:</b> hemorrhage, neutropenia, <b>thrombotic thrombocytopenic purpura</b> (rare), gastrointestinal upset, rash. <b>Prasugrel:</b> <b>hypertension</b>, headache, <b>hyperlipidemia</b>, bleeding. <b>Ticagrelor:</b> <b>increased uric acid</b>, major bleeding, <b>dyspnea</b>. Prasugrel and ticagrelor are <b>recommended over clopidogrel</b> (more platelet inhibition).</td></tr>
+          <tr><td class="h">Glycoprotein IIb/IIIa blockers (intravenous)</td><td><b>Abciximab:</b> monoclonal antibody, immediate onset, bound <b>18 to 24 hours</b> after stopping; <b>immunogenic</b>; angioplasty with aspirin + heparin. <b>Eptifibatide:</b> peptide; acute coronary events, angioplasty; less immunogenic. <b>Tirofiban:</b> non-peptide, <b>renal</b>; <b>bradycardia</b>. All: <b>bleeding</b>, thrombocytopenia.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="hm-hep" style="--acc:#7a1f2b;--acc-bg:#ece0e1;--acc-zebra:#f6eff0;--acc-ink:#5f1822">
+    <div class="shead"><span class="dot" style="background:#7a1f2b"></span><h2>Hematologic &middot; heparins, fondaparinux, direct thrombin inhibitors</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">The cascade in one line</td><td>Intrinsic (XII, XI, IX, VIII) = <b>aPTT</b>; extrinsic (tissue factor, VII) = <b>PT</b>; both &rarr; <b>Xa &rarr; thrombin (IIa) &rarr; fibrin</b>. Brakes: antithrombin III, tissue factor pathway inhibitor, proteins C and S, thrombomodulin.</td></tr>
+          <tr><td class="h">Unfractionated heparin: mechanism</td><td>A platform joining <b>antithrombin III and thrombin</b>: inhibition up <b>1000-fold</b>; inactivates <b>IIa and Xa</b> (IIa &gt; Xa &gt; IXa &gt; XIa &gt; XIIa); then released to act again.</td></tr>
+          <tr><td class="h">Unfractionated heparin: kinetics and uses</td><td><b>Not absorbed orally: intravenous or subcutaneous.</b> <b>No placenta, blood-brain barrier or breast milk.</b> Half-life rises in cirrhosis and renal failure. Uses: <b>venous thrombosis, pulmonary embolism, myocardial infarction, coronary angioplasty</b>. Bleeding &rarr; <b>protamine</b>.</td></tr>
+          <tr><td class="h">Low molecular weight heparins</td><td><b>Enoxaparin</b>, dalteparin, tinzaparin (not equivalent); one third the size. <b>Mostly anti-Xa</b> (Xa:IIa 2-4:1 against 1:1). <b>Subcutaneous</b>; <b>lower the dose in renal failure and the elderly</b>; <b>less bleeding</b> than heparin; <b>can still cause HIT</b>.</td></tr>
+          <tr><td class="h">Fondaparinux</td><td><b>Synthetic pentasaccharide</b>; <b>selective factor Xa</b> inhibitor; subcutaneous once daily; <b>not in renal failure</b>; <b>low incidence of HIT</b>. Knee and hip replacement, pulmonary embolism, venous thrombosis.</td></tr>
+          <tr><td class="h">Direct thrombin inhibitors</td><td>From <b>hirudin</b> (medicinal leech). <b>Lepirudin</b> (HIT; intravenous; renal), <b>bivalirudin</b> (coronary angioplasty; renal), <b>argatroban</b> (HIT; hepatic).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="hm-warf" style="--acc:#7a1f2b;--acc-bg:#ece0e1;--acc-zebra:#f6eff0;--acc-ink:#5f1822">
+    <div class="shead"><span class="dot" style="background:#7a1f2b"></span><h2>Hematologic &middot; warfarin</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Mechanism</td><td><b>Vitamin K antagonist</b>: inhibits <b>vitamin K epoxide reductase</b>, so <b>II, VII, IX, X and proteins C and S</b> are made without function. <b>No effect on factors already made: delayed onset.</b></td></tr>
+          <tr><td class="h">Onset</td><td>Anticoagulant effect within 24 hours; <b>antithrombotic effect 5 to 7 days</b>. Factor VII and protein C go first (4 to 6 hours): early <b>hypercoagulable</b> window &rarr; heparin cover.</td></tr>
+          <tr><td class="h">Kinetics</td><td>Oral, <b>100% absorbed</b>; <b>99% albumin bound</b>; liver: <b>S-warfarin by CYP2C9</b>, R by CYP1A2 and 3A4. <b>Crosses the placenta: contraindicated in pregnancy.</b> Not in breast milk.</td></tr>
+          <tr><td class="h">Interactions</td><td><b>Less effect:</b> vitamin K intake (<b>green leafy vegetables</b>: broccoli, kale, spinach&hellip;), agents altering clotting-factor synthesis or clearance. <b>More effect (bleeding):</b> <b>CYP2C9 inhibition</b>, <b>protein-binding displacement</b>, <b>antibiotics</b> (less gut-bacteria vitamin K), liver disease, old age. His CYP2C9 example: sulfamethoxazole/trimethoprim (1:09:43).</td></tr>
+          <tr><td class="h">Monitoring and sensitivity</td><td>PT (factors II, VII, X) normalized as the <b>INR</b>. Target <b>2 to 3</b> (higher for <b>mechanical valves</b>). <b>Sensitivity</b>: CYP2C9 alleles that metabolize it poorly.</td></tr>
+          <tr><td class="h">Toxicity</td><td><b>Bleeding</b> (know the signs); <b>INR over 4: intracranial hemorrhage risk</b>; <b>birth defects</b>; <b>skin necrosis in protein C or S deficiency</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="hm-doac" style="--acc:#7a1f2b;--acc-bg:#ece0e1;--acc-zebra:#f6eff0;--acc-ink:#5f1822">
+    <div class="shead"><span class="dot" style="background:#7a1f2b"></span><h2>Hematologic &middot; oral anticoagulants</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Why not warfarin</td><td>Warfarin is <b>diet dependent</b>, needs <b>frequent monitoring</b>, has <b>many interactions</b>, but is <b>easily reversible</b>.</td></tr>
+          <tr><td class="h">Dabigatran (Pradaxa)</td><td><b>Oral direct thrombin inhibitor.</b> Deep vein thrombosis, pulmonary embolism, atrial fibrillation. No routine monitoring. <b>Gastritis, dyspepsia.</b> <b>Renal, dialyzable</b>; adjust for creatinine clearance. Reverse: <b>idarucizumab</b>.</td></tr>
+          <tr><td class="h">Rivaroxaban, apixaban, edoxaban</td><td><b>Oral factor Xa inhibitors</b>; same uses; no routine monitoring; gastrointestinal upset; reverse with <b>prothrombin complex concentrate</b>. Rivaroxaban: renal, no specific adjustment. <b>Apixaban: P-glycoprotein, CYP3A4.</b> <b>Edoxaban: not with creatinine clearance over 95 mL/min in atrial fibrillation.</b></td></tr>
+          <tr><td class="h">Reversal agents</td><td><b>Idarucizumab:</b> antibody to dabigatran; emergency surgery, uncontrolled bleeding; clotting risk rises, so consider another anticoagulant; <b>anaphylaxis</b>. <b>Andexanet alfa:</b> modified factor Xa; apixaban, rivaroxaban (edoxaban theoretically); <b>boxed warning: secondary thrombosis</b> (myocardial infarction, stroke, venous thromboembolism, death).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="hm-anem" style="--acc:#7a1f2b;--acc-bg:#ece0e1;--acc-zebra:#f6eff0;--acc-ink:#5f1822">
+    <div class="shead"><span class="dot" style="background:#7a1f2b"></span><h2>Hematologic &middot; anemia drugs</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Goals</td><td>Raise oxygen-carrying capacity, ease symptoms, <b>fewer transfusions</b>: an <b>erythropoiesis stimulating agent + iron</b>; monitor <b>hemoglobin</b>.</td></tr>
+          <tr><td class="h">Epoetin alfa, darbepoetin alfa</td><td><b>Boxed warnings: death, myocardial infarction, stroke, venous thromboembolism</b>; some cancers (breast, non-small cell lung, lymphoid). Adverse: <b>hypertension</b>, <b>vascular access thrombosis</b>. Given from 3 times a week to every 4 weeks.</td></tr>
+          <tr><td class="h">Iron: need and products</td><td>Needed by most chronic kidney disease patients on an agent; keep up <b>iron, B12, folate</b> (renal replacement therapy depletes them); oral iron alone may fall short (about 10% absorbed). <b>Oral:</b> ferrous sulfate, gluconate, fumarate. <b>Intravenous:</b> iron dextran, sodium ferric gluconate, iron sucrose, ferumoxytol.</td></tr>
+          <tr><td class="h">Iron: adverse effects and choice</td><td><b>Oral:</b> constipation, nausea, cramping (over half), <b>black stools</b>. <b>Intravenous:</b> <b>allergic reactions</b>; hypotension, dizziness, headache (<b>slower infusion</b> limits them). <b>Oral if possible</b> (fewer side effects, cheaper); intravenous more likely on renal replacement therapy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="hm-flags" style="--acc:#5a4a3a;--acc-bg:#e8e6e3;--acc-zebra:#f3f2f1;--acc-ink:#463a2d">
+    <div class="shead"><span class="dot" style="background:#5a4a3a"></span><h2>Hematologic &middot; corrections and conflicts</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">FLAG: target INR</td><td>Slide 50 prints <b>2-3.5</b>. He said <b>2 to 3 for most patients</b>, 2.5 to 3.5 for higher-risk patients, and starred it. <b>2 to 3 is keyed.</b></td></tr>
+          <tr><td class="h">FLAG: ticagrelor &ldquo;hepatic activation&rdquo;</td><td>Slide 25 lists &ldquo;Hepatic activation&rdquo; under ticagrelor. He struck it out (26:16): <b>not a prodrug</b> (active metabolite); the <b>loading dose stays</b>. Not asked as hepatic activation.</td></tr>
+          <tr><td class="h">FLAG: abciximab &ldquo;humanized&rdquo;</td><td>Slide 26 says humanized; the oncology lecture teaches that a <i>-ximab</i> name is chimeric. Nothing asks which.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-rules" style="--acc:#8c1d12;--acc-bg:#efdfde;--acc-zebra:#f7efee;--acc-ink:#6d170e">
+    <div class="shead"><span class="dot" style="background:#8c1d12"></span><h2>Oncology &middot; what he stressed</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">&#9733; Unique, not shared, toxicities</td><td>Every traditional chemotherapy drug causes myelosuppression and nausea; those never tell drugs apart. Learn what is <b>unique</b> (cerebellar syndrome, cardiomyopathy, hemorrhagic cystitis, pulmonary fibrosis...).</td></tr>
+          <tr><td class="h">&#9733; Every antidote: drug AND action</td><td>Leucovorin, bicarbonate, glucarpidase (methotrexate); dexrazoxane (anthracyclines); mesna (acrolein). Be able to say what each <b>does</b>.</td></tr>
+          <tr><td class="h">&#9733; The one route asked</td><td><b>Vinca alkaloids are fatal intrathecally.</b></td></tr>
+          <tr><td class="h">&#9733; Anthracyclines, irinotecan, neutropenia</td><td>Lifetime maximum dose + echocardiogram; irinotecan diarrhea from cholinesterase inhibition; no rectal anything in neutropenia.</td></tr>
+          <tr><td class="h">Not tested</td><td>Which cancers each chemotherapy drug treats; routes (except vinca); the carcinogen list (slide 5); the protocol sheet (slide 20); drug abbreviations; microtubule binding sites (slide 38); topoisomerase I-against-II strand difference; imatinib mutation names (slide 66); doses. Star rows rest on the caption track (Whisper transcript pending).</td></tr>
+          <tr><td class="h">Slide quirks (not asked)</td><td>Slide 31 copies cytarabine&rsquo;s &ldquo;many types of leukemia&rdquo; onto fluorouracil; slide 40 also says etoposide binds tubulin; slide 37 lists hand-foot syndrome under vincristine (keyed here to fluorouracil and capecitabine).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-principles" style="--acc:#2f4f6b;--acc-bg:#e2e6ea;--acc-zebra:#f0f3f5;--acc-ink:#253e53">
+    <div class="shead"><span class="dot" style="background:#2f4f6b"></span><h2>Oncology &middot; principles of chemotherapy</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Gompertzian growth</td><td>Each tumor takes a <b>constant time to double</b>, but the <b>growth fraction falls as the tumor grows</b>: rapid at first, then flat as it outgrows its nutrient supply.</td></tr>
+          <tr><td class="h">Toxicity follows growth rate</td><td>Chemotherapy kills <b>rapidly dividing cells</b>: tumor (wanted), <b>bone marrow</b> (myelo- and immune suppression, infection), <b>GI tract</b> (ulceration, stomatitis), <b>hair</b> (alopecia), <b>reproductive cells</b>.</td></tr>
+          <tr><td class="h">Cell cycle facts</td><td><b>Most non-malignant cells are in G0</b>. Tumor cells <b>don&rsquo;t necessarily proliferate faster</b>, and anticancer drugs are <b>not selective</b> for tumor cells. S = DNA synthesis; M = mitosis.</td></tr>
+          <tr><td class="h">Cell-cycle specific against nonspecific</td><td><b>Specific</b>: hits cells only in one phase, so <b>continuous infusions or multiple doses close together</b>. <b>Nonspecific</b>: <b>dose dependent</b>, not schedule dependent, any time.</td></tr>
+          <tr><td class="h">Why cycles and combinations</td><td><b>Cycles</b>: a repeating schedule that <b>allows recovery from toxicity</b>. <b>High-dose intermittent</b> dosing lets blood cells recover. <b>Combination therapy minimizes resistance and toxic effects</b>.</td></tr>
+          <tr><td class="h">Resistance mechanisms</td><td>Less uptake; less prodrug activation; more drug metabolism; <b>more DNA repair enzymes</b>; more target-enzyme transcription; more free radical scavengers; <b>mutated target</b>.</td></tr>
+          <tr><td class="h">Phase-nonspecific drugs</td><td><b>Alkylating agents, anthracyclines, nitrosoureas</b> are cell-cycle phase-nonspecific; antimetabolites act in <b>S</b>; vinca alkaloids and taxanes in <b>M</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-antimet" style="--acc:#1f6f5c;--acc-bg:#e0ebe8;--acc-zebra:#eff5f4;--acc-ink:#185748">
+    <div class="shead"><span class="dot" style="background:#1f6f5c"></span><h2>Oncology &middot; antimetabolites</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Cytarabine</td><td><b>Cytidine analog</b>: inhibits <b>DNA polymerase</b>, acts as a <b>chain terminator</b>. <b>Cerebellar syndrome</b> at large doses (with renal dysfunction); conjunctivitis: steroid or saline eye drops.</td></tr>
+          <tr><td class="h">Gemcitabine</td><td>Fluorine-substituted deoxycytidine analog; also <b>inhibits ribonucleotide reductase</b>. <b>Flu-like symptoms: acetaminophen</b>.</td></tr>
+          <tr><td class="h">Fluorouracil and capecitabine</td><td><b>False pyrimidine: inhibits thymidylate synthase</b>; capecitabine is converted to fluorouracil. Diarrhea, mucositis, cerebellar syndrome, <b>hand-foot syndrome</b>.</td></tr>
+          <tr><td class="h">Mercaptopurine and thioguanine</td><td><b>Purine analogs</b>: stop purine synthesis. <b>Hepatotoxicity</b>; <b>pharmacogenetic enzyme differences can worsen toxicity</b>.</td></tr>
+          <tr><td class="h">Methotrexate</td><td><b>Inhibits dihydrofolate reductase</b>: less tetrahydrofolate, less thymidylate and purine. <b>Renal toxicity from precipitation in the tubules</b>; hepatotoxicity; albumin-bound, so <b>displacing drugs raise toxicity</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-mito" style="--acc:#7a4a9c;--acc-bg:#ece6f1;--acc-zebra:#f6f2f8;--acc-ink:#5f3a7a">
+    <div class="shead"><span class="dot" style="background:#7a4a9c"></span><h2>Oncology &middot; microtubule and topoisomerase drugs</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Taxanes: paclitaxel, docetaxel</td><td><b>Promote microtubule formation, prevent breakdown</b>: stable nonfunctional microtubules. <b>Docetaxel: fluid retention</b>. <b>Paclitaxel: neuropathy, hypersensitivity</b>. <b>Corticosteroid pretreatment</b> for both.</td></tr>
+          <tr><td class="h">&#9733; Vinca alkaloids: vincristine, vinblastine, vinorelbine</td><td><b>Bind tubulin, block microtubule formation</b>. <b>FATAL IF GIVEN INTRATHECALLY.</b> Vinblastine and vinorelbine: myelosuppression. <b>Vincristine: neurotoxicity, paralytic ileus, constipation</b>. Vesicants.</td></tr>
+          <tr><td class="h">Etoposide, teniposide</td><td>Epipodophyllotoxins: <b>inhibit topoisomerase II</b> (DNA strand breaks). Myelosuppression, nausea, alopecia; nothing unique listed.</td></tr>
+          <tr><td class="h">Anthracyclines: doxorubicin, daunorubicin, mitoxantrone</td><td><b>Topoisomerase II inhibition, DNA intercalation, free radicals</b>.</td></tr>
+          <tr><td class="h">&#9733; Anthracycline toxicity</td><td><b>Cardiomyopathy and heart failure</b> (the heart cannot detoxify free radicals): <b>lifetime maximum dose</b>, <b>baseline echocardiogram</b>. <b>Red urine and sweat</b>. Strong vesicants.</td></tr>
+          <tr><td class="h">&#9733; Camptothecins: topotecan, irinotecan</td><td><b>Inhibit topoisomerase I</b>. <b>Diarrhea, irinotecan far more</b>, from <b>decreased cholinesterase activity</b> (more acetylcholine, more gut motility).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-alk" style="--acc:#8c2f3a;--acc-bg:#efe2e3;--acc-zebra:#f7f0f1;--acc-ink:#6d252d">
+    <div class="shead"><span class="dot" style="background:#8c2f3a"></span><h2>Oncology &middot; alkylating agents</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">The class</td><td>Developed after <b>mustard gas</b> caused myelosuppression in World War I. <b>Covalently bind DNA, cross-link strands</b>; <b>cell-cycle nonspecific</b>. Carcinogenic, teratogenic; <b>pulmonary fibrosis</b>.</td></tr>
+          <tr><td class="h">&#9733; Cyclophosphamide, ifosfamide</td><td><b>Acrolein &rarr; hemorrhagic cystitis</b>; encephalopathy (<b>more with ifosfamide</b>); renal toxicity. <b>Mesna</b> + vigorous hydration.</td></tr>
+          <tr><td class="h">Carmustine, lomustine</td><td>Nitrosoureas: <b>lipophilic, so brain cancers</b>. Myelosuppression, possibly fatal, with a <b>nadir delayed 4 to 6 weeks</b>.</td></tr>
+          <tr><td class="h">Cisplatin, carboplatin, oxaliplatin</td><td><b>Bind and distort DNA</b>. <b>Nephrotoxicity (vigorous hydration), ototoxicity, peripheral neuropathy</b>, hypersensitivity, severe nausea.</td></tr>
+          <tr><td class="h">Dacarbazine, temozolomide</td><td>Metabolized to <b>MTIC, which methylates guanine</b>. Vomiting, alopecia, myelosuppression.</td></tr>
+          <tr><td class="h">&#9733; Busulfan</td><td>Acts like the nitrogen mustards. <b>Pulmonary fibrosis (&ldquo;busulfan lung&rdquo;)</b>, <b>seizures</b>, hepatotoxicity.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-horm" style="--acc:#b8862f;--acc-bg:#f5eee2;--acc-zebra:#faf7f0;--acc-ink:#906925">
+    <div class="shead"><span class="dot" style="background:#b8862f"></span><h2>Oncology &middot; hormonal therapy: agonist or antagonist</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Why hormones</td><td>For <b>hormone-sensitive cancers</b> (prostate, breast, endometrial): <b>block the receptors or stop hormone production</b>. Corticosteroids: <b>lymphotoxic</b>, and treat chemotherapy nausea.</td></tr>
+          <tr><td class="h">Tamoxifen</td><td>Selective estrogen receptor modulator: <b>ANTAGONIST in breast; AGONIST in endometrium, bone, liver</b>.</td></tr>
+          <tr><td class="h">Tamoxifen toxicity</td><td>Hot flashes, <b>deep vein thrombosis, pulmonary embolism</b>, <b>endometrial cancer</b>; good for bone and cholesterol.</td></tr>
+          <tr><td class="h">Raloxifene</td><td>Estrogen effects in bone; <b>ANTAGONIST in breast AND uterus</b>; mainly <b>osteoporosis</b>.</td></tr>
+          <tr><td class="h">Fulvestrant</td><td>Selective estrogen receptor <b>down regulator</b>: a <b>pure anti-estrogen</b>.</td></tr>
+          <tr><td class="h">Aromatase inhibitors</td><td><b>Anastrozole, letrozole: competitive</b> (postmenopausal, replacing tamoxifen). <b>Exemestane: irreversible</b>; when no longer tamoxifen-sensitive; visual disturbances, bone fractures.</td></tr>
+          <tr><td class="h">Anti-androgens: flutamide, nilutamide, bicalutamide</td><td><b>Androgen receptor ANTAGONISTS</b> (block testosterone stimulation); given <b>with leuprolide or goserelin</b>. <b>Gynecomastia</b>.</td></tr>
+          <tr><td class="h">Leuprolide, goserelin</td><td><b>Gonadotropin-releasing hormone AGONIST analogs</b>: continuous receptor occupation <b>desensitizes</b> the pituitary, so less follicle-stimulating and luteinizing hormone, less testosterone. Impotence, gynecomastia.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-bio" style="--acc:#4a7fa5;--acc-bg:#e6edf2;--acc-zebra:#f2f6f9;--acc-ink:#3a6381">
+    <div class="shead"><span class="dot" style="background:#4a7fa5"></span><h2>Oncology &middot; targeted therapy, antibodies, immunotherapy</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Imatinib, gefitinib</td><td>Tyrosine kinase inhibitors. <b>Imatinib</b> (oral, myeloid kinases): nausea, <b>edema</b>. <b>Gefitinib</b> (epidermal growth factor receptor): diarrhea, <b>rash, dry skin</b>.</td></tr>
+          <tr><td class="h">Antibody names</td><td><b>-ximab = chimeric</b>; <b>-umab = humanized</b>.</td></tr>
+          <tr><td class="h">Rituximab</td><td>Chimeric antibody to <b>CD20 on B lymphocytes</b>. <b>Infusion-related flu-like syndrome</b>, urticaria, bronchospasm, mild myelosuppression.</td></tr>
+          <tr><td class="h">Alemtuzumab</td><td>Binds <b>CD52</b>. Infusion reaction, <b>fewer T cells, opportunistic infections</b>.</td></tr>
+          <tr><td class="h">Bevacizumab</td><td>Antibody to <b>vascular endothelial growth factor</b> (angiogenesis). <b>Severe hypertension, proteinuria</b>, heart failure.</td></tr>
+          <tr><td class="h">Interferon alfa</td><td>Boosts natural killer cells and macrophages. <b>Flu-like symptoms that fade with daily use</b>; <b>depression</b>, confusion. <b>Contraindicated in pregnancy</b>.</td></tr>
+          <tr><td class="h">Aldesleukin (interleukin 2)</td><td>T-cell growth factor. <b>Capillary leak syndrome</b> with hypotension (pressors); arrhythmias; pulmonary edema; seizures. Extreme caution in organ disease; <b>serious effects at normal doses</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-antidote" style="--acc:#3d6b52;--acc-bg:#e4eae7;--acc-zebra:#f1f5f3;--acc-ink:#305340">
+    <div class="shead"><span class="dot" style="background:#3d6b52"></span><h2>Oncology &middot; antidotes and protective drugs</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">&#9733; Leucovorin (folinic acid) &rarr; methotrexate</td><td>&ldquo;Leucovorin rescue&rdquo;: a <b>reduced folate that bypasses the dihydrofolate reductase block</b>; dosed by methotrexate levels.</td></tr>
+          <tr><td class="h">&#9733; Sodium bicarbonate &rarr; methotrexate</td><td><b>Alkalinizes the urine</b> to stop precipitation and speed elimination.</td></tr>
+          <tr><td class="h">&#9733; Glucarpidase &rarr; methotrexate</td><td><b>Directly metabolizes methotrexate</b>; expensive; for <b>renal failure or very high levels</b>.</td></tr>
+          <tr><td class="h">&#9733; Dexrazoxane &rarr; anthracyclines</td><td><b>Chelates iron</b>, so no free radicals: <b>cardioprotective</b>. &ldquo;Keep your D&rsquo;s together&rdquo;: daunorubicin, doxorubicin, dexrazoxane.</td></tr>
+          <tr><td class="h">&#9733; Mesna &rarr; cyclophosphamide, ifosfamide</td><td><b>Binds and inactivates acrolein</b> (prevents hemorrhagic cystitis); give with <b>vigorous hydration</b>.</td></tr>
+          <tr><td class="h">Hydration &rarr; platinum</td><td><b>Vigorous hydration</b> manages platinum nephrotoxicity.</td></tr>
+          <tr><td class="h">Corticosteroids &rarr; taxanes</td><td><b>Pretreatment</b> with corticosteroids limits taxane side effects.</td></tr>
+          <tr><td class="h">Acetaminophen &rarr; gemcitabine; eye drops &rarr; cytarabine, fluorouracil</td><td>Acetaminophen for gemcitabine&rsquo;s flu-like symptoms; steroid or saline eye drops for conjunctivitis.</td></tr>
+          <tr><td class="h">Hyaluronidase &rarr; extravasation</td><td>Anthracyclines, vinca alkaloids, taxanes: <b>severe tissue damage</b>. Cold or hot compresses by drug; <b>hyaluronidase</b> breaks down subdermal tissue to aid absorption.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-unique" style="--acc:#6b3524;--acc-bg:#eae3e0;--acc-zebra:#f5f1f0;--acc-ink:#53291c">
+    <div class="shead"><span class="dot" style="background:#6b3524"></span><h2>Oncology &middot; which drug causes it (unique toxicities)</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Cerebellar syndrome</td><td><b>Cytarabine, fluorouracil</b> (pyrimidine analogs), large doses, renal dysfunction.</td></tr>
+          <tr><td class="h">Hand-foot syndrome</td><td><b>Fluorouracil, capecitabine</b>.</td></tr>
+          <tr><td class="h">Flu-like symptoms</td><td><b>Gemcitabine</b> (acetaminophen); <b>rituximab</b> infusions; <b>interferon alfa</b> (fades with time).</td></tr>
+          <tr><td class="h">Heart</td><td><b>Anthracyclines</b>: cardiomyopathy, heart failure. <b>Bevacizumab</b>: heart failure, severe hypertension. <b>Aldesleukin</b>: arrhythmias, myocardial infarction.</td></tr>
+          <tr><td class="h">Lungs</td><td><b>Busulfan</b> and the alkylating class: pulmonary fibrosis. <b>Aldesleukin</b>: pulmonary edema.</td></tr>
+          <tr><td class="h">Bladder and kidney</td><td><b>Cyclophosphamide, ifosfamide</b>: hemorrhagic cystitis. <b>Platinum</b>: nephrotoxicity. <b>Methotrexate</b>: tubular precipitation.</td></tr>
+          <tr><td class="h">Nerves and ears</td><td><b>Paclitaxel, vincristine, platinum</b>: neuropathy or neurotoxicity. <b>Platinum</b>: ototoxicity. <b>Ifosfamide</b>: encephalopathy.</td></tr>
+          <tr><td class="h">Gut</td><td><b>Irinotecan</b>: diarrhea (cholinesterase). <b>Vincristine</b>: paralytic ileus, constipation.</td></tr>
+          <tr><td class="h">Liver</td><td><b>Mercaptopurine, thioguanine, methotrexate, busulfan</b>, aldesleukin.</td></tr>
+          <tr><td class="h">Fluid</td><td><b>Docetaxel</b>: fluid retention. <b>Imatinib</b>: edema. <b>Aldesleukin</b>: capillary leak.</td></tr>
+          <tr><td class="h">Clots, uterus</td><td><b>Tamoxifen</b>: deep vein thrombosis, pulmonary embolism, endometrial cancer.</td></tr>
+          <tr><td class="h">Gynecomastia</td><td><b>Anti-androgens; leuprolide, goserelin</b>.</td></tr>
+          <tr><td class="h">Infections, mood, skin</td><td><b>Alemtuzumab</b>: opportunistic infections. <b>Interferon</b>: depression. <b>Gefitinib</b>: rash, dry skin. <b>Nitrosoureas</b>: delayed nadir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="on-supp" style="--acc:#a8562f;--acc-bg:#f3e7e2;--acc-zebra:#f9f3f0;--acc-ink:#834325">
+    <div class="shead"><span class="dot" style="background:#a8562f"></span><h2>Oncology &middot; monitoring, handling, supportive care</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="term">Term</th><th>What you need to know</th></tr></thead>
+        <tbody>
+          <tr><td class="h">Monitoring</td><td>Regimens are <b>count dependent</b>: <b>platelets and absolute neutrophil count</b>; renal function, urinalysis, hepatic function.</td></tr>
+          <tr><td class="h">Safe handling</td><td><b>Gloves, gowns, shoe covers</b>; mask and eye protection if aerosols. <b>Patient excreta are hazardous</b> for a time.</td></tr>
+          <tr><td class="h">Count timing</td><td>Myelosuppression is the <b>most common dose-limiting</b> effect. <b>White cells fall before platelets</b>; <b>anemia months later</b> (120-day red cell).</td></tr>
+          <tr><td class="h">&#9733; Neutropenic precautions</td><td><b>No rectal administration</b> (friable tissue, gut bacteria). <b>No fresh flowers or unpeeled fruit.</b> Correct counts with time, replacement, <b>colony stimulating factors</b>.</td></tr>
+          <tr><td class="h">Mouth and hair</td><td><b>Mucositis</b>: oral hygiene, <b>salt rinses, chlorhexidine</b>. <b>Alopecia</b>: no good pharmacotherapy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <footer>
-    Exam 3 covers Lectures 9 to 13 &mdash; this sheet covers Lectures 9 to 11 so far. The <a href="pharm-exam-3-study-guide.html">study guide</a> has the full treatment.
+    Exam 3 covers Lectures 9 to 13, and so does this sheet. The <a href="pharm-exam-3-study-guide.html">study guide</a> has the full treatment.
     <p style="text-align:center;margin-top:26px;"><a href="../index.html" style="color:inherit;font-weight:700;text-decoration:none;">&larr; Back to Homepage</a></p>
     <p style="text-align:center;font-size:13px;font-style:italic;">&#9733; <a href="#" style="color:inherit;text-decoration:underline;cursor:pointer" onclick="event.preventDefault(); window.reportMistake()">If you see any mistakes, click here to report it</a> &#9733;</p>
   </footer>

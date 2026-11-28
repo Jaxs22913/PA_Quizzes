@@ -1,0 +1,789 @@
+{
+ "onanti1": [
+  {
+   "topic": "Purine analogs",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How do mercaptopurine and thioguanine act against dividing cells?",
+   "opts": [
+    [
+     "They prevent purine synthesis",
+     "Correct. Mercaptopurine (6-MP) and thioguanine are the purine analogs: they prevent purine (adenine, guanine) synthesis and are incorporated into DNA, where they inhibit DNA polymerase. Their toxicity is hepatotoxicity and myelosuppression from toxic metabolites."
+    ],
+    [
+     "They inhibit dihydrofolate reductase",
+     "Inhibiting dihydrofolate reductase is methotrexate's mechanism, which lowers tetrahydrofolate and so cuts purine and thymidylate synthesis indirectly. Mercaptopurine and thioguanine prevent purine synthesis directly as purine analogs.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They inhibit thymidylate synthase",
+     "Thymidylate synthase is blocked by fluorouracil, a pyrimidine analog. Mercaptopurine and thioguanine are purine analogs that prevent adenine and guanine synthesis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They methylate guanine in DNA",
+     "Methylating guanine is how dacarbazine and temozolomide act, through a metabolite that methylates guanine. Mercaptopurine and thioguanine prevent purine synthesis and inhibit DNA polymerase.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 32"
+  },
+  {
+   "topic": "Methotrexate",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "indication",
+   "q": "Outside cancer, in which group of conditions is methotrexate also used?",
+   "opts": [
+    [
+     "Osteoporosis",
+     "Osteoporosis is the main use of raloxifene, a selective estrogen receptor modulator with estrogen effects in bone. Methotrexate's non-cancer use is in rheumatologic conditions.",
+     "adjacent fact"
+    ],
+    [
+     "Chronic hepatitis C",
+     "Chronic hepatitis C is not listed for methotrexate; it appears on the indication list of interferon alfa, an immunotherapy. Methotrexate's listed use outside cancer is in rheumatologic conditions, where it also inhibits dihydrofolate reductase.",
+     "adjacent fact"
+    ],
+    [
+     "Multiple sclerosis",
+     "Multiple sclerosis is not listed for methotrexate; it appears on interferon alfa's indication list. Methotrexate's listed use outside cancer is in rheumatologic conditions, beside its use in acute lymphoblastic leukemia and some lymphomas.",
+     "adjacent fact"
+    ],
+    [
+     "Rheumatologic conditions",
+     "Correct. Methotrexate is used in acute lymphoblastic leukemia and some lymphomas, and it is also used in rheumatologic conditions. In both settings the drug inhibits dihydrofolate reductase and reduces tetrahydrofolate stores."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 33"
+  },
+  {
+   "topic": "Fluorouracil",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which skin toxicity is listed for fluorouracil and capecitabine?",
+   "opts": [
+    [
+     "Red discoloration of the sweat",
+     "Red discoloration of urine and sweat comes from the anthracyclines, whose drugs are themselves red. Fluorouracil and capecitabine are listed with hand-foot syndrome.",
+     "adjacent fact"
+    ],
+    [
+     "Hand-foot syndrome",
+     "Correct. Hand-foot syndrome is listed for fluorouracil (5-FU) and capecitabine, which is converted to 5-FU. Their other listed toxicities are dose-limiting leukopenia, diarrhea and mucositis, cerebellar syndrome at large doses and conjunctivitis or keratitis."
+    ],
+    [
+     "Rash with dry skin",
+     "Rash and dry skin are listed for gefitinib, the epidermal growth factor receptor tyrosine kinase inhibitor. The skin toxicity on the fluorouracil and capecitabine list is hand-foot syndrome.",
+     "adjacent fact"
+    ],
+    [
+     "Tissue damage on extravasation",
+     "Severe tissue damage on extravasation is the vesicant risk of anthracyclines, vinca alkaloids and taxanes. Fluorouracil and capecitabine are listed with hand-foot syndrome.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 31"
+  },
+  {
+   "topic": "Gemcitabine",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "Which drug is a fluorine-substituted deoxycytidine analog structurally related to cytarabine?",
+   "opts": [
+    [
+     "Fluorouracil",
+     "Fluorouracil (5-FU) is a false pyrimidine that inhibits thymidylate synthase and is incorporated into RNA. The fluorinated deoxycytidine analog related to cytarabine is gemcitabine.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Thioguanine",
+     "Thioguanine is a purine analog that prevents adenine and guanine synthesis. The pyrimidine analog that is a fluorinated deoxycytidine, related to cytarabine, is gemcitabine.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Capecitabine",
+     "Capecitabine is converted to fluorouracil in the body, not a deoxycytidine analog. The fluorine-substituted deoxycytidine analog related to cytarabine is gemcitabine.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Gemcitabine",
+     "Correct. Gemcitabine is structurally related to cytarabine: a fluorine-substituted deoxycytidine analog that inhibits DNA polymerase once incorporated into DNA and also inhibits ribonucleotide reductase. Its listed extra toxicity is flu-like symptoms."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 30"
+  },
+  {
+   "topic": "Purine analogs",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which organ toxicity of mercaptopurine and thioguanine comes from their toxic metabolites?",
+   "opts": [
+    [
+     "Cardiomyopathy",
+     "Cardiomyopathy and heart failure are the anthracycline toxicities, from the heart's limited ability to detoxify free radicals. Mercaptopurine and thioguanine metabolites injure the liver.",
+     "adjacent fact"
+    ],
+    [
+     "Hemorrhagic cystitis",
+     "Hemorrhagic cystitis comes from acrolein, the metabolite of cyclophosphamide and ifosfamide. The toxic metabolites of mercaptopurine and thioguanine cause hepatotoxicity.",
+     "adjacent fact"
+    ],
+    [
+     "Hepatotoxicity",
+     "Correct. The listed toxicities of mercaptopurine and thioguanine are hepatotoxicity and myelosuppression due to toxic metabolites, and pharmacogenetic changes in enzyme expression can lead to worsened toxicity, so the liver is the organ to watch."
+    ],
+    [
+     "Ototoxicity",
+     "Ototoxicity is a platinum analog toxicity, listed for cisplatin, carboplatin and oxaliplatin, and it is not on the purine analog list. The toxic metabolites of mercaptopurine and thioguanine cause hepatotoxicity, with myelosuppression.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 32"
+  },
+  {
+   "topic": "Methotrexate antidotes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "What determines the dose and duration of leucovorin rescue?",
+   "opts": [
+    [
+     "Methotrexate levels",
+     "Correct. Leucovorin (folinic acid) rescue supplies a reduced folate that bypasses the dihydrofolate reductase block, and its dosing and duration are determined by methotrexate levels, so the rescue continues until methotrexate has cleared."
+    ],
+    [
+     "The patient's urine pH",
+     "Urine pH guides sodium bicarbonate, which alkalinizes the urine to prevent methotrexate precipitation. Leucovorin dosing and duration follow methotrexate levels.",
+     "adjacent fact"
+    ],
+    [
+     "The baseline echocardiogram",
+     "A baseline echocardiogram belongs to anthracycline therapy, because those drugs cause cardiomyopathy and carry a lifetime maximum dose. Leucovorin rescue is dosed and timed by methotrexate levels, not by heart imaging.",
+     "adjacent fact"
+    ],
+    [
+     "The absolute neutrophil count",
+     "The absolute neutrophil count guides count-dependent chemotherapy regimens in general, not the rescue. The dose and duration of leucovorin rescue are determined by methotrexate levels, which show how much drug remains to be bypassed.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Methotrexate",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "What is the downstream result of methotrexate's dihydrofolate reductase block?",
+   "opts": [
+    [
+     "Less microtubule formation",
+     "Disrupting microtubule formation is the vinca alkaloid mechanism, which blocks mitosis. Methotrexate's block depletes tetrahydrofolate, lowering thymidylate and purine synthesis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "More tetrahydrofolate in the cell",
+     "This reverses the effect: blocking dihydrofolate reductase stops dihydrofolate being turned back into tetrahydrofolate, so tetrahydrofolate stores are REDUCED. That depletion is what lowers thymidylate and purine synthesis and then DNA and RNA production.",
+     "reversed direction or value"
+    ],
+    [
+     "Less thymidylate and purine synthesis",
+     "Correct. Blocking dihydrofolate reductase reduces tetrahydrofolate stores, which decreases thymidylate and purine synthesis and therefore RNA and DNA production. Leucovorin works by supplying a reduced folate past this block."
+    ],
+    [
+     "Cross-linking of the DNA strands",
+     "Cross-linking DNA strands is how alkylating agents damage DNA directly, in any phase of the cycle. Methotrexate works upstream: it starves the cell of tetrahydrofolate, so thymidylate and purine synthesis fall and RNA and DNA production drops.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 33"
+  },
+  {
+   "topic": "Methotrexate antidotes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "drug choice",
+   "q": "Which methotrexate antidote directly metabolizes the drug?",
+   "opts": [
+    [
+     "Leucovorin",
+     "Leucovorin rescues healthy cells by supplying a reduced folate past the dihydrofolate reductase block; methotrexate stays in the body. Glucarpidase is the antidote that directly metabolizes methotrexate, kept for renal failure or very high levels.",
+     "adjacent fact"
+    ],
+    [
+     "Sodium bicarbonate",
+     "Sodium bicarbonate alkalinizes the urine to prevent precipitation and enhance elimination; it does not metabolize the drug. Glucarpidase directly metabolizes methotrexate.",
+     "adjacent fact"
+    ],
+    [
+     "Glucarpidase",
+     "Correct. Glucarpidase directly metabolizes methotrexate. It is expensive and is kept for patients with renal failure or very high methotrexate levels; leucovorin and sodium bicarbonate are the other antidotes."
+    ],
+    [
+     "Dexrazoxane",
+     "Dexrazoxane is the iron chelator that protects the heart from doxorubicin, an anthracycline antidote, not a methotrexate one. The enzyme antidote that directly metabolizes methotrexate is glucarpidase, which is expensive.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Cytarabine",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "Cytarabine is an analog of which nucleoside?",
+   "opts": [
+    [
+     "Cytidine",
+     "Correct. Cytarabine is a cytidine analog, a pyrimidine analog that is phosphorylated, inhibits DNA polymerase and is incorporated into DNA as a chain terminator. Gemcitabine is the related fluorinated deoxycytidine analog."
+    ],
+    [
+     "Thymidine",
+     "Thymidine is the product whose formation fluorouracil blocks by inhibiting thymidylate synthase. Cytarabine mimics cytidine instead, and acts on DNA polymerase.",
+     "adjacent fact"
+    ],
+    [
+     "Adenosine",
+     "Adenosine contains adenine, a purine, and purine synthesis is what mercaptopurine and thioguanine prevent, so this mixes the two analog families. Cytarabine is a pyrimidine analog that mimics cytidine, as its picture beside cytidine and deoxycytidine shows.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Guanosine",
+     "Guanine is a purine, the target of mercaptopurine and thioguanine and the base that dacarbazine's metabolite methylates. Cytarabine is a pyrimidine analog of cytidine.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 29"
+  },
+  {
+   "topic": "Methotrexate antidotes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "drug choice",
+   "q": "How does leucovorin (folinic acid) protect healthy cells during methotrexate therapy?",
+   "opts": [
+    [
+     "It alkalinizes the urine",
+     "Alkalinizing the urine to prevent precipitation and enhance elimination is sodium bicarbonate's role. Leucovorin is a reduced folate that bypasses the dihydrofolate reductase block.",
+     "adjacent fact"
+    ],
+    [
+     "It metabolizes the drug",
+     "Directly metabolizing methotrexate is glucarpidase, kept for renal failure or very high levels. Leucovorin works by supplying a reduced folate that bypasses the block.",
+     "adjacent fact"
+    ],
+    [
+     "It bypasses the enzyme block",
+     "Correct. Leucovorin (folinic acid) is a reduced folate that bypasses the dihydrofolate reductase block, so healthy cells can keep making DNA; this is leucovorin rescue, and its dose and duration are determined by methotrexate levels."
+    ],
+    [
+     "It chelates iron",
+     "Chelating iron to prevent free radical generation is dexrazoxane, which protects the heart from doxorubicin. Leucovorin supplies a reduced folate past the dihydrofolate reductase block.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Antimetabolites",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Why do antimetabolites damage healthy tissue as well as the tumor?",
+   "opts": [
+    [
+     "They are activated in healthy cells",
+     "No activation step limited to healthy cells is described. Healthy tissue is hit because antimetabolites are not selective: every rapidly dividing cell takes up the false nucleotides.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They act on resting cells in G0",
+     "Resting cells are not making DNA, so they are the cells antimetabolites spare. The drugs harm healthy tissue because they are not selective and hit all rapidly dividing cells.",
+     "reversed direction or value"
+    ],
+    [
+     "They bind the hormone receptors of normal tissue",
+     "Hormone receptor binding belongs to hormonal therapy. Antimetabolites injure healthy tissue because they are not selective for cancerous cells and affect any rapidly dividing cell.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They are not selective for cancerous cells",
+     "Correct. Antimetabolites are not selective for cancerous cells: any rapidly dividing cell is affected, because these drugs look like ordinary nucleotides and the body cannot tell the difference. Marrow, gut and hair suffer the same way as the tumor."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 28"
+  },
+  {
+   "topic": "Antimetabolites",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How do antimetabolites disrupt cancer cell replication?",
+   "opts": [
+    [
+     "They cross-link the two DNA strands",
+     "Cross-linking between strands, or between bases in one strand, is how alkylating agents work, in any phase of the cycle. Antimetabolites instead mimic nucleotides and stop nucleic acids from being made.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They mimic the cell's nucleotides",
+     "Correct. Antimetabolites are similar to the nucleotides that make up DNA and RNA, and the body can't tell the difference, so they disrupt replication and division by preventing nucleic acid production. The three categories are pyrimidine analogs, purine analogs and folate antagonists."
+    ],
+    [
+     "They stabilize nonfunctional microtubules",
+     "Stable nonfunctional microtubules are the taxane mechanism, blocking mitosis. Antimetabolites act on nucleic acid production by mimicking the nucleotides of DNA and RNA.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "They block the cell's hormone receptors",
+     "Blocking hormone receptors is hormonal therapy for hormone-sensitive cancers. Antimetabolites look like the nucleotides of DNA and RNA and prevent nucleic acid production.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 28"
+  },
+  {
+   "topic": "Gemcitabine",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which enzyme does gemcitabine inhibit, in addition to DNA polymerase, to stop deoxyribonucleotide production?",
+   "opts": [
+    [
+     "Thymidylate synthase",
+     "Thymidylate synthase is fluorouracil's target, which stops thymidine formation. Gemcitabine's second target, preventing deoxyribonucleotide production, is ribonucleotide reductase.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Dihydrofolate reductase",
+     "Dihydrofolate reductase is inhibited by methotrexate, lowering tetrahydrofolate stores. Gemcitabine's added target is ribonucleotide reductase, which makes deoxyribonucleotides.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Topoisomerase II",
+     "Topoisomerase II is the target of etoposide and the anthracyclines, which break DNA strands; gemcitabine does not act on it. Gemcitabine blocks deoxyribonucleotide production through ribonucleotide reductase, on top of inhibiting DNA polymerase.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Ribonucleotide reductase",
+     "Correct. Gemcitabine inhibits DNA polymerase once incorporated into DNA, and it also inhibits ribonucleotide reductase, preventing deoxyribonucleotide production. That second target sets it apart from cytarabine."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 30"
+  },
+  {
+   "topic": "Pyrimidine analogs",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "Which patient finding raises concern for cerebellar syndrome on large-dose cytarabine?",
+   "opts": [
+    [
+     "Hepatic dysfunction",
+     "Hepatic dysfunction is linked to the hepatotoxic metabolites of mercaptopurine and thioguanine. The cerebellar syndrome of large-dose cytarabine is seen with renal dysfunction.",
+     "adjacent fact"
+    ],
+    [
+     "Renal dysfunction",
+     "Correct. The cerebellar syndrome of large-dose cytarabine (and fluorouracil), with dysarthria, nystagmus and ataxia, is seen with renal dysfunction, so kidney function deserves attention before and during high-dose therapy."
+    ],
+    [
+     "Low serum albumin",
+     "Albumin matters for methotrexate, which is highly protein bound, so displacing it raises toxicity. Cytarabine's cerebellar syndrome is tied to renal dysfunction.",
+     "adjacent fact"
+    ],
+    [
+     "A history of seizures",
+     "A seizure disorder calls for extreme caution with aldesleukin, and busulfan causes seizures. The finding that raises concern for cytarabine's cerebellar syndrome is renal dysfunction.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 29"
+  }
+ ],
+ "onanti2": [
+  {
+   "topic": "Cytarabine",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How does cytarabine stop DNA strand elongation?",
+   "opts": [
+    [
+     "It blocks DNA polymerase",
+     "Correct. Cytarabine becomes phosphorylated and inhibits DNA polymerase, disrupting strand elongation, and is also incorporated into DNA, where it acts as a chain terminator. It is a cytidine analog among the pyrimidine analogs."
+    ],
+    [
+     "It inhibits thymidylate synthase",
+     "Thymidylate synthase is the enzyme fluorouracil inhibits as a false pyrimidine. Cytarabine stops elongation by inhibiting DNA polymerase and acting as a chain terminator.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It inhibits dihydrofolate reductase",
+     "Dihydrofolate reductase is methotrexate's target, which lowers tetrahydrofolate stores. Cytarabine acts directly on DNA: it inhibits DNA polymerase and terminates the chain.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It inhibits topoisomerase I",
+     "Topoisomerase I is the target of the camptothecins, topotecan and irinotecan. Cytarabine is a cytidine analog that inhibits DNA polymerase and is a chain terminator.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 29"
+  },
+  {
+   "topic": "Methotrexate",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "What causes methotrexate's renal toxicity?",
+   "opts": [
+    [
+     "Direct tubular injury by acrolein",
+     "Acrolein is the toxic metabolite of cyclophosphamide and ifosfamide and causes hemorrhagic cystitis. Methotrexate injures the kidney by precipitating in the renal tubules.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Precipitation in the renal tubules",
+     "Correct. Methotrexate's renal toxicity is due to precipitation of the drug in the renal tubules. That is why sodium bicarbonate, which alkalinizes the urine, prevents precipitation and enhances elimination."
+    ],
+    [
+     "Free radical damage to the nephron",
+     "Free radical damage is the anthracycline mechanism behind cardiomyopathy, not a methotrexate effect on the kidney. Methotrexate's renal toxicity comes from the drug precipitating in the renal tubules, which is why the urine is alkalinized with sodium bicarbonate.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Immune complex deposition",
+     "Immune complex deposition is not how methotrexate harms the kidney. The listed cause is precipitation of the drug in the renal tubules, prevented by alkalinizing the urine.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Pyrimidine analogs",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "How is the conjunctivitis or keratitis caused by cytarabine managed?",
+   "opts": [
+    [
+     "Folinic acid rescue",
+     "Leucovorin (folinic acid) is the reduced folate that rescues cells from methotrexate's dihydrofolate reductase block. Cytarabine's eye toxicity is treated with steroid or saline eye drops.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Steroid or saline drops",
+     "Correct. Conjunctivitis and keratitis are listed toxicities of cytarabine, beside its dose-limiting leukopenia and thrombocytopenia and its cerebellar syndrome, and the listed management is steroid eye drops or saline eye drops placed in the affected eyes."
+    ],
+    [
+     "Oral acetaminophen",
+     "Acetaminophen is the listed treatment for the flu-like symptoms of gemcitabine, not for an eye problem, so it does not fit inflamed eyes. The conjunctivitis and keratitis of cytarabine are managed with steroid or saline eye drops.",
+     "adjacent fact"
+    ],
+    [
+     "Mesna with hydration",
+     "Mesna binds and inactivates acrolein, protecting the bladder from cyclophosphamide and ifosfamide. Cytarabine's conjunctivitis and keratitis are managed with steroid or saline eye drops.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 29"
+  },
+  {
+   "topic": "Pyrimidine analogs",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "A patient receiving large doses of cytarabine develops dysarthria, nystagmus and ataxia. Which toxicity is this?",
+   "opts": [
+    [
+     "Peripheral neuropathy",
+     "Peripheral neuropathy affects the nerves of the limbs and is listed for paclitaxel and the platinum analogs. Slurred speech, nystagmus and ataxia point to the cerebellum: the cerebellar syndrome of the pyrimidine analogs.",
+     "competing diagnosis"
+    ],
+    [
+     "Cerebellar syndrome",
+     "Correct. Cerebellar syndrome (dysarthria, nystagmus, ataxia) is a toxicity of large doses of the pyrimidine analogs, listed for cytarabine and fluorouracil, and it is seen with renal dysfunction. It sets these drugs apart from other chemotherapy."
+    ],
+    [
+     "Capillary leak syndrome",
+     "Capillary leak syndrome, with hypotension needing pressors, is the signature toxicity of aldesleukin (interleukin-2). Dysarthria, nystagmus and ataxia on large-dose cytarabine are cerebellar syndrome.",
+     "competing diagnosis"
+    ],
+    [
+     "Hand-foot syndrome",
+     "Hand-foot syndrome affects the palms and soles and is listed for fluorouracil and capecitabine. Dysarthria, nystagmus and ataxia are neurologic: the cerebellar syndrome of large-dose pyrimidine analogs.",
+     "competing diagnosis"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 29"
+  },
+  {
+   "topic": "Methotrexate",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which enzyme does methotrexate inhibit?",
+   "opts": [
+    [
+     "Thymidylate synthase",
+     "Thymidylate synthase is inhibited directly by fluorouracil; methotrexate lowers thymidylate synthesis only indirectly. Its own target is dihydrofolate reductase.",
+     "adjacent fact"
+    ],
+    [
+     "Ribonucleotide reductase",
+     "Ribonucleotide reductase is gemcitabine's second target, preventing deoxyribonucleotide production; methotrexate does not act there. Methotrexate is the folate antagonist and inhibits dihydrofolate reductase, lowering tetrahydrofolate stores.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Aromatase",
+     "Aromatase is blocked by anastrozole, letrozole and exemestane to lower estrogen in hormone-sensitive breast cancer, a hormonal therapy. Methotrexate is an antimetabolite that inhibits dihydrofolate reductase in the folate pathway.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Dihydrofolate reductase",
+     "Correct. Methotrexate, the folate antagonist, inhibits dihydrofolate reductase (DHFR), which reduces tetrahydrofolate stores, decreases thymidylate and purine synthesis and so decreases RNA and DNA production. Leucovorin works by bypassing this block."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 33"
+  },
+  {
+   "topic": "Purine analogs",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "Why can two patients given the same mercaptopurine regimen have very different toxicity?",
+   "opts": [
+    [
+     "Tumor doubling time",
+     "Doubling time reflects how aggressive the tumor is, not how the patient handles the drug. The variation in mercaptopurine toxicity comes from pharmacogenetic differences in enzyme expression.",
+     "adjacent fact"
+    ],
+    [
+     "Albumin binding level",
+     "Albumin displacement raises the toxicity of methotrexate, which is highly protein bound. Mercaptopurine toxicity varies with pharmacogenetic changes in enzyme expression.",
+     "adjacent fact"
+    ],
+    [
+     "Inherited enzymes",
+     "Correct. Pharmacogenetic changes in enzyme expression can lead to worsened toxicity with mercaptopurine and thioguanine, which is why genetics can make a patient a better or worse candidate and guide the regimen."
+    ],
+    [
+     "Their urine pH",
+     "Urine pH matters for methotrexate, which precipitates in the renal tubules unless the urine is alkalinized. Mercaptopurine toxicity varies with inherited enzyme expression.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 32"
+  },
+  {
+   "topic": "Methotrexate antidotes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "drug choice",
+   "q": "Which antidote alkalinizes the urine to keep methotrexate from precipitating in the renal tubules?",
+   "opts": [
+    [
+     "Leucovorin",
+     "Leucovorin (folinic acid) is a reduced folate that bypasses the dihydrofolate reductase block; it does not change urine pH. Sodium bicarbonate alkalinizes the urine.",
+     "adjacent fact"
+    ],
+    [
+     "Glucarpidase",
+     "Glucarpidase directly metabolizes methotrexate and is used in renal failure or very high levels; it does not change urine pH. Sodium bicarbonate is the antidote that alkalinizes the urine to prevent precipitation in the tubules.",
+     "adjacent fact"
+    ],
+    [
+     "Sodium bicarbonate",
+     "Correct. Sodium bicarbonate alkalinizes the urine to prevent methotrexate precipitation in the renal tubules and enhance its elimination. Leucovorin and glucarpidase are the other methotrexate antidotes."
+    ],
+    [
+     "Mesna",
+     "Mesna binds and inactivates acrolein in the bladder for cyclophosphamide and ifosfamide. The urinary alkalinizer that protects against methotrexate precipitation is sodium bicarbonate.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Fluorouracil",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "Which drug is converted in the body to fluorouracil (5-FU)?",
+   "opts": [
+    [
+     "Cytarabine",
+     "Cytarabine is itself an active cytidine analog that inhibits DNA polymerase; it is not converted to fluorouracil. The drug that becomes fluorouracil is capecitabine.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Gemcitabine",
+     "Gemcitabine is a fluorine-substituted deoxycytidine analog structurally related to cytarabine, and it is active as given, not a source of fluorouracil. Capecitabine is the pyrimidine analog that is converted to fluorouracil in the body.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Mercaptopurine",
+     "Mercaptopurine is a purine analog that prevents adenine and guanine synthesis, so it belongs to the other analog family and is not converted to fluorouracil. Capecitabine, a pyrimidine analog, is the drug converted to fluorouracil.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Capecitabine",
+     "Correct. Capecitabine is converted to fluorouracil (5-FU), so it shares 5-FU's mechanism, thymidylate synthase inhibition and incorporation into RNA, and its toxicity list, including hand-foot syndrome and conjunctivitis or keratitis."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 31"
+  },
+  {
+   "topic": "Antimetabolites",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "To which antimetabolite category does methotrexate belong?",
+   "opts": [
+    [
+     "Pyrimidine analogs",
+     "Pyrimidine analogs are cytarabine, gemcitabine, fluorouracil and capecitabine, which mimic cytidine or uracil. Methotrexate does not mimic a base; it blocks dihydrofolate reductase, so it is a folate antagonist.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Purine analogs",
+     "Purine analogs are mercaptopurine and thioguanine, which prevent adenine and guanine synthesis. Methotrexate works on the folate pathway through dihydrofolate reductase, making it a folate antagonist.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Folate antagonists",
+     "Correct. Antimetabolites fall into three categories: pyrimidine analogs (cytarabine, gemcitabine, fluorouracil), purine analogs (mercaptopurine, thioguanine) and folate antagonists, of which methotrexate is the example, inhibiting dihydrofolate reductase."
+    ],
+    [
+     "Topoisomerase inhibitors",
+     "Topoisomerase inhibitors (epipodophyllotoxins, anthracyclines, camptothecins) cause unrepaired DNA strand breaks and are not antimetabolites. Methotrexate is the folate antagonist among the antimetabolites.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 33"
+  },
+  {
+   "topic": "Methotrexate",
+   "io": "Discuss appropriate patient education related to commonly used oncology drug classes",
+   "slot": "interaction",
+   "q": "Why can another drug increase methotrexate toxicity without changing its dose?",
+   "opts": [
+    [
+     "It alkalinizes the urine",
+     "Alkalinizing the urine is the job of sodium bicarbonate, and it LOWERS methotrexate toxicity by preventing precipitation in the renal tubules and enhancing elimination. A drug raises toxicity by displacing methotrexate from albumin instead.",
+     "reversed direction or value"
+    ],
+    [
+     "It supplies reduced folate",
+     "Supplying a reduced folate is leucovorin's rescue: it bypasses the dihydrofolate reductase block and limits toxicity. A drug raises methotrexate toxicity by displacing it from albumin.",
+     "reversed direction or value"
+    ],
+    [
+     "It metabolizes methotrexate",
+     "Directly metabolizing methotrexate is what glucarpidase does, and that lowers methotrexate levels and toxicity. A second drug raises methotrexate toxicity when it displaces methotrexate from albumin, freeing more active drug.",
+     "reversed direction or value"
+    ],
+    [
+     "It displaces it from albumin",
+     "Correct. Methotrexate is highly protein bound to albumin, so a drug that displaces it raises the free, active fraction and may increase its toxicity without any change in the methotrexate dose. Methotrexate levels then guide the leucovorin rescue."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Gemcitabine",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "How are the flu-like symptoms of gemcitabine treated?",
+   "opts": [
+    [
+     "Dexrazoxane",
+     "Dexrazoxane chelates iron to prevent free radical generation, protecting the heart from doxorubicin. Gemcitabine's flu-like symptoms are treated with acetaminophen.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Sodium bicarbonate",
+     "Sodium bicarbonate alkalinizes the urine to stop methotrexate precipitating in the renal tubules. Gemcitabine's flu-like symptoms are treated with acetaminophen.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Acetaminophen",
+     "Correct. Gemcitabine is structurally related to cytarabine and shares the toxicities of other agents (myelosuppression, gastrointestinal effects), but it adds flu-like symptoms, and the listed treatment for those symptoms is acetaminophen."
+    ],
+    [
+     "Hyaluronidase",
+     "Hyaluronidase breaks down subdermal tissue to aid absorption after an extravasation; it has no effect on fever, chills or aches. The flu-like symptoms of gemcitabine are treated with acetaminophen, the listed adjuvant.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 30"
+  },
+  {
+   "topic": "Methotrexate antidotes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "drug choice",
+   "q": "A patient develops renal failure with very high methotrexate levels. Which antidote is reserved for this situation?",
+   "opts": [
+    [
+     "Glucarpidase",
+     "Correct. Glucarpidase directly metabolizes methotrexate; because it is expensive it is kept for patients with renal failure or very high levels, the situation where methotrexate cannot be cleared and leucovorin alone is not enough."
+    ],
+    [
+     "Leucovorin by itself",
+     "Leucovorin rescue protects healthy cells by bypassing the dihydrofolate reductase block, but it does not remove methotrexate. With renal failure or very high levels, glucarpidase directly metabolizes the drug.",
+     "wrong stage or severity"
+    ],
+    [
+     "Mesna",
+     "Mesna inactivates acrolein from cyclophosphamide and ifosfamide; it has no effect on methotrexate. Renal failure with very high methotrexate levels is the setting for glucarpidase.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Dexrazoxane",
+     "Dexrazoxane chelates iron to protect the heart from anthracycline free radicals; it has no action on methotrexate. For renal failure or very high methotrexate levels, glucarpidase, which directly metabolizes the drug, is the antidote.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 34"
+  },
+  {
+   "topic": "Fluorouracil",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "As a false pyrimidine, which enzyme does fluorouracil (5-FU) inhibit?",
+   "opts": [
+    [
+     "Thymidylate synthase",
+     "Correct. Fluorouracil (5-FU) is a false pyrimidine: it inhibits thymidylate synthase, blocking thymidine formation and so DNA synthesis, and it is also incorporated into RNA to inhibit its function. Capecitabine works the same way because it is converted to 5-FU."
+    ],
+    [
+     "Dihydrofolate reductase",
+     "Dihydrofolate reductase is methotrexate's target, upstream in the same folate cycle. Fluorouracil blocks the next step, thymidylate synthase, which makes thymidine.",
+     "adjacent fact"
+    ],
+    [
+     "Ribonucleotide reductase",
+     "Ribonucleotide reductase is gemcitabine's second target, preventing deoxyribonucleotide production. Fluorouracil inhibits thymidylate synthase and thymidine formation.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "DNA polymerase",
+     "DNA polymerase is inhibited by cytarabine, gemcitabine and the purine analogs. Fluorouracil's own enzyme target is thymidylate synthase, plus incorporation into RNA.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 31"
+  }
+ ]
+}

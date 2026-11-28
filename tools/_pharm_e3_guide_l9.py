@@ -89,7 +89,7 @@ BODY = '''
   <div class="callout"><strong>This is the first of five lectures in Exam 3.</strong> The syllabus puts Lectures 9
   to 13 in Exam 3 (Thursday, December 3, 2026): (9) diuretics and heart failure drugs; (10) antiarrhythmic drugs; (11) drugs for
   pulmonary infections, asthma and chronic obstructive pulmonary disease (COPD); (12) hematological drugs; and (13) oncology drugs. Lecture 9 was delivered live on
-  September 30, 2026 and is the only one built so far. The recording of that lecture ran through the whole deck.
+  September 30, 2026. The recording of that lecture ran through the whole deck.
   Dr. Wood said at 0:00 that he might need extra time on it at the next lecture, and at 36:53 that he might save
   leftovers; he got through every slide.</div>
 

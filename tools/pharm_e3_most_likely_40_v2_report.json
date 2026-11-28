@@ -1,0 +1,735 @@
+{
+ "label": "Version 2: next most likely, no Version 1 fact repeated",
+ "mode": "FINAL (clean blind + audit only)",
+ "counts_per_lecture": {
+  "L9": 8,
+  "L10": 8,
+  "L11": 8,
+  "L12": 8,
+  "L13": 8
+ },
+ "positions": {
+  "A": 10,
+  "B": 10,
+  "C": 10,
+  "D": 10
+ },
+ "positions_per_lecture": {
+  "L9": "BCCADBAD",
+  "L10": "DCADCABB",
+  "L11": "DACBDBCA",
+  "L12": "BCAABDCD",
+  "L13": "CDBABADC"
+ },
+ "memorize_yourself": [
+  "Digoxin target level about 0.5 to 1 (L9 48:19, wood.json #33: 'I'm probably not going to quiz you specifically on the level ... it is very easy to get toxic'): a level, not asked here.",
+  "Amiodarone half-life about 40 days (26 to 107), the reason for loading doses (L10 36:42, #64): the loading-dose idea is asked, the dose is not.",
+  "Systemic corticosteroids: taper after more than 5 days (L11 1:22:13, #98 'Remember, if they're on it for more than five days, you have to taper'): the shipped item's key is a dosing instruction, so it is excluded by the no-dose rule.",
+  "Target INR 2 to 3 for most patients, 2.5 to 3.5 for higher-risk patients (L12 1:12:07, 'a number I definitely want you to commit to memory'): a lab target, not a dose; asked when its reviewed item passes the gate (see the report).",
+  "Unfractionated heparin activated partial thromboplastin time (aPTT) ratio 1.5 to 2.5 (L12, slide 37): a lab target; the lab-per-drug link is asked."
+ ],
+ "picks": [
+  {
+   "lecture": "L9",
+   "ref": "inotropes:inotropes1:17",
+   "fact": "aldo-mortality",
+   "shape": "indication",
+   "evidence": "wood #39, #27 (mortality versus symptoms rule)",
+   "why": "Aldosterone antagonists reduce mortality.",
+   "wood_quotes": {
+    "39": "This does provide some mortality reduction in later stage heart failure, but they’ll be contraindicated if the potassium is too high or the serum creatinine is too elevated… if you do see feminizing effects in men, you c",
+    "27": "If I say something is good for mortality purposes, you know that versus things that are just good for symptomatic care. If it’s good for mortality reasons, that means you want the patient on it no matter what. If it’s ju"
+   },
+   "review": "clean",
+   "hash": "32aec8271005ebb4",
+   "answer": "B",
+   "question": "Which type of diuretic reduces mortality in advanced heart failure?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "hfcore:hfcore1:14",
+   "fact": "acei-k-renal",
+   "shape": "monitoring",
+   "evidence": "wood #5 (standing rule: potassium), #18",
+   "why": "Potassium and renal function.",
+   "wood_quotes": {
+    "5": "One of the big things I told you with ACE inhibitors: you’ve got to know what these medications are doing to your potassium. You need to know whether they’re going to be increasing it or decreasing it, because you can ki",
+    "18": "Hyperkalemia can be seen here, so that’s one major difference from your other diuretics. If you’re using these with ACE inhibitors or ARBs that could be a problem… or if the patient was on potassium supplements. A little"
+   },
+   "review": "clean",
+   "hash": "51927ec6c3924fcb",
+   "answer": "C",
+   "question": "A patient on a loop diuretic is started on an angiotensin-converting enzyme inhibitor. What should be monitored?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "digoxin:digoxin1:8",
+   "fact": "dig-fab",
+   "shape": "drug choice",
+   "evidence": "wood #38",
+   "why": "Digoxin immune Fab.",
+   "wood_quotes": {
+    "38": "We do have an immune antibody; we hyper-immunized sheep to digoxin and they produce these antibodies… this will rapidly reverse the digoxin toxicity. Be careful though, because it can unmask whatever the digoxin was trea"
+   },
+   "review": "clean",
+   "hash": "c12c7c2f0ca81e52",
+   "answer": "C",
+   "question": "Which drug rapidly reverses life-threatening digoxin toxicity?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "loops:loops2:12",
+   "fact": "loop-potency",
+   "shape": "drug choice",
+   "evidence": "wood #3; guide star (5:14)",
+   "why": "Loops: 'most bang for your buck'.",
+   "wood_quotes": {
+    "3": "We’re going to go in descending order of potency. We’re going to start with the most potent, the most bang for our buck in terms of urine formation… loop diuretics is going to cause the biggest increases in urine outflow"
+   },
+   "review": "clean",
+   "hash": "c386c6edf9d5cadb",
+   "answer": "A",
+   "question": "Which diuretic class produces the largest urine output?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "inotropes:inotropes1:15",
+   "fact": "sglt2-fungal",
+   "shape": "adverse effect",
+   "evidence": "wood #45",
+   "why": "The SGLT2 adverse effect.",
+   "wood_quotes": {
+    "45": "They actually found that by using these medications they also had reductions in heart failure related deaths. So now this is another one of those necessary add-on medications to patients with heart failure, these SGLT2 i"
+   },
+   "review": "clean",
+   "hash": "2a15c1d16148a693",
+   "answer": "D",
+   "question": "Which infection risk rises with sodium-glucose cotransporter 2 (SGLT2) inhibitors?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "hfcore:hfcore2:6",
+   "fact": "daily-weights",
+   "shape": "monitoring / education",
+   "evidence": "wood #28",
+   "why": "Daily weights.",
+   "wood_quotes": {
+    "28": "One thing we can do to monitor how well a heart failure patient is doing is by looking at their weight, day to day, because if they see multiple pounds increase over several days, that’s not actual weight, that’s fluid."
+   },
+   "review": "clean",
+   "hash": "70033d4df3fe9b56",
+   "answer": "B",
+   "question": "Which home measurement best detects worsening fluid overload in heart failure?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "loops:loops2:17",
+   "fact": "loop-low-gfr",
+   "shape": "drug choice",
+   "evidence": "wood #6",
+   "why": "Loops still work at a low GFR.",
+   "wood_quotes": {
+    "6": "Notably, the loop diuretics still retain efficacy even when patients have really, really poor kidney function. Even though their GFR is less than like 30, the loops will still work… but just because the person’s making u"
+   },
+   "review": "clean",
+   "hash": "840ef90d331398e6",
+   "answer": "A",
+   "question": "Which diuretic continues to work when creatinine clearance falls below 30 milliliters per minute?"
+  },
+  {
+   "lecture": "L9",
+   "ref": "thiazides:thiazides2:2",
+   "fact": "thiazide-htn",
+   "shape": "drug choice",
+   "evidence": "wood #14",
+   "why": "Thiazides for chronic hypertension (longer acting than loops).",
+   "wood_quotes": {
+    "14": "Thiazides have a more long-lasting action than a loop diuretic, so for chronic hypertension you’re going to see far more thiazides than loops. It doesn’t mean they’re first line anymore, but they can be a useful second o"
+   },
+   "review": "clean",
+   "hash": "253aa16e47a0f9d9",
+   "answer": "D",
+   "question": "Which diuretic class is preferred, in low doses, for chronic hypertension?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "vig-L10:set1:5",
+   "fact": "ic-mortality",
+   "shape": "contraindication vignette",
+   "evidence": "wood #57 ('Class IC rhythm control ... patients dying')",
+   "why": "Flecainide after MI.",
+   "wood_quotes": {
+    "57": "The downside to doing that was we actually found we ended up causing a bunch of arrhythmias to occur, and that has led to patients dying basically. And so that’s why we’ve kind of moved over to the relatively safer form "
+   },
+   "review": "clean",
+   "hash": "2bbeb8af527d9d19",
+   "answer": "D",
+   "question": "A 64-year-old man had a myocardial infarction two years ago and now has frequent premature ventricular contractions. Which drug should be avoided because it raises mortality after a myocardial infarction?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "aa3:aa31:7",
+   "fact": "sotalol",
+   "shape": "class",
+   "evidence": "wood #68",
+   "why": "An -olol that is class II plus III.",
+   "wood_quotes": {
+    "68": "If you see sotalol, you’re like, wait a second, it’s an -olol. That should be a beta blocker… Sotalol is a kind of unique beta blocker, because it’s a non-selective beta blocker, but it also can block some potassium chan"
+   },
+   "review": "clean",
+   "hash": "2f8d9eae2bff3cda",
+   "answer": "C",
+   "question": "Sotalol combines the actions of which two antiarrhythmic classes?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "vig-L10:set1:11",
+   "fact": "esmolol",
+   "shape": "drug choice vignette",
+   "evidence": "wood #61 (short-acting, titratable)",
+   "why": "Esmolol.",
+   "wood_quotes": {
+    "61": "One I like to use in the ER (emergency room) type of setting or the ICU (intensive care unit) setting is one called esmolol. It’s a really short-acting agent… it’s nice because you can titrate it quite easily. If the hea"
+   },
+   "review": "clean",
+   "hash": "ab9c9d4a1a005694",
+   "answer": "A",
+   "question": "A 72-year-old man in the intensive care unit after surgery has a supraventricular tachycardia. The team wants an intravenous beta blocker whose effect wears off quickly. Which drug fits?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "aamisc:aamisc1:6",
+   "fact": "digoxin-avoid",
+   "shape": "interaction",
+   "evidence": "wood #71",
+   "why": "No calcium channel or beta blocker on top.",
+   "wood_quotes": {
+    "71": "And then of course we avoid calcium channel blockers and beta blockers at the same time, just because they would both synergize in terms of decreasing heart rate, which may be causing greater degrees of heart block. Not "
+   },
+   "review": "clean",
+   "hash": "cccb8c5eefb49dab",
+   "answer": "D",
+   "question": "Which drugs are listed to avoid alongside digoxin?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "vig-L10:set2:12",
+   "fact": "ii-iv-supraventricular",
+   "shape": "contraindication vignette",
+   "evidence": "wood #48 (standing rule: classes II and IV only above the ventricles)",
+   "why": "Verapamil avoided in VT.",
+   "wood_quotes": {
+    "48": "This list is not meant to fully memorize. What I want you to take are sort of the trends… if you look at class two and class four, these are good for treating supraventricular arrhythmias, or things that originate above "
+   },
+   "review": "clean",
+   "hash": "b81cbf6146cd7dfa",
+   "answer": "C",
+   "question": "A 59-year-old man has sustained ventricular tachycardia after a myocardial infarction. Which drug is listed to be avoided in his arrhythmia?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "aa1bc:aa1bc2:8",
+   "fact": "lidocaine-cns",
+   "shape": "adverse effect",
+   "evidence": "wood #56 (toxicity is in the brain: seizures)",
+   "why": "Central nervous system.",
+   "wood_quotes": {
+    "56": "If we’re having too much lidocaine on board, it can cause things like drowsiness… confusion, restlessness, and that can then eventually lead into seizures, right?… So it would stand to reason that lidocaine can both caus"
+   },
+   "review": "clean",
+   "hash": "a52e3ee041bf7030",
+   "answer": "A",
+   "question": "Lidocaine toxicity shows mainly in which system?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "vig-L10:set1:0",
+   "fact": "amio-thyroid",
+   "shape": "adverse effect vignette",
+   "evidence": "wood #66, #63 (thyroid hormone analog)",
+   "why": "Hypothyroidism.",
+   "wood_quotes": {
+    "66": "The patients are on this chronically; this is where some of the stuff more pops up. So things like pulmonary fibrosis or pneumonitis over time, neurotoxicity, you can see this kind of blue-gray skin discoloration that ca",
+    "63": "In terms of all the ones that fall into the category of rhythm control, amiodarone is probably the one you’re going to see most frequently, especially in the hospital… And interestingly, it’s an analog of thyroid hormone"
+   },
+   "review": "clean",
+   "hash": "2378a1f3578ce6c9",
+   "answer": "B",
+   "question": "A 62-year-old woman on amiodarone for a year reports fatigue, weight gain and feeling cold all the time. Which listed toxicity best fits?"
+  },
+  {
+   "lecture": "L10",
+   "ref": "aa1a:aa1a1:8",
+   "fact": "quinidine-2d6",
+   "shape": "interaction",
+   "evidence": "wood #51",
+   "why": "CYP2D6.",
+   "wood_quotes": {
+    "51": "It is a CYP2D6 inhibitor… that could affect certain medications like some of your opioid analgesics, like morphine or codeine potentially… 3A4 still king, but 2D6 can still pop up occasionally here."
+   },
+   "review": "clean",
+   "hash": "77511029e120a442",
+   "answer": "B",
+   "question": "Quinidine's listed drug interaction comes from inhibiting which enzyme?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "puhap:puhap1:3",
+   "fact": "vap-regimen",
+   "shape": "regimen check",
+   "evidence": "wood #78 (DEFINITE), #77 ('two gram-negative drugs, two different mechanisms')",
+   "why": "The promised regimen question from the other side: what makes a regimen wrong.",
+   "wood_quotes": {
+    "78": "If I put an answer choice and I say, hey, you’re suspecting a patient has ventilator associated pneumonia, which of these regimens is going to be sufficient for empiric treatment?… There will be a question like this on t",
+    "77": "Note, you do not use an anti-pseudomonal cephalosporin plus a carbapenem. They do the same thing. We are shooting for synergy, so we want different mechanisms."
+   },
+   "review": "clean",
+   "hash": "6b936588dc22d406",
+   "answer": "D",
+   "question": "A proposed empiric regimen for nosocomial pneumonia with multidrug-resistant risk factors is cefepime, piperacillin-tazobactam and vancomycin. What makes it inappropriate?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set2:12",
+   "fact": "inh-liver",
+   "shape": "adverse effect vignette",
+   "evidence": "wood #84; guide star",
+   "why": "Isoniazid hepatitis.",
+   "wood_quotes": {
+    "84": "Anytime you hear that acetylation, you should think about that lupus-like effects… Isoniazid is really rough on the liver, so especially patients with alcoholism, elderly patients or just anyone with previous, pre-existi"
+   },
+   "review": "clean",
+   "hash": "2f3e05bb572bb2a8",
+   "answer": "A",
+   "question": "A 58-year-old man who drinks heavily is starting isoniazid for tuberculosis. Which adverse effect is more likely because of his drinking?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "pubd:pubd2:0",
+   "fact": "quick-relief",
+   "shape": "drug choice",
+   "evidence": "wood #91 (standing rule: quick relief or controller, 'easy test questions I can ask')",
+   "why": "Quick relief.",
+   "wood_quotes": {
+    "91": "I want you to make clear the difference between drugs that are used for quick relief of symptoms and those which are used for control of symptoms or prevention of symptoms… Because those are easy test questions I can ask"
+   },
+   "review": "clean",
+   "hash": "e4b1cdf574bd65c0",
+   "answer": "C",
+   "question": "Which drug group is used to reverse acute bronchospasm in asthma?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set1:3",
+   "fact": "varenicline-bbw",
+   "shape": "adverse effect vignette",
+   "evidence": "wood #104 (boxed warning)",
+   "why": "Neuropsychiatric events.",
+   "wood_quotes": {
+    "104": "The downside with this one is, is that you can see some black box warnings here in particular for these neuropsychiatric events… The other thing too is the sleep disturbances. This can cause really, really vivid dreams."
+   },
+   "review": "clean",
+   "hash": "e3c84f22c20dc5c9",
+   "answer": "B",
+   "question": "A 36-year-old man with a history of depression asks about starting varenicline to quit smoking. Which warning should he be counseled about?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "puctl:puctl2:9",
+   "fact": "ics-onset",
+   "shape": "education",
+   "evidence": "wood #95 ('up to eight weeks ... important to educate')",
+   "why": "Inhaled corticosteroid onset.",
+   "wood_quotes": {
+    "95": "This is going to be kind of the mainstay the gold standard for prevention of asthma symptoms are going to be the inhaled corticosteroids… they do take some time to kick in so up to eight weeks for maximal effects… so it’"
+   },
+   "review": "clean",
+   "hash": "e7ef32ea490b7b8e",
+   "answer": "D",
+   "question": "A patient starting a controller inhaler is told it can take up to 8 weeks to reach its maximal effect. Which drug group is this?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set2:13",
+   "fact": "rescue-overuse",
+   "shape": "protocol vignette",
+   "evidence": "wood #93 ('burning through their rescue inhaler')",
+   "why": "Poor control.",
+   "wood_quotes": {
+    "93": "A sign of a poorly controlled asthmatic patient [with] persistent asthma is they will be burning through their rescue inhaler very quickly and they will not be using their controller medication because some of our contro"
+   },
+   "review": "clean",
+   "hash": "102d0dee488e9f1a",
+   "answer": "B",
+   "question": "A 24-year-old woman with asthma now uses her albuterol inhaler several times a day and wakes most nights coughing. What does this pattern of albuterol use call for?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "puana:puana1:3",
+   "fact": "steroid-slow",
+   "shape": "protocol",
+   "evidence": "wood #90 ('they take hours')",
+   "why": "Steroids are slow.",
+   "wood_quotes": {
+    "90": "Epi is going to work super fast. As soon as you give it, it’s going to be kicking in. Things like corticosteroids, they take some time to work. They take hours."
+   },
+   "review": "clean",
+   "hash": "4f974d96abb46aee",
+   "answer": "C",
+   "question": "Why are corticosteroids not relied on for the immediate reversal of anaphylaxis?"
+  },
+  {
+   "lecture": "L11",
+   "ref": "vig-L11:set2:7",
+   "fact": "aminoglycoside-toxicity",
+   "shape": "monitoring vignette",
+   "evidence": "wood #81 ('watch the levels like a hawk ... ototoxicity and nephrotoxicity')",
+   "why": "Aminoglycoside toxicity.",
+   "wood_quotes": {
+    "81": "These, you definitely have to adjust for renal function, but these are going to be looking at with therapeutic drug monitoring… If those levels start to climb up, they’re going to be at risk for that ototoxicity and the "
+   },
+   "review": "clean",
+   "hash": "8de2ddb1b147a665",
+   "answer": "A",
+   "question": "A 70-year-old man with ventilator-associated pneumonia receives tobramycin as part of broad-spectrum coverage. Which pair of toxicities should his monitoring target?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set1:17",
+   "fact": "lab-lmwh",
+   "shape": "monitoring vignette",
+   "evidence": "52:07 'anti-factor 10A is going to be applying to low molecular heparins'; 32:44",
+   "why": "Anti-factor Xa assay.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "50d640ce5de961be",
+   "answer": "B",
+   "question": "A 45-year-old woman who weighs 160 kg is on enoxaparin for a deep vein thrombosis. Routine monitoring is not usually done. Which test is used in her case?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "hmdoac:hmdoac1:8",
+   "fact": "apixaban-interactions",
+   "shape": "interaction",
+   "evidence": "1:21:01 'you do have to look out for those drug interactions, which is fairly unique for this one'",
+   "why": "Apixaban.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "e280f118a6e885bf",
+   "answer": "C",
+   "question": "Which oral factor Xa inhibitor is a P-glycoprotein substrate metabolized mainly by cytochrome P450 3A4 (CYP3A4), making drug interactions a particular concern?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set1:16",
+   "fact": "antidote-warfarin-inr",
+   "shape": "drug choice vignette",
+   "evidence": "41:33 (antidotes); L12.json killer (INR over 5)",
+   "why": "Vitamin K1.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "51d6009ab5b41857",
+   "answer": "A",
+   "question": "A 73-year-old man on warfarin has a routine international normalized ratio of 6.2. He has no bleeding. Besides holding warfarin, what is given?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set1:12",
+   "fact": "bridge",
+   "shape": "protocol vignette",
+   "evidence": "1:03:47 'we're going to do what we call a bridge'; guide star",
+   "why": "Overlap heparin.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "51239f9ed8d6df40",
+   "answer": "A",
+   "question": "A 57-year-old man with a large pulmonary embolism has been on intravenous heparin for a day. He is to go home on warfarin. How should the two drugs be handled?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set1:3",
+   "fact": "argatroban-renal",
+   "shape": "drug choice vignette",
+   "evidence": "55:50 'if they have really poor renal function, argatroban'; guide star",
+   "why": "Argatroban.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "2fdcbf5e681a24ac",
+   "answer": "B",
+   "question": "A 76-year-old woman with heparin-induced thrombocytopenia also has severe renal failure. Between the two direct thrombin inhibitors listed for heparin-induced thrombocytopenia, which is preferred?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set2:14",
+   "fact": "iron-stools",
+   "shape": "education vignette",
+   "evidence": "1:27:23 'you want to warn people about that'; guide star",
+   "why": "Black stools.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "59d2c9d17f53920e",
+   "answer": "D",
+   "question": "A 54-year-old man is starting ferrous sulfate tablets for iron deficiency. What should he be told about his stools?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "hmanem:hmanem2:0",
+   "fact": "esa-hb13",
+   "shape": "adverse effect",
+   "evidence": "1:24:00 (increased risk once pushed to normal); L12.json killer (boxed warning)",
+   "why": "Mortality above 13.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "268dac94fc4fffdd",
+   "answer": "C",
+   "question": "Why should hemoglobin not be pushed to normal levels with an erythropoiesis stimulating agent?"
+  },
+  {
+   "lecture": "L12",
+   "ref": "vig-L12:set2:9",
+   "fact": "warfarin-pregnancy",
+   "shape": "contraindication vignette",
+   "evidence": "L12.json absolute contraindication",
+   "why": "Crosses the placenta.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "c7e1594829be3080",
+   "answer": "D",
+   "question": "A 31-year-old woman on warfarin for a prior deep vein thrombosis learns she is pregnant. Why must warfarin be changed?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "onmito:onmito2:1",
+   "fact": "vinca-intrathecal",
+   "shape": "contraindication",
+   "evidence": "31:19 DEFINITE; 50:42",
+   "why": "Same promised fact, direct form.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "3d6935c555f644c9",
+   "answer": "C",
+   "question": "By which route must a vinca alkaloid such as vincristine never be given?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "onsupp:onsupp1:6",
+   "fact": "neutropenic-rectal",
+   "shape": "contraindication",
+   "evidence": "1:33:46",
+   "why": "Rectal.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "41bb21f8d71355c6",
+   "answer": "D",
+   "question": "Which route of administration should be avoided in a neutropenic patient on chemotherapy?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "onanti:onanti2:6",
+   "fact": "bicarbonate",
+   "shape": "antidote action",
+   "evidence": "42:20 (antidote and action); 46:28",
+   "why": "Sodium bicarbonate.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "bcc1e3637a4a6789",
+   "answer": "B",
+   "question": "Which antidote alkalinizes the urine to keep methotrexate from precipitating in the renal tubules?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set1:8",
+   "fact": "glucarpidase",
+   "shape": "antidote vignette",
+   "evidence": "42:20 (antidote and action)",
+   "why": "Glucarpidase metabolizes methotrexate.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "cdb8b2cb7e7ade76",
+   "answer": "A",
+   "question": "A 47-year-old woman develops acute renal failure while methotrexate levels remain very high. Which antidote directly metabolizes methotrexate?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set2:6",
+   "fact": "hyaluronidase",
+   "shape": "antidote vignette",
+   "evidence": "46:28 'know which antidotes go with which drug and then what type of toxicities'",
+   "why": "Hyaluronidase for extravasation.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "56416cee334d14a4",
+   "answer": "B",
+   "question": "A 48-year-old woman's doxorubicin infusion leaks into the tissue around a peripheral vein. Which drug can be injected to break down subdermal tissue and aid absorption?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set1:18",
+   "fact": "hand-foot",
+   "shape": "adverse effect vignette",
+   "evidence": "32:41 (unique toxicities 'super important')",
+   "why": "Hand-foot syndrome.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "a02ccebe52f70f62",
+   "answer": "A",
+   "question": "A 55-year-old woman taking capecitabine reports red, painful palms and soles. Which listed toxicity is this?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set2:7",
+   "fact": "tamoxifen-endometrial",
+   "shape": "adverse effect vignette",
+   "evidence": "1:13:51 (agonist in the endometrium -> endometrial cancer)",
+   "why": "Endometrial cancer.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "f26327ce75a7a475",
+   "answer": "D",
+   "question": "A 62-year-old postmenopausal woman taking tamoxifen reports new vaginal bleeding. Which risk of tamoxifen does this raise?"
+  },
+  {
+   "lecture": "L13",
+   "ref": "vig-L13:set2:16",
+   "fact": "gemcitabine-flu",
+   "shape": "supportive care vignette",
+   "evidence": "34:33 (pre-treat with acetaminophen)",
+   "why": "Acetaminophen.",
+   "wood_quotes": {},
+   "review": "clean",
+   "hash": "9c2a5ea6b8de2a04",
+   "answer": "C",
+   "question": "A 61-year-old man develops fever, chills and muscle aches after each dose of gemcitabine. Which drug is listed to treat these symptoms?"
+  }
+ ],
+ "v1_facts": [
+  "adenosine-psvt",
+  "amio-lung",
+  "andexanet-bbw",
+  "anthracycline-cardio",
+  "antidote-dabigatran",
+  "antidote-heparin",
+  "arni-acei",
+  "bb-asthma",
+  "bupropion-seizure",
+  "busulfan",
+  "cerebellar",
+  "cultures-first",
+  "dexrazoxane",
+  "dig-electrolytes",
+  "dig-xanthopsia",
+  "dofetilide-qt",
+  "edoxaban-crcl",
+  "epi-anaphylaxis",
+  "ethambutol-eyes",
+  "hf-bb-mortality",
+  "hit",
+  "ics-thrush",
+  "irinotecan",
+  "kspare-hyperkalemia",
+  "lab-ufh",
+  "laba-alone",
+  "leucovorin",
+  "lidocaine-ischemic",
+  "loop-gout",
+  "mesna",
+  "metolazone-low-crcl",
+  "procainamide-lupus",
+  "quinidine-cinchonism",
+  "rifampin-inducer",
+  "synergy",
+  "target-inr",
+  "thiazide-calcium",
+  "torsades-mg",
+  "vap-regimen",
+  "vinca-intrathecal"
+ ],
+ "v1_facts_reasked_on_definite_promise": [
+  {
+   "lecture": "L11",
+   "fact": "vap-regimen",
+   "ref": "puhap:puhap1:3",
+   "promise": "L11 22:56 (wood.json #78): 'If I put an answer choice and I say, hey, you're suspecting a patient has ventilator associated pneumonia, which of these regimens is going to be sufficient for empiric treatment? ... There will be a question like this on the test'"
+  },
+  {
+   "lecture": "L13",
+   "fact": "vinca-intrathecal",
+   "ref": "onmito:onmito2:1",
+   "promise": "L13 31:19: 'I'm not really going to quiz you on the routes. There's one specific case where I will, so that'll come up later' -> 50:42 'these agents here are fatal if given intrathecally'"
+  }
+ ],
+ "definite_promises": {
+  "vap-regimen": "L11 22:56 (wood.json #78): 'If I put an answer choice and I say, hey, you're suspecting a patient has ventilator associated pneumonia, which of these regimens is going to be sufficient for empiric treatment? ... There will be a question like this on the test'",
+  "vinca-intrathecal": "L13 31:19: 'I'm not really going to quiz you on the routes. There's one specific case where I will, so that'll come up later' -> 50:42 'these agents here are fatal if given intrathecally'"
+ },
+ "not_definite": "emphasis or likelihood only, so NOT re-asked in Version 2: L12 labs 'very likely to be on the test' (32:44) and 'for testing purposes' (52:07); target INR 'I definitely want you to commit to memory' (1:12:07, about memorizing, not about the exam); 'there might be a question like that' on synergy (21:10); 'if I ask you which of these combinations' (30:15); L11 quick relief versus control 'easy test questions I can ask' (#91); stepwise asthma 'I could either ask you' (#100); L10 torsades 'a great pimping question from preceptors' (#72); L13 antidotes 'I want you to make note of that' (42:20).",
+ "skipped_above_the_cut": {
+  "L9": [
+   {
+    "stem": "A 64-year-old man is admitted with acute decompensated heart failure and marked hypertension",
+    "fact": "inotrope-bp",
+    "ref": "vig-L9:set2:14",
+    "reason": "review flagged",
+    "hash": "978c63860131ea28"
+   },
+   {
+    "stem": "A patient in acute decompensated failure has high blood pressure and poor output",
+    "fact": "inotrope-bp",
+    "ref": "inotropes:inotropes2:7",
+    "reason": "review flagged",
+    "hash": "98b3ada857115938"
+   },
+   {
+    "stem": "A 62-year-old man with heart failure has reduced ejection fraction, normal sinus rhythm and a resting heart rate",
+    "fact": "ivabradine-who",
+    "ref": "vig-L9:set1:27",
+    "reason": "review flagged",
+    "hash": "e32b8beba5263df5"
+   },
+   {
+    "stem": "A 68-year-old woman with digoxin toxicity has life-threatening ventricular arrhythmias",
+    "fact": "dig-fab",
+    "ref": "vig-L9:set2:25",
+    "reason": "review flagged",
+    "hash": "006a3f79508ba12d"
+   },
+   {
+    "stem": "Which adverse effect in men is characteristic of spironolactone?",
+    "fact": "spiro-androgen",
+    "ref": "ksparing:ksparing2:7",
+    "reason": "review flagged",
+    "hash": "112cf748f52cc4e7"
+   },
+   {
+    "stem": "A 60-year-old man has type 2 diabetes and stable heart failure with reduced ejection fraction",
+    "fact": "sglt2-addon",
+    "ref": "vig-L9:set1:0",
+    "reason": "review flagged",
+    "hash": "fa649e54b0a2b5c0"
+   }
+  ],
+  "L10": [],
+  "L11": [
+   {
+    "stem": "A 72-year-old man who received intravenous antibiotics last month develops ventilator-associated pneumonia",
+    "fact": "vap-regimen",
+    "ref": "vig-L11:set1:13",
+    "reason": "stem already used in an earlier version"
+   }
+  ],
+  "L12": [],
+  "L13": [
+   {
+    "stem": "A 7-year-old boy is scheduled to receive vincristine and methotrexate on the same",
+    "fact": "vinca-intrathecal",
+    "ref": "vig-L13:set2:2",
+    "reason": "stem already used in an earlier version"
+   },
+   {
+    "stem": "A 15-year-old boy receiving chemotherapy is neutropenic and has a fever",
+    "fact": "neutropenic-rectal",
+    "reason": "missing (stem not found; edited or removed?)"
+   }
+  ]
+ }
+}

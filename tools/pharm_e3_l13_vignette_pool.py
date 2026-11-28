@@ -1,0 +1,588 @@
+# -*- coding: utf-8 -*-
+"""Clinical vignettes for Pharmacology I Exam 3 -- oncology drugs (Lecture 13).
+
+WHY THESE EXIST. The seven Lecture 13 topic quizzes (pharm_e3_pool_on*) are recall-shaped. This pool is the
+application half: every question opens with a PATIENT and ends with ONE lead-in, and the lead-in decides the answer.
+They ask which drug explains a new toxicity, which antidote or protective drug belongs and what it does, what to
+monitor before the next cycle, what to avoid and what to teach. A patient detail appears only where it decides the
+answer (renal dysfunction with high-dose cytarabine, heart failure before docetaxel, a uterus before tamoxifen,
+neutropenia before a rectal temperature).
+
+KEYS ARE WRITTEN SHORT ON PURPOSE -- detail lives in the explanation. The correct answer is authored FIRST;
+pharm_e3_l13_vignette_partition.py rotates it.
+
+SCOPE. Source: Oncology Jax Pharmacology.pptx (85 slides, no speaker notes; every picture viewed). No doses. Slides win
+on conflict. Shared keying decisions: scratchpad L12_L13_KEYING.md.
+
+NOT BUILT ON (Dr. Wood's scope statements and the keying list):
+  * which cancer a drug treats (31:32): stems name the drug, never ask the cancer; no stem pairs a traditional
+    chemotherapy with a named cancer;
+  * routes, except the vinca alkaloids being fatal intrathecally (31:19, 50:42);
+  * myelosuppression or nausea and vomiting as the clue that singles out a drug (33:53: "they all do it");
+  * the carcinogen table, the protocol sheet and the emetogenic chart (doses printed), mutation names;
+  * vincristine with hand-foot syndrome (slide 37 wording); fluorouracil's "leukemia" line (slide 31);
+  * Dr. Wood's spoken extras: alcohol avoidance with methotrexate, rituximab premedication, interferon's boxed
+    warning, anticipatory nausea, pulmonary function tests;
+  * a choice between an aromatase inhibitor and tamoxifen for the same woman (both defensible).
+
+`lead` is bookkeeping for the distribution report and `mis` tags each distractor's misconception (WRITER.md rule 5);
+the renderer strips both.
+"""
+SRC = "Oncology Jax Pharmacology.pptx"
+
+
+def c(n, *more):
+    return "%s, Slide %d" % (SRC, n) if not more else "%s, Slides %s" % (SRC, ", ".join(str(s) for s in (n,) + more))
+
+
+IO = {
+    "chemo": "Identify drug classes used in the treatment of cancer in the following categories: Traditional chemotherapy",
+    "smi": "Identify drug classes used in the treatment of cancer in the following categories: Small molecule inhibitors",
+    "mab": "Identify drug classes used in the treatment of cancer in the following categories: Monoclonal antibodies",
+    "imm": "Identify drug classes used in the treatment of cancer in the following categories: Immunotherapies",
+    "moa": "Describe the molecular mechanisms of action for different classes of cancer medications",
+    "ae": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+    "mon": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+    "edu": "Discuss appropriate patient education related to commonly used oncology drug classes",
+}
+
+MECH, ADJ, REV, LAY, STAGE, RULED, COMP = ("confused mechanism or drug class", "adjacent fact", "reversed direction or value",
+                                           "common lay belief", "wrong stage or severity", "ruled out by a stated finding",
+                                           "competing diagnosis")
+
+T_ANT = "Antimetabolites"
+T_MIC = "Microtubule and topoisomerase drugs"
+T_ALK = "Alkylating agents"
+T_HOR = "Hormonal therapy"
+T_BIO = "Targeted therapy and immunotherapy"
+T_SUP = "Monitoring and supportive care"
+
+
+def V(topic, io, slot, lead, q, opts, cite):
+    return dict(topic=topic, io=io, slot=slot, lead=lead, q=q, opts=opts, c=0, cite=cite)
+
+
+QUESTIONS = [
+
+# ================================================================== antimetabolites (slides 29-34)
+V(T_ANT, IO["ae"], "adverse effect", "adverse effect",
+  "A 58-year-old man with worsening kidney function is receiving large doses of cytarabine. He develops slurred speech, nystagmus and an unsteady gait. Which adverse effect explains these findings?",
+  [["Cerebellar syndrome",
+    "Correct. Dysarthria, nystagmus and ataxia make up the cerebellar syndrome listed for the pyrimidine analogs, seen with large doses of cytarabine and with renal dysfunction, both present here. It is a unique toxicity of this group rather than one shared by all chemotherapy."],
+   ["Encephalopathy from a nitrogen mustard",
+    "Encephalopathy is the central nervous system toxicity of ifosfamide (more than cyclophosphamide), and he is receiving neither. Slurred speech, nystagmus and ataxia on high-dose cytarabine with poor kidney function fit the pyrimidine analogs' cerebellar syndrome.", COMP],
+   ["Peripheral neuropathy",
+    "Peripheral neuropathy (paclitaxel, the platinum analogs) affects sensation in the hands and feet, not speech and eye movements. His dysarthria, nystagmus and ataxia are the cerebellar syndrome of high-dose cytarabine, worse with renal dysfunction.", COMP],
+   ["Central nervous system edema from capillary leak",
+    "Central nervous system edema with mental changes is part of aldesleukin's capillary leak picture. This man is on large doses of cytarabine with renal dysfunction, and his triad is the pyrimidine analogs' cerebellar syndrome.", COMP]], c(29)),
+
+V(T_ANT, IO["mon"], "drug choice", "next step",
+  "A 44-year-old woman receiving cytarabine develops red, irritated eyes, and conjunctivitis is diagnosed. Which treatment is listed for this toxicity?",
+  [["Steroid or saline eye drops",
+    "Correct. Conjunctivitis and keratitis are listed toxicities of cytarabine and fluorouracil, managed with steroid eye drops or saline eye drops. Recognizing it as a drug toxicity keeps the eye treatment simple and local."],
+   ["Leucovorin rescue",
+    "Leucovorin rescue supplies a reduced folate that bypasses methotrexate's dihydrofolate reductase block; it does nothing for cytarabine's eye toxicity. Her conjunctivitis is managed with steroid or saline eye drops.", ADJ],
+   ["Acetaminophen before each dose",
+    "Acetaminophen treats the flu-like symptoms of gemcitabine, a cytarabine relative, not conjunctivitis. Cytarabine conjunctivitis and keratitis are managed with steroid or saline eye drops.", ADJ],
+   ["Stopping chemotherapy permanently",
+    "Conjunctivitis from cytarabine has a simple listed treatment, steroid or saline eye drops, so permanent withdrawal is not the step named. The eye drops manage the toxicity locally.", STAGE]], c(29, 31)),
+
+V(T_ANT, IO["mon"], "drug choice", "next step",
+  "A 61-year-old man develops fever, chills and muscle aches after each dose of gemcitabine. Which drug is listed to treat these symptoms?",
+  [["Acetaminophen",
+    "Correct. Gemcitabine, a fluorine-substituted deoxycytidine analog related to cytarabine, causes flu-like symptoms that can be treated with acetaminophen. Using an adjuvant drug to manage a known toxicity lets the patient keep receiving the chemotherapy."],
+   ["Mesna",
+    "Mesna binds and inactivates acrolein, protecting the bladder from cyclophosphamide and ifosfamide; it has no effect on flu-like symptoms. Gemcitabine's flu-like symptoms are treated with acetaminophen.", ADJ],
+   ["Dexrazoxane",
+    "Dexrazoxane chelates iron to prevent anthracycline free radicals and protect the heart. Gemcitabine's fever, chills and aches are flu-like symptoms, treated with acetaminophen.", ADJ],
+   ["Glucarpidase",
+    "Glucarpidase directly metabolizes methotrexate for renal failure or very high levels. Gemcitabine's flu-like symptoms are managed with acetaminophen. It has no role in flu-like symptoms.", ADJ]], c(30)),
+
+V(T_ANT, IO["ae"], "adverse effect", "diagnosis",
+  "A 55-year-old woman taking capecitabine reports red, painful palms and soles. Which listed toxicity is this?",
+  [["Hand-foot syndrome",
+    "Correct. Hand-foot syndrome is listed for fluorouracil and capecitabine, which is converted to fluorouracil. Painful redness of the palms and soles in a patient on capecitabine is that toxicity, alongside the dose-limiting leukopenia, diarrhea and mucositis."],
+   ["Extravasation injury",
+    "Extravasation is tissue damage at an infusion site when a vesicant (anthracyclines, vinca alkaloids, taxanes) leaks from the vein. Capecitabine is not that kind of infusion, and symmetric palm and sole redness is hand-foot syndrome.", COMP],
+   ["A hypersensitivity reaction",
+    "Hypersensitivity is listed for paclitaxel and the platinum analogs and presents as an allergic reaction during infusion. Painful red palms and soles on capecitabine are its listed hand-foot syndrome.", COMP],
+   ["Cerebellar syndrome",
+    "Cerebellar syndrome (dysarthria, nystagmus, ataxia) is a pyrimidine analog toxicity, but it affects speech, eyes and gait. Painful red palms and soles are the hand-foot syndrome of fluorouracil and capecitabine.", COMP]], c(31)),
+
+V(T_ANT, IO["mon"], "monitoring", "monitoring",
+  "A 9-year-old boy is about to start mercaptopurine, and the team orders genetic testing of drug-metabolizing enzyme expression first. Why?",
+  [["Genetic enzyme changes can worsen its toxicity",
+    "Correct. Mercaptopurine and thioguanine cause hepatotoxicity and myelosuppression through toxic metabolites, and pharmacogenetic changes in enzyme expression can lead to worsened toxicity. Testing first identifies patients who cannot process the drug well."],
+   ["To confirm the boy's tumor type",
+    "Genetic testing here concerns how the patient handles the drug, not the tumor: pharmacogenetic changes in enzyme expression can worsen mercaptopurine's hepatotoxicity and myelosuppression.", MECH],
+   ["To check for an allergy to purines",
+    "No allergy test is involved. Mercaptopurine's toxic metabolites cause hepatotoxicity and myelosuppression, and pharmacogenetic changes in enzyme expression can make that toxicity worse, which is what the test looks for.", LAY],
+   ["To decide if leucovorin rescue is needed",
+    "Leucovorin rescue belongs to methotrexate, bypassing its dihydrofolate reductase block. Testing before mercaptopurine looks for pharmacogenetic enzyme changes that could worsen its toxicity.", ADJ]], c(32)),
+
+V(T_ANT, IO["mon"], "drug choice", "drug choice",
+  "A 47-year-old woman develops acute renal failure while methotrexate levels remain very high. Which antidote directly metabolizes methotrexate?",
+  [["Glucarpidase",
+    "Correct. Glucarpidase directly metabolizes methotrexate. It is expensive and is kept for patients with renal failure or very high methotrexate levels, which describes her exactly, since failing kidneys cannot clear the drug."],
+   ["Leucovorin",
+    "Leucovorin (folinic acid) supplies a reduced folate that bypasses the dihydrofolate reductase block to rescue healthy cells; it does not break down methotrexate. The antidote that directly metabolizes it is glucarpidase.", ADJ],
+   ["Sodium bicarbonate",
+    "Sodium bicarbonate alkalinizes the urine to prevent methotrexate precipitation and enhance elimination, but it does not metabolize the drug, and her kidneys are already failing. Glucarpidase directly metabolizes methotrexate.", ADJ],
+   ["Mesna",
+    "Mesna binds and inactivates acrolein from cyclophosphamide and ifosfamide; it has no action on methotrexate. Glucarpidase directly metabolizes methotrexate, for renal failure or very high levels.", ADJ]], c(34)),
+
+V(T_ANT, IO["moa"], "mechanism", "mechanism",
+  "A 38-year-old man receiving methotrexate is given sodium bicarbonate. How does it protect his kidneys?",
+  [["It keeps methotrexate from precipitating",
+    "Correct. Methotrexate's renal toxicity comes from precipitation of the drug in the renal tubules. Sodium bicarbonate alkalinizes the urine, which prevents that precipitation and enhances methotrexate elimination."],
+   ["It supplies a folate the cells can use",
+    "Supplying a reduced folate that bypasses the dihydrofolate reductase block is leucovorin, which rescues healthy cells. Sodium bicarbonate protects the kidneys by alkalinizing the urine so methotrexate does not precipitate.", ADJ],
+   ["It breaks down methotrexate in the blood",
+    "Directly metabolizing methotrexate is glucarpidase, kept for renal failure or very high levels. Sodium bicarbonate works in the urine: it alkalinizes it so methotrexate does not precipitate in the tubules.", ADJ],
+   ["It binds a toxic metabolite in the bladder",
+    "Binding a toxic metabolite in the bladder is mesna inactivating acrolein from cyclophosphamide. Sodium bicarbonate alkalinizes the urine to prevent methotrexate precipitation in the renal tubules.", ADJ]], c(34)),
+
+V(T_ANT, IO["moa"], "mechanism", "mechanism",
+  "A 12-year-old girl receives leucovorin after high-dose methotrexate. How does leucovorin rescue her healthy cells?",
+  [["It bypasses the enzyme block",
+    "Correct. Methotrexate inhibits dihydrofolate reductase and reduces tetrahydrofolate stores. Leucovorin (folinic acid) is a reduced folate that bypasses the dihydrofolate reductase block, and its dosing and duration are set by methotrexate levels."],
+   ["It restarts dihydrofolate reductase",
+    "Leucovorin does not reactivate the blocked enzyme; it supplies a reduced folate that bypasses the dihydrofolate reductase block altogether, so cells can make thymidylate and purines again.", MECH],
+   ["It directly metabolizes methotrexate",
+    "Directly metabolizing methotrexate is glucarpidase, used in renal failure or very high levels. Leucovorin is a reduced folate that bypasses the dihydrofolate reductase block.", ADJ],
+   ["It alkalinizes the urine",
+    "Alkalinizing the urine is sodium bicarbonate's role, preventing methotrexate precipitation in the tubules. Leucovorin rescue works inside cells: a reduced folate that bypasses the dihydrofolate reductase block.", ADJ]], c(34, 33)),
+
+V(T_ANT, IO["ae"], "interaction", "interaction",
+  "A 66-year-old woman on methotrexate is started on another drug that is highly bound to albumin. What is the concern?",
+  [["It may raise methotrexate toxicity",
+    "Correct. Methotrexate is highly protein bound to albumin, and drugs that displace it may increase its toxicity (myelosuppression, gastrointestinal, hepatic and renal). Adding a highly albumin-bound drug is therefore an interaction to watch."],
+   ["It may lower methotrexate's effect",
+    "The listed concern runs the other way: displacing methotrexate from albumin frees more drug and may INCREASE toxicity, not reduce its effect. Methotrexate is highly protein bound to albumin, so a displacing drug raises the free fraction.", REV],
+   ["It will turn her urine red",
+    "Red discoloration of urine and sweat is an anthracycline effect from the drugs' own color. The concern with an albumin-bound drug is displacement of methotrexate and increased toxicity.", ADJ],
+   ["It will cause hemorrhagic cystitis",
+    "Hemorrhagic cystitis comes from acrolein, the metabolite of cyclophosphamide and ifosfamide. The concern here is that a highly albumin-bound drug may displace methotrexate and increase its toxicity.", ADJ]], c(34)),
+
+# ================================================================== microtubule and topoisomerase drugs (slides 36-43)
+V(T_MIC, IO["ae"], "contraindication", "avoid",
+  "A 7-year-old boy is scheduled to receive vincristine and methotrexate on the same day, one of them intrathecally. Which drug must never be given intrathecally?",
+  [["Vincristine",
+    "Correct. The vinca alkaloids are fatal if given intrathecally. Methotrexate can be given orally, intravenously or intrathecally, so when both are on the same day the vinca alkaloid must never reach the spinal fluid."],
+   ["Methotrexate",
+    "Methotrexate can be given orally, intravenously or intrathecally, so intrathecal methotrexate is an accepted route. The drug that is fatal if given intrathecally is the vinca alkaloid, vincristine.", REV],
+   ["Cytarabine",
+    "Cytarabine is given intravenously or intrathecally, so the intrathecal route is accepted for it. Vincristine, a vinca alkaloid, is fatal if given intrathecally.", ADJ],
+   ["Neither drug",
+    "One of them is deadly by that route: the vinca alkaloids, including vincristine, are fatal if given intrathecally, while methotrexate may be given intrathecally.", RULED]], c(37, 33)),
+
+V(T_MIC, IO["ae"], "adverse effect", "adverse effect",
+  "A 72-year-old man receiving vincristine develops severe constipation and abdominal distension. Which listed toxicity is this?",
+  [["Paralytic ileus from neurotoxicity",
+    "Correct. Vincristine's dose-limiting toxicity is neurotoxicity, including paralytic ileus and constipation. Vinblastine and vinorelbine differ: their dose-limiting toxicity is myelosuppression. Constipation in a patient on vincristine is the tell."],
+   ["Hemorrhagic cystitis",
+    "Hemorrhagic cystitis is a bladder toxicity from acrolein (cyclophosphamide, ifosfamide). Severe constipation with distension on vincristine is paralytic ileus, part of its dose-limiting neurotoxicity.", COMP],
+   ["Diarrhea from low cholinesterase",
+    "Lower cholinesterase activity explains irinotecan's diarrhea, the reverse of his problem. Vincristine causes constipation and paralytic ileus through neurotoxicity.", REV],
+   ["Mucositis",
+    "Mucositis is painful ulceration of the mouth and gut lining that may stop eating and drinking; it is not the listed cause of constipation and distension. Vincristine's neurotoxicity causes paralytic ileus.", COMP]], c(37)),
+
+V(T_MIC, IO["mon"], "drug choice", "next step",
+  "A 50-year-old woman is about to receive her first paclitaxel infusion. Which pretreatment is listed for taxanes to limit side effects such as hypersensitivity?",
+  [["A corticosteroid",
+    "Correct. Both taxanes require pretreatment with corticosteroids to limit side effects; paclitaxel in particular causes hypersensitivity and peripheral neuropathy, and docetaxel fluid retention. The steroid is given before the infusion starts."],
+   ["Mesna",
+    "Mesna protects the bladder from acrolein after cyclophosphamide or ifosfamide. Taxanes are pretreated with corticosteroids to limit side effects such as paclitaxel hypersensitivity.", ADJ],
+   ["Leucovorin",
+    "Leucovorin rescues healthy cells after methotrexate by bypassing the dihydrofolate reductase block. Taxanes are pretreated with corticosteroids. Leucovorin is not a premedication; corticosteroids limit paclitaxel's hypersensitivity.", ADJ],
+   ["Hyaluronidase",
+    "Hyaluronidase is used after extravasation to break down subdermal tissue and aid absorption, not as a premedication. Taxanes are pretreated with corticosteroids.", STAGE]], c(36)),
+
+V(T_MIC, IO["ae"], "contraindication", "avoid",
+  "A 67-year-old woman with heart failure needs a taxane. Which taxane's listed toxicity is the bigger problem for her?",
+  [["Docetaxel, because of fluid retention",
+    "Correct. Docetaxel's listed toxicity is fluid retention, a poor fit for a patient with heart failure, while paclitaxel's are peripheral neuropathy and hypersensitivity. Both cause myelosuppression and both need corticosteroid pretreatment."],
+   ["Paclitaxel, because of fluid retention",
+    "Fluid retention is listed for docetaxel, not paclitaxel; paclitaxel's distinct toxicities are peripheral neuropathy and hypersensitivity. In heart failure, docetaxel's fluid retention is the concern.", ADJ],
+   ["Paclitaxel, because of cardiomyopathy",
+    "Cardiomyopathy is an anthracycline toxicity, not a taxane one. Between the taxanes, docetaxel's fluid retention is what matters in heart failure. Taxanes list fluid retention (docetaxel) and neuropathy (paclitaxel), not cardiomyopathy.", ADJ],
+   ["Docetaxel, because of neuropathy",
+    "Peripheral neuropathy is paclitaxel's listed toxicity. Docetaxel's distinct toxicity is fluid retention, which is why it is the bigger problem in heart failure.", ADJ]], c(36)),
+
+V(T_MIC, IO["ae"], "adverse effect", "adverse effect",
+  "A 59-year-old woman on paclitaxel reports numbness and tingling in her hands and feet. Which listed toxicity is this?",
+  [["Peripheral neuropathy",
+    "Correct. Paclitaxel's listed neurotoxicity is peripheral neuropathy, with hypersensitivity as its other distinct toxicity. Numbness and tingling in the hands and feet on paclitaxel fit that. Both taxanes also cause myelosuppression."],
+   ["Cerebellar syndrome",
+    "Cerebellar syndrome (dysarthria, nystagmus, ataxia) is a pyrimidine analog toxicity seen with large cytarabine doses. Numbness and tingling in the hands and feet on paclitaxel is peripheral neuropathy.", COMP],
+   ["Fluid retention",
+    "Fluid retention is docetaxel's listed toxicity and causes swelling, not numbness. Paclitaxel's neurotoxicity is peripheral neuropathy. Paclitaxel's distinct toxicities are neuropathy and hypersensitivity.", ADJ],
+   ["Hand-foot syndrome",
+    "Hand-foot syndrome is listed within vincristine's dose-limiting neurotoxicity, beside paralytic ileus and constipation, not with paclitaxel. Numbness and tingling on paclitaxel are its listed peripheral neuropathy.", COMP]], c(36, 37)),
+
+V(T_MIC, IO["mon"], "monitoring", "monitoring",
+  "A 45-year-old woman will start doxorubicin. Which test should be done before the first dose?",
+  [["A baseline echocardiogram",
+    "Correct. Anthracyclines cause cardiomyopathy and heart failure because the myocardium has limited ability to detoxify free radicals, so a baseline echo should be performed and there is a lifetime maximum dose a patient can receive."],
+   ["A baseline hearing test",
+    "Hearing tests fit the platinum analogs, which cause ototoxicity. Doxorubicin's unique organ toxicity is cardiomyopathy, so a baseline echocardiogram comes first.", ADJ],
+   ["Genetic testing of enzyme expression",
+    "Pharmacogenetic enzyme testing belongs to mercaptopurine, whose toxicity worsens with some enzyme changes. Doxorubicin needs a baseline echocardiogram because of cardiomyopathy.", ADJ],
+   ["Urine checks for blood",
+    "Checking the urine for blood fits cyclophosphamide's hemorrhagic cystitis. Doxorubicin's red urine is harmless discoloration; its danger is cardiomyopathy, so a baseline echocardiogram is done.", ADJ]], c(42)),
+
+V(T_MIC, IO["edu"], "education", "education",
+  "A 34-year-old man calls the day after his first doxorubicin dose because his urine is red. What should he be told?",
+  [["It is an expected drug effect",
+    "Correct. Anthracyclines are red drugs and cause red discoloration of urine, sweat and other excretions. Warning patients in advance prevents alarm, while the effects that do need reporting are those of cardiomyopathy and heart failure."],
+   ["It is bleeding and he needs mesna",
+    "Bladder bleeding prevented by mesna is cyclophosphamide's hemorrhagic cystitis from acrolein. Red urine after doxorubicin is the drug's own color, an expected discoloration of urine and sweat.", COMP],
+   ["It means a kidney injury from crystals",
+    "Crystal kidney injury belongs to methotrexate precipitating in the renal tubules. Doxorubicin turns urine and sweat red because the drug itself is red. Red urine is not a sign of kidney injury with doxorubicin.", COMP],
+   ["It means the drug has stopped working",
+    "Discoloration says nothing about whether the drug is working; anthracyclines are red and color the urine and sweat. It is an expected effect to warn about in advance.", LAY]], c(42, 41)),
+
+V(T_MIC, IO["moa"], "mechanism", "mechanism",
+  "A 52-year-old woman receiving doxorubicin is also given dexrazoxane. How does dexrazoxane protect her?",
+  [["It chelates iron to prevent free radicals",
+    "Correct. Dexrazoxane chelates iron to prevent free radical generation and is cardioprotective. Anthracyclines generate free radicals that the myocardium cannot detoxify well, which causes their cardiomyopathy and heart failure."],
+   ["It binds acrolein in the bladder",
+    "Binding acrolein is mesna's job with cyclophosphamide and ifosfamide. Dexrazoxane protects the heart from doxorubicin by chelating iron so free radicals are not generated.", ADJ],
+   ["It bypasses a blocked folate enzyme",
+    "Bypassing the dihydrofolate reductase block is leucovorin after methotrexate. Dexrazoxane chelates iron to prevent anthracycline free radicals in the heart. Leucovorin has no action in the heart.", ADJ],
+   ["It speeds doxorubicin's metabolism",
+    "Speeding a drug's breakdown describes glucarpidase with methotrexate. Dexrazoxane does not clear doxorubicin; it chelates iron to stop free radical generation in the heart.", MECH]], c(42)),
+
+V(T_MIC, IO["mon"], "monitoring", "monitoring",
+  "A 63-year-old man already received a large total amount of an anthracycline years ago and now needs more chemotherapy. Why does that history limit his options?",
+  [["Anthracyclines carry a lifetime maximum dose",
+    "Correct. Anthracyclines cause cardiomyopathy and heart failure, and there is a lifetime maximum dose a patient can receive. A large prior total counts against that limit, so another course of an anthracycline may not be possible."],
+   ["Anthracyclines lose effect after one course",
+    "The limit is not about lost effect; it is about the heart. Anthracyclines carry a lifetime maximum dose because of cardiomyopathy and heart failure. A large prior total counts against that limit.", MECH],
+   ["Prior doses permanently color the skin",
+    "The red discoloration of urine and sweat is temporary and harmless. What limits repeat anthracycline therapy is the lifetime maximum dose set by cardiomyopathy.", LAY],
+   ["Prior doses cause lasting hearing loss",
+    "Lasting hearing damage is the platinum analog toxicity (ototoxicity). Anthracycline history matters because of the lifetime maximum dose set by cardiomyopathy. Anthracyclines do not list ototoxicity.", ADJ]], c(42)),
+
+V(T_MIC, IO["moa"], "mechanism", "mechanism",
+  "A 64-year-old man on irinotecan develops marked diarrhea. Which listed effect of irinotecan explains it?",
+  [["Decreased cholinesterase activity",
+    "Correct. Irinotecan, a camptothecin that inhibits topoisomerase I, lists decreased cholinesterase activity, and diarrhea is much worse with irinotecan than topotecan. Less breakdown of acetylcholine drives the gut, causing the diarrhea."],
+   ["Increased cholinesterase activity",
+    "The listed change is the reverse: irinotecan DECREASES cholinesterase activity, which is behind its diarrhea. Less breakdown of acetylcholine drives the gut, and diarrhea is much worse with irinotecan than topotecan.", REV],
+   ["Neurotoxic paralytic ileus",
+    "Paralytic ileus from neurotoxicity is vincristine's problem and causes constipation, the opposite of his diarrhea. Irinotecan's diarrhea comes from decreased cholinesterase activity.", REV],
+   ["Acrolein irritation of the gut",
+    "Acrolein is the cyclophosphamide and ifosfamide metabolite that injures the bladder. Irinotecan's diarrhea is explained by decreased cholinesterase activity. Irinotecan forms no acrolein.", ADJ]], c(43)),
+
+V(T_SUP, IO["mon"], "drug choice", "next step",
+  "A 48-year-old woman's doxorubicin infusion leaks into the tissue around a peripheral vein. Which drug can be injected to break down subdermal tissue and aid absorption?",
+  [["Hyaluronidase",
+    "Correct. Extravasation of anthracyclines, vinca alkaloids and taxanes causes severe tissue damage. Most can be managed with cold or hot compresses depending on the drug, and hyaluronidase can break down subdermal tissue to aid absorption."],
+   ["Mesna",
+    "Mesna binds and inactivates acrolein to protect the bladder from cyclophosphamide and ifosfamide; it has no role at an infusion site. Hyaluronidase is the drug named for extravasation.", ADJ],
+   ["Leucovorin",
+    "Leucovorin rescues healthy cells after methotrexate by supplying a reduced folate. For extravasation the named drug is hyaluronidase, which breaks down subdermal tissue to aid absorption.", ADJ],
+   ["Glucarpidase",
+    "Glucarpidase directly metabolizes methotrexate in renal failure or very high levels. Extravasation is managed with compresses and hyaluronidase. It has no use at an infusion site.", ADJ]], c(84)),
+
+# ================================================================== alkylating agents (slides 44-49)
+V(T_ALK, IO["mon"], "drug choice", "drug choice",
+  "A 41-year-old woman is about to receive cyclophosphamide. Which drug is given with vigorous hydration to protect her bladder?",
+  [["Mesna",
+    "Correct. Cyclophosphamide forms the toxic metabolite acrolein, which causes hemorrhagic cystitis. Mesna binds to and inactivates acrolein and should be administered with vigorous hydration. Bloody urine is the tell to prevent."],
+   ["Dexrazoxane",
+    "Dexrazoxane protects the heart from doxorubicin by chelating iron. Cyclophosphamide's danger is acrolein in the bladder, and mesna with vigorous hydration protects against it.", ADJ],
+   ["Sodium bicarbonate",
+    "Sodium bicarbonate alkalinizes the urine to keep methotrexate from precipitating in the renal tubules. For cyclophosphamide, mesna inactivates acrolein to prevent hemorrhagic cystitis.", ADJ],
+   ["Leucovorin",
+    "Leucovorin is the methotrexate rescue, a reduced folate that bypasses the dihydrofolate reductase block. Mesna is the bladder protector with cyclophosphamide. Leucovorin does not touch acrolein.", ADJ]], c(45)),
+
+V(T_ALK, IO["ae"], "adverse effect", "adverse effect",
+  "A 36-year-old man becomes confused and drowsy during a course of ifosfamide. Which listed toxicity is this?",
+  [["Encephalopathy",
+    "Correct. Ifosfamide and cyclophosphamide cause central nervous system toxicity, and encephalopathy is listed as more common with ifosfamide. Confusion and drowsiness during ifosfamide fit that toxicity."],
+   ["Cerebellar syndrome",
+    "Cerebellar syndrome (dysarthria, nystagmus, ataxia) belongs to the pyrimidine analogs such as high-dose cytarabine. Confusion and drowsiness on ifosfamide are its encephalopathy.", COMP],
+   ["Hemorrhagic cystitis",
+    "Hemorrhagic cystitis is ifosfamide's bladder toxicity from acrolein and causes bloody urine, not confusion. His mental change is the encephalopathy listed as more common with ifosfamide.", COMP],
+   ["Capillary leak syndrome",
+    "Capillary leak syndrome with central nervous system edema belongs to aldesleukin. On ifosfamide, confusion and drowsiness are its listed encephalopathy. Capillary leak is not listed for ifosfamide; its central nervous system toxicity is encephalopathy, more common than with cyclophosphamide.", COMP]], c(45)),
+
+V(T_ALK, IO["mon"], "monitoring", "monitoring",
+  "A 46-year-old man received lomustine 10 days ago, and his blood counts are still normal. What should the team expect?",
+  [["Counts may still fall weeks later",
+    "Correct. Nitrosourea myelosuppression is possibly fatal, and the nadir may be delayed 4 to 6 weeks and can last up to 2 weeks. Normal counts at day 10 do not mean the danger has passed, so monitoring continues."],
+   ["The risk of a low count has passed",
+    "With lomustine the lowest counts may be delayed 4 to 6 weeks, so normal counts at day 10 are expected and do not rule out a later, possibly fatal nadir. Monitoring must continue.", STAGE],
+   ["Counts will not fall for months",
+    "Months-later anemia follows chemotherapy because red cells live about 120 days, but the nitrosourea nadir comes in weeks: it may be delayed 4 to 6 weeks. Day 10 is too early to judge.", STAGE],
+   ["Lomustine does not lower counts",
+    "Lomustine's listed toxicity IS myelosuppression, possibly fatal, with a nadir that may be delayed 4 to 6 weeks. Normal counts at day 10 therefore prove nothing, and monitoring continues through the delayed nadir.", REV]], c(46)),
+
+V(T_ALK, IO["mon"], "drug choice", "next step",
+  "A 53-year-old woman on cisplatin has a rising serum creatinine. Which intervention is listed for platinum nephrotoxicity?",
+  [["Vigorous hydration",
+    "Correct. Nephrotoxicity from the platinum analogs is managed with vigorous hydration, and renal function is monitored during chemotherapy. Her rising creatinine is that toxicity. Creatinine rising on a platinum drug is the tell."],
+   ["Mesna",
+    "Mesna protects the bladder from acrolein after cyclophosphamide or ifosfamide; it is not listed for platinum kidney injury. Cisplatin nephrotoxicity is managed with vigorous hydration.", ADJ],
+   ["Glucarpidase",
+    "Glucarpidase directly metabolizes methotrexate and has no action on platinum drugs. Cisplatin nephrotoxicity is managed with vigorous hydration. It is kept for methotrexate in renal failure or very high levels.", ADJ],
+   ["Dexrazoxane",
+    "Dexrazoxane chelates iron to protect the heart from anthracyclines. Cisplatin's kidney toxicity is managed with vigorous hydration. It has no listed role in kidney protection, and hydration with renal monitoring is the platinum plan.", ADJ]], c(47, 79)),
+
+V(T_ALK, IO["ae"], "adverse effect", "adverse effect",
+  "A 60-year-old man notices ringing in his ears and trouble hearing during his chemotherapy course. Which drug is the most likely cause?",
+  [["Cisplatin",
+    "Correct. Ototoxicity is a listed toxicity of the platinum analogs (cisplatin, carboplatin, oxaliplatin), along with nephrotoxicity, peripheral neuropathy, hypersensitivity and severe nausea and vomiting."],
+   ["Cyclophosphamide",
+    "Cyclophosphamide's organ toxicity is hemorrhagic cystitis from acrolein, with renal toxicity and alopecia; hearing loss is not listed. Ototoxicity belongs to the platinum analogs such as cisplatin.", ADJ],
+   ["Doxorubicin",
+    "Doxorubicin's unique toxicity is cardiomyopathy, with red urine and vesicant injury. Hearing loss points to a platinum analog such as cisplatin. It does not list ototoxicity.", ADJ],
+   ["Vincristine",
+    "Vincristine's dose-limiting toxicity is neurotoxicity with paralytic ileus, not hearing loss. Ototoxicity is listed for the platinum analogs such as cisplatin. Ileus and constipation are its tell.", ADJ]], c(47)),
+
+V(T_ALK, IO["ae"], "adverse effect", "adverse effect",
+  "A 30-year-old man receiving busulfan has a generalized seizure. Which other toxicity is listed for this drug?",
+  [["Pulmonary fibrosis",
+    "Correct. Busulfan, which acts similarly to the nitrogen mustards, lists myelosuppression, gastrointestinal effects, pulmonary fibrosis, seizures and hepatotoxicity. Seizures and pulmonary fibrosis are both listed busulfan toxicities."],
+   ["Ototoxicity",
+    "Ototoxicity is listed for the platinum analogs. Busulfan's toxicities are seizures, pulmonary fibrosis, hepatotoxicity, gastrointestinal effects and myelosuppression.", ADJ],
+   ["Hemorrhagic cystitis",
+    "Hemorrhagic cystitis comes from acrolein, formed by cyclophosphamide and ifosfamide. Busulfan lists pulmonary fibrosis alongside its seizures. Busulfan forms no acrolein, so mesna has no role.", ADJ],
+   ["Cardiomyopathy",
+    "Cardiomyopathy is the anthracycline toxicity. Busulfan lists pulmonary fibrosis, seizures and hepatotoxicity. Seizures and pulmonary fibrosis are both listed busulfan toxicities, while the heart is not on its list.", ADJ]], c(49)),
+
+V(T_ALK, IO["edu"], "education", "education",
+  "A 27-year-old woman will receive an alkylating agent. Which property of the class makes pregnancy counseling essential?",
+  [["It is teratogenic",
+    "Correct. Alkylating agents are listed as cytotoxic, mutagenic, teratogenic, carcinogenic and myelosuppressive. Being teratogenic, harmful to a developing fetus, is the reason to counsel about pregnancy."],
+   ["It is cardioprotective",
+    "Cardioprotection describes dexrazoxane with anthracyclines. Alkylating agents are teratogenic, which is why pregnancy counseling matters. They are cytotoxic, mutagenic, teratogenic, carcinogenic and myelosuppressive.", MECH],
+   ["It is cell-cycle specific",
+    "Alkylating agents are cell-cycle non-specific, and phase specificity is not the reason for pregnancy counseling. They are teratogenic. Their listed properties include being mutagenic and carcinogenic as well.", REV],
+   ["It colors body fluids red",
+    "Red discoloration of urine and sweat is the anthracycline effect. Alkylating agents call for pregnancy counseling because they are teratogenic. Color change is harmless; fetal harm is not.", ADJ]], c(44)),
+
+# ================================================================== hormonal therapy (slides 51-61)
+V(T_HOR, IO["ae"], "adverse effect", "adverse effect",
+  "A 62-year-old postmenopausal woman taking tamoxifen reports new vaginal bleeding. Which risk of tamoxifen does this raise?",
+  [["Endometrial cancer",
+    "Correct. Tamoxifen is an antagonist on breast tissue but an agonist in the endometrium, bone and liver, and it is linked to endometrial cancer. New bleeding in a postmenopausal woman on tamoxifen raises that concern."],
+   ["Hemorrhagic cystitis",
+    "Hemorrhagic cystitis is a bladder injury from acrolein after cyclophosphamide or ifosfamide, which she is not taking. Tamoxifen's agonism in the endometrium links it to endometrial cancer.", COMP],
+   ["Breast cancer recurrence in bone",
+    "Tamoxifen's action in bone is listed as a positive estrogenic effect, not a source of bleeding. The tamoxifen risk raised by postmenopausal bleeding is endometrial cancer.", COMP],
+   ["A pulmonary embolism",
+    "Pulmonary embolism is a listed tamoxifen risk, but it presents with breathing and chest symptoms, not vaginal bleeding. Bleeding points to its other risk, endometrial cancer.", COMP]], c(55, 54)),
+
+V(T_HOR, IO["ae"], "adverse effect", "adverse effect",
+  "A 57-year-old woman on tamoxifen develops a swollen, painful calf. Which listed tamoxifen toxicity fits?",
+  [["Deep vein thrombosis",
+    "Correct. Tamoxifen's listed toxicities include deep vein thrombosis and pulmonary embolism, along with hot flashes, nausea, vomiting and myelosuppression. A swollen, painful calf fits a deep vein thrombosis."],
+   ["Extravasation injury",
+    "Extravasation is tissue damage from a leaking vesicant infusion (anthracyclines, vinca alkaloids, taxanes). Tamoxifen is not that kind of infusion; her calf points to its listed deep vein thrombosis.", COMP],
+   ["Fluid retention",
+    "Fluid retention is docetaxel's listed toxicity and is generalized, not one painful calf. On tamoxifen this fits a deep vein thrombosis. One swollen, painful calf points to a clot.", COMP],
+   ["Peripheral neuropathy",
+    "Peripheral neuropathy (paclitaxel, platinum analogs) causes numbness and tingling, not a swollen calf. Tamoxifen lists deep vein thrombosis. Tamoxifen also lists pulmonary embolism, the danger if a calf clot travels.", COMP]], c(55)),
+
+V(T_HOR, IO["chemo"], "drug choice", "drug choice",
+  "A 68-year-old woman with osteoporosis and an intact uterus wants a selective estrogen receptor modulator that does not stimulate the uterus. Which drug fits?",
+  [["Raloxifene",
+    "Correct. Raloxifene is a selective estrogen receptor modulator with estrogen effects in bone and the cardiovascular system and antagonist effects in breast and uterine tissue; it is used mainly in osteoporosis. Tamoxifen, by contrast, is an agonist in the endometrium."],
+   ["Tamoxifen",
+    "Tamoxifen is an agonist in the endometrium and is linked to endometrial cancer, which is what she wants to avoid. Raloxifene is an antagonist in uterine tissue and is used mainly in osteoporosis.", RULED],
+   ["Fulvestrant",
+    "Fulvestrant is a pure anti-estrogen (a receptor down regulator) for hormone-sensitive metastatic breast cancer, with no estrogen effect in bone to treat osteoporosis. Raloxifene fits her.", MECH],
+   ["Exemestane",
+    "Exemestane is an aromatase inhibitor that lowers estrogen by about 90 percent and lists more bone fractures, the wrong direction for osteoporosis. Raloxifene builds on estrogen effects in bone.", REV]], c(56, 54)),
+
+V(T_HOR, IO["edu"], "education", "education",
+  "A 63-year-old woman is switched to exemestane because her cancer is no longer sensitive to tamoxifen. Which adverse effects are more common with exemestane and worth counseling about?",
+  [["Visual changes and fractures",
+    "Correct. Exemestane, an irreversible aromatase inhibitor used in women no longer sensitive to tamoxifen, lists nausea, hot flashes, edema and fatigue, with less frequent gynecological symptoms and more common visual disturbances and bone fractures."],
+   ["Endometrial cancer and clots",
+    "Endometrial cancer and deep vein thrombosis are tamoxifen's risks, from its estrogen agonism. Exemestane lowers estrogen, and its more common effects are visual disturbances and bone fractures.", ADJ],
+   ["More gynecological symptoms",
+    "Gynecological symptoms are listed as LESS frequent with exemestane. Its more common effects are visual disturbances and bone fractures. Lower estrogen is the reason for the fracture risk.", REV],
+   ["Gynecomastia and impotence",
+    "Gynecomastia and impotence follow testosterone suppression with leuprolide and goserelin. Exemestane's more common effects are visual disturbances and bone fractures.", ADJ]], c(59)),
+
+V(T_HOR, IO["edu"], "education", "education",
+  "A 70-year-old man is starting leuprolide. Which adverse effects should he be warned about?",
+  [["Impotence and hot flashes",
+    "Correct. Leuprolide and goserelin occupy the pituitary receptor continuously, desensitize it and cut the hormones that drive testosterone release. Their listed adverse effects are impotence, hot flashes, gynecomastia, nausea and vomiting."],
+   ["Endometrial cancer and clots",
+    "Endometrial cancer and clots are tamoxifen's risks in women. Leuprolide lowers testosterone and lists impotence, hot flashes and gynecomastia. Leuprolide works on the pituitary, not the estrogen receptor.", ADJ],
+   ["Capillary leak and hypotension",
+    "Capillary leak with hypotension is aldesleukin's signature. Leuprolide lists impotence, hot flashes, gynecomastia, nausea and vomiting. Leuprolide's effects all follow from lowered testosterone.", ADJ],
+   ["Hearing loss and kidney injury",
+    "Hearing loss and nephrotoxicity are platinum analog toxicities. Leuprolide lists impotence, hot flashes and gynecomastia. Leuprolide's effects all follow from lowered testosterone, not organ injury.", ADJ]], c(61)),
+
+V(T_HOR, IO["chemo"], "drug choice", "drug choice",
+  "A 74-year-old man on leuprolide for prostate cancer needs a drug that blocks testosterone at the cancer cell's receptor. Which drug fits?",
+  [["Bicalutamide",
+    "Correct. Flutamide, nilutamide and bicalutamide are synthetic anti-androgens that bind the androgen receptor to block testosterone stimulation of cancer cells, and they are usually given with leuprolide or goserelin. Gynecomastia and gastrointestinal distress are expected."],
+   ["Goserelin",
+    "Goserelin is another gonadotropin-releasing hormone analog like leuprolide; it lowers testosterone release from above rather than blocking the receptor on the cancer cell. Bicalutamide blocks the androgen receptor.", ADJ],
+   ["Anastrozole",
+    "Anastrozole competitively inhibits aromatase to lower estrogen in postmenopausal breast cancer. Blocking testosterone at the androgen receptor is bicalutamide. It works on estrogen, not testosterone.", MECH],
+   ["Tamoxifen",
+    "Tamoxifen is a selective estrogen receptor modulator acting at the estrogen receptor. The anti-androgen given with leuprolide is bicalutamide. It does not block testosterone; bicalutamide binds the androgen receptor on cancer cells.", MECH]], c(60)),
+
+# ================================================================== targeted therapy and immunotherapy (slides 66-78)
+V(T_BIO, IO["mab"], "adverse effect", "adverse effect",
+  "A 56-year-old man develops fever, chills and hives during his first rituximab infusion. Which listed toxicity is this?",
+  [["An infusion-related reaction",
+    "Correct. Rituximab's listed toxicities are an infusion-related flu-like syndrome, nausea and vomiting, urticaria, bronchospasm and mild myelosuppression. Fever, chills and hives during the infusion fit that reaction."],
+   ["Capillary leak syndrome",
+    "Capillary leak syndrome with hypotension is aldesleukin's signature, not rituximab's. Fever, chills and hives during rituximab are its infusion-related reaction.", COMP],
+   ["An opportunistic infection",
+    "Opportunistic infections from decreased T cells are listed for alemtuzumab and develop over time, not during a first infusion. These symptoms are rituximab's infusion-related reaction.", STAGE],
+   ["Tumor lysis from complement",
+    "Complement-mediated lysis is how rituximab kills CD20-bearing cells, not a named toxicity. Fever, chills and hives during the infusion are its infusion-related flu-like syndrome with urticaria.", MECH]], c(69)),
+
+V(T_BIO, IO["mab"], "adverse effect", "adverse effect",
+  "A 69-year-old woman treated with alemtuzumab develops an opportunistic infection. Which effect of the drug explains her risk?",
+  [["Decreased T cells",
+    "Correct. Alemtuzumab binds CD52 on T and B cells and induces cellular cytotoxicity, and its listed toxicities are infusion reaction, decreased T cells and opportunistic infections. Loss of T cells removes a key defense."],
+   ["Blocked angiogenesis",
+    "Blocking angiogenesis is bevacizumab, with hypertension, proteinuria and heart failure. Alemtuzumab raises infection risk by decreasing T cells. Bevacizumab does not list opportunistic infections.", MECH],
+   ["Capillary leak",
+    "Capillary leak is aldesleukin's toxicity and causes hypotension and edema, not infection. Alemtuzumab decreases T cells, leading to opportunistic infections. Infection is the tell for T cell loss.", ADJ],
+   ["Edema from kinase inhibition",
+    "Edema with nausea and vomiting is imatinib's listed profile. Alemtuzumab's infection risk comes from decreased T cells. Imatinib is a small molecule, not an antibody to CD52 on T and B cells.", ADJ]], c(70)),
+
+V(T_BIO, IO["mon"], "monitoring", "monitoring",
+  "A 58-year-old man receiving bevacizumab has rising blood pressure readings. Which test follows this drug's other listed toxicity, the one that affects the urine?",
+  [["Urine protein",
+    "Correct. Bevacizumab, the antibody to vascular endothelial growth factor that blocks angiogenesis, lists severe hypertension, proteinuria and congestive heart failure. With his blood pressure rising, checking urine protein follows the next listed toxicity."],
+   ["A hearing test",
+    "Hearing tests fit the platinum analogs' ototoxicity. Bevacizumab's toxicities are hypertension, proteinuria and heart failure, so urine protein is checked. Hearing is not on bevacizumab's list.", ADJ],
+   ["Urine for blood",
+    "Blood in the urine is cyclophosphamide's hemorrhagic cystitis. Bevacizumab lists proteinuria, so urine protein is the test. The listed urinary toxicity of bevacizumab is proteinuria, so urine protein is the matching test.", ADJ],
+   ["A methotrexate level",
+    "Methotrexate levels guide leucovorin rescue and glucarpidase use. Bevacizumab's listed toxicities call for urine protein alongside blood pressure. He is not on methotrexate.", ADJ]], c(71, 79)),
+
+V(T_BIO, IO["imm"], "adverse effect", "adverse effect",
+  "A 47-year-old man on interferon alfa becomes withdrawn and depressed, and his family notes irritability and aggression. What best explains this?",
+  [["A neuropsychiatric effect",
+    "Correct. Interferon alfa's listed adverse effects include dizziness, confusion, depression, aggressive behavior, decreased mental status, visual problems and coma, beside flu-like symptoms that diminish with time. His change fits that profile."],
+   ["Its flu-like symptoms",
+    "Interferon's flu-like symptoms (fever, chills, myalgia, headache) diminish with time on daily dosing and do not explain depression and aggression. Those are its listed neuropsychiatric effects.", ADJ],
+   ["Cerebellar syndrome",
+    "Cerebellar syndrome (dysarthria, nystagmus, ataxia) is a pyrimidine analog toxicity. Depression and aggression on interferon alfa are its listed neuropsychiatric effects.", COMP],
+   ["Low testosterone",
+    "Testosterone suppression comes from leuprolide and goserelin, not interferon. Depression and aggressive behavior are listed adverse effects of interferon alfa. Mood change on interferon is the tell.", COMP]], c(75)),
+
+V(T_BIO, IO["imm"], "adverse effect", "diagnosis",
+  "A 52-year-old man receiving aldesleukin develops low blood pressure needing pressors, swelling and fluid in his lungs. Which listed toxicity explains this?",
+  [["Capillary leak syndrome",
+    "Correct. Aldesleukin (interleukin-2) lists capillary leak syndrome with hypotension, often needing pressor therapy, along with arrhythmias, pulmonary edema, central nervous system edema, hepatotoxicity and myelosuppression."],
+   ["Anaphylaxis to a platinum drug",
+    "Platinum analogs carry a hypersensitivity and anaphylaxis risk, but he is receiving aldesleukin. Hypotension needing pressors with edema and pulmonary fluid is its capillary leak syndrome.", COMP],
+   ["Fluid retention from docetaxel",
+    "Docetaxel causes fluid retention, but he is not on a taxane, and fluid retention is not listed with pressor-dependent hypotension. Aldesleukin's capillary leak syndrome does.", COMP],
+   ["An infusion reaction to rituximab",
+    "Rituximab's infusion reaction is a flu-like syndrome with urticaria and bronchospasm. On aldesleukin, hypotension with edema and pulmonary fluid is capillary leak syndrome.", COMP]], c(77)),
+
+V(T_BIO, IO["imm"], "contraindication", "avoid",
+  "A 49-year-old man with a seizure disorder and heart disease is being considered for aldesleukin. What applies?",
+  [["Use it only with extreme caution",
+    "Correct. Aldesleukin should be used with extreme caution in patients with cardiac, pulmonary, renal or hepatic disease or seizure disorders; its capillary leak, arrhythmias, pulmonary edema and central nervous system edema with seizures explain why."],
+   ["No special caution is listed",
+    "Both of his conditions are named cautions: aldesleukin is used with extreme caution in cardiac, pulmonary, renal or hepatic disease or seizure disorders. Its capillary leak, arrhythmias and edema explain why.", RULED],
+   ["Give mesna to prevent seizures",
+    "Mesna binds acrolein to protect the bladder from cyclophosphamide and ifosfamide; it does not prevent seizures. Aldesleukin needs extreme caution in seizure disorders and heart disease.", ADJ],
+   ["Give it with dexrazoxane to protect the heart",
+    "Dexrazoxane protects the heart from anthracycline free radicals; it is not paired with aldesleukin. His heart disease and seizure disorder call for extreme caution with aldesleukin.", ADJ]], c(78)),
+
+V(T_BIO, IO["smi"], "adverse effect", "adverse effect",
+  "A 63-year-old woman starting gefitinib asks which side effects are common. Which set is listed?",
+  [["Diarrhea, rash and dry skin",
+    "Correct. Gefitinib, the epidermal growth factor receptor tyrosine kinase inhibitor, lists diarrhea, rash, nausea, vomiting and dry skin. Imatinib, the myeloid tyrosine kinase inhibitor, lists edema instead of the skin effects."],
+   ["Edema with nausea",
+    "Edema with nausea and vomiting is imatinib's listed profile. Gefitinib lists diarrhea, rash and dry skin with nausea and vomiting. Gefitinib's tell is the skin.", ADJ],
+   ["Hypertension and proteinuria",
+    "Hypertension and proteinuria are bevacizumab's listed toxicities. Gefitinib lists diarrhea, rash and dry skin. Gefitinib is an oral tyrosine kinase inhibitor with a skin and gut profile, not a blood pressure one.", ADJ],
+   ["Hot flashes and impotence",
+    "Hot flashes and impotence come from testosterone suppression with leuprolide and goserelin. Gefitinib lists diarrhea, rash and dry skin. Gefitinib does not act on hormones.", ADJ]], c(66)),
+
+# ================================================================== monitoring and supportive care (slides 79-84)
+V(T_SUP, IO["mon"], "monitoring", "monitoring",
+  "A 39-year-old woman is due for her next chemotherapy cycle on a count-dependent regimen. Which counts are checked before it starts?",
+  [["Platelets and neutrophils",
+    "Correct. Many regimens are count dependent because the blood system needs varying time to recover, so platelets and the absolute neutrophil count are monitored, along with organ function (renal function, urinalysis, hepatic function)."],
+   ["Hemoglobin alone",
+    "Anemia develops months after chemotherapy because red cells live about 120 days, so hemoglobin alone is not the listed count. Platelets and the absolute neutrophil count are monitored.", STAGE],
+   ["Tumor markers alone",
+    "Count-dependent regimens depend on marrow recovery, not tumor markers. Platelets and the absolute neutrophil count are checked before the next cycle. Organ function is checked as well.", ADJ],
+   ["Testosterone and estrogen levels",
+    "Sex hormone levels matter for hormonal therapy, not for timing a cycle of cytotoxic chemotherapy. Platelets and the absolute neutrophil count are the counts checked.", ADJ]], c(79)),
+
+V(T_SUP, IO["ae"], "physiology", "mechanism",
+  "A 44-year-old man is two weeks into chemotherapy. Why do his white blood cells fall before his platelets?",
+  [["White cells have a shorter life span",
+    "Correct. Myelosuppression takes time to develop, and white blood cells deplete faster than platelets because of their life span: about 6 to 12 hours against 5 to 10 days. Anemia comes later still, months after chemotherapy, because red cells live about 120 days."],
+   ["Platelets have a shorter life span",
+    "The life spans run the other way: white cells last about 6 to 12 hours and platelets 5 to 10 days, which is why white cells fall first. Anemia comes last, months later, because red cells live about 120 days.", REV],
+   ["Chemotherapy spares the megakaryocytes",
+    "Chemotherapy is not selective and suppresses the marrow broadly. White cells fall first simply because their life span is shorter than that of platelets. Suppression is broad; timing follows life span.", MECH],
+   ["Platelets are stored in the spleen",
+    "Storage is not the reason given. White cells fall before platelets because they live about 6 to 12 hours against 5 to 10 days for platelets. Anemia comes later still because red cells live about 120 days.", ADJ]], c(81)),
+
+V(T_SUP, IO["edu"], "contraindication", "avoid",
+  "A 15-year-old boy receiving chemotherapy is neutropenic and has a fever. Which route or procedure should be avoided?",
+  [["Rectal temperatures",
+    "Correct. Rectal administration is avoided in neutropenic patients because of the increased risk of infection, and a rectal temperature is a rectal route. His temperature should be taken another way; fresh flowers and unpeeled fruit are avoided too."],
+   ["Oral temperatures",
+    "An oral temperature is not the concern. Rectal administration is avoided in neutropenic patients, and a rectal temperature also enters the rectum, so by the same reasoning (standard practice) it is avoided.", ADJ],
+   ["Intravenous antibiotics",
+    "Treating infection is part of supportive care; nothing listed forbids it. What is avoided in neutropenic patients is rectal administration. Neutropenic patients are at increased infection risk.", REV],
+   ["Drinking extra fluids",
+    "Fluids are not restricted in neutropenia. The listed precaution is to avoid rectal administration, and a rectal temperature also enters the rectum, so it is avoided by the same reasoning (standard practice) given the increased risk of infection.", ADJ]], c(81)),
+
+V(T_SUP, IO["edu"], "education", "education",
+  "A 61-year-old woman with chemotherapy-induced neutropenia asks how to lower her infection risk at home. Which advice is listed?",
+  [["Avoid fresh flowers and unpeeled fruit",
+    "Correct. Neutropenic patients are at increased risk of infection, and listed precautions include avoiding fresh flowers and fruits that do not need to be peeled, and avoiding rectal administration. Counts recover with time, replacement or colony stimulating factors."],
+   ["Eat more raw fruit with the skin on",
+    "Fruits that do not need to be peeled are on the list to AVOID in neutropenia, because their surfaces can carry organisms. Counts recover with time, replacement or colony stimulating factors.", REV],
+   ["Use rectal suppositories for fever",
+    "Rectal administration is specifically avoided in neutropenic patients because of the increased risk of infection, so suppositories are not the way to treat her fever. Fresh flowers and unpeeled fruit are avoided too.", REV],
+   ["No special precautions are needed",
+    "Neutropenia raises infection risk, and specific precautions are listed: avoid fresh flowers, unpeeled fruits and rectal administration. Counts recover with time, replacement or colony stimulating factors.", RULED]], c(81)),
+
+V(T_SUP, IO["mon"], "drug choice", "next step",
+  "A 28-year-old man has painful mouth sores after chemotherapy and is barely eating. Which care is listed for this mucositis?",
+  [["Salt and chlorhexidine rinses",
+    "Correct. Mucositis is very painful, may prevent eating and drinking and can become infected. Good oral hygiene is needed, with salt rinses and chlorhexidine as listed measures. Salt rinses and chlorhexidine are the named measures."],
+   ["Hyaluronidase injections in the gums",
+    "Hyaluronidase breaks down subdermal tissue after extravasation of a vesicant; it does not treat mouth sores. Mucositis is managed with oral hygiene, salt rinses and chlorhexidine.", ADJ],
+   ["Steroid or saline eye drops",
+    "Steroid or saline eye drops treat the conjunctivitis of cytarabine and fluorouracil. Mucositis is managed with oral hygiene, salt rinses and chlorhexidine. Eye drops do nothing for mouth sores.", ADJ],
+   ["Withholding food and drink",
+    "Mucositis already threatens eating and drinking; withholding intake is not the listed care. Good oral hygiene with salt rinses and chlorhexidine is. Painful sores that stop eating and drinking need that care, not fasting.", REV]], c(82)),
+
+V(T_SUP, IO["edu"], "education", "education",
+  "A 26-year-old nurse will change the diaper of a toddler who received chemotherapy earlier that day. What applies?",
+  [["Wear protective equipment",
+    "Correct. Proper personal protective equipment must be observed when handling chemotherapy, and patient excreta (diapers, blood and so on) should be considered hazardous for a time that depends on the drug given. Gloves, gowns and shoe covers are used."],
+   ["Protection is for the drug bag",
+    "Protection is not limited to the drug: patient excreta such as diapers and blood should be considered hazardous after chemotherapy, so protective equipment is still needed.", ADJ],
+   ["Bare hands are acceptable",
+    "Bare-handed contact is what the precautions exist to prevent: patient excreta should be considered hazardous, and gloves, gowns and shoe covers are worn. Proper personal protective equipment must be observed.", REV],
+   ["The infusion has ended, so it is safe",
+    "The hazard outlasts the infusion: how long excreta are considered hazardous depends on the chemotherapy given. Diapers and blood stay hazardous for a period after the infusion, so gloves, gowns and shoe covers are still worn.", STAGE]], c(80)),
+]
+
+# Held after review (2026-11-27): still flagged by the audit after its repair, so held, not padded.
+HELD_AFTER_REVIEW = [
+ "A 44-year-old woman receiving cytarabine develops red, irritated eyes, and conjunctivitis is diagnosed. Which treatment is listed for this toxicity?",
+ "A 15-year-old boy receiving chemotherapy is neutropenic and has a fever. Which route or procedure should be avoided?"
+]
+_n = len(QUESTIONS)
+QUESTIONS = [x for x in QUESTIONS if x["q"] not in HELD_AFTER_REVIEW]
+assert len(QUESTIONS) == _n - len(HELD_AFTER_REVIEW), "a held stem no longer matches"
+POOL = QUESTIONS

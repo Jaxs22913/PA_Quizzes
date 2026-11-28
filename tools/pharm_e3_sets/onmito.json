@@ -1,0 +1,586 @@
+{
+ "onmito1": [
+  {
+   "topic": "Anthracyclines",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Why is the heart especially injured by the anthracyclines?",
+   "opts": [
+    [
+     "It concentrates acrolein",
+     "Acrolein is the cyclophosphamide and ifosfamide metabolite that injures the bladder. The heart is injured by anthracyclines because it cannot detoxify free radicals well.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It cannot detoxify their free radicals well",
+     "Correct. Anthracycline cardiomyopathy is due to the limited ability of the myocardium to detoxify free radicals, which the drugs generate. Dexrazoxane protects the heart by chelating iron so the free radicals are not generated."
+    ],
+    [
+     "Its cells divide rapidly",
+     "Heart muscle is not among the rapidly dividing tissues (marrow, gut, hair, reproductive cells). Its anthracycline injury comes from a limited ability to detoxify free radicals.",
+     "common lay belief"
+    ],
+    [
+     "The drug precipitates in its vessels",
+     "Precipitation is methotrexate's mechanism of kidney injury, in the renal tubules. Anthracyclines injure the heart through free radicals the myocardium cannot detoxify well.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Discuss appropriate patient education related to commonly used oncology drug classes",
+   "slot": "education",
+   "q": "What should a patient starting doxorubicin be told about the color of body fluids?",
+   "opts": [
+    [
+     "Urine and sweat may turn red",
+     "Correct. Anthracyclines can cause red discoloration of urine, sweat and other fluids, reflecting the red color of the drugs themselves. Warning the patient beforehand avoids alarm that the red urine means bleeding."
+    ],
+    [
+     "Stools may turn black",
+     "Black stools are not listed for the anthracyclines. Their color effect comes from the red drug itself, so the urine and sweat may turn red; warning the patient prevents alarm.",
+     "common lay belief"
+    ],
+    [
+     "Urine may turn green",
+     "Green urine is not listed for doxorubicin or any anthracycline, so it is not the warning to give. Anthracyclines such as doxorubicin are red drugs and cause red discoloration of the urine and sweat.",
+     "common lay belief"
+    ],
+    [
+     "Skin may turn yellow",
+     "Yellow skin is not listed for doxorubicin. The anthracyclines are red drugs, and the color effect patients should expect is red discoloration of the urine and sweat.",
+     "common lay belief"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which organ toxicity is listed for the anthracyclines?",
+   "opts": [
+    [
+     "Pulmonary fibrosis",
+     "Pulmonary fibrosis is the lung toxicity of the alkylating agents, busulfan in particular. The anthracyclines' listed organ toxicity is cardiomyopathy and heart failure.",
+     "adjacent fact"
+    ],
+    [
+     "Cardiomyopathy",
+     "Correct. Anthracyclines cause cardiomyopathy and heart failure because the myocardium has a limited ability to detoxify the free radicals they produce. That is why there is a lifetime maximum dose and a baseline echocardiogram."
+    ],
+    [
+     "Hemorrhagic cystitis",
+     "Hemorrhagic cystitis comes from acrolein, the metabolite of cyclophosphamide and ifosfamide. The anthracyclines damage the heart: cardiomyopathy and heart failure.",
+     "adjacent fact"
+    ],
+    [
+     "Ototoxicity",
+     "Ototoxicity belongs to the platinum analogs (cisplatin, carboplatin, oxaliplatin), not to the anthracyclines. The anthracyclines are known for cardiomyopathy and heart failure, which is why a lifetime maximum dose applies.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Epipodophyllotoxins",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "To which class of topoisomerase inhibitors do etoposide and teniposide belong?",
+   "opts": [
+    [
+     "Camptothecins",
+     "The camptothecins are topotecan and irinotecan, which inhibit topoisomerase I; they are a different group. Etoposide and teniposide are the epipodophyllotoxins, which inhibit topoisomerase II and cause DNA strand breakage.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Anthracyclines",
+     "The anthracyclines are doxorubicin, daunorubicin and mitoxantrone, which also inhibit topoisomerase II but intercalate DNA and make free radicals. Etoposide and teniposide are the epipodophyllotoxins.",
+     "adjacent fact"
+    ],
+    [
+     "Nitrosoureas",
+     "The nitrosoureas are carmustine and lomustine, lipophilic alkylating agents, not topoisomerase inhibitors at all. Etoposide and teniposide are the epipodophyllotoxins, which cause DNA strand breakage by inhibiting topoisomerase II.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Epipodophyllotoxins",
+     "Correct. Etoposide and teniposide are the epipodophyllotoxins, one of the three topoisomerase inhibitor groups with the anthracyclines and the camptothecins. They cause DNA strand breakage by inhibiting topoisomerase II."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 40"
+  },
+  {
+   "topic": "Vinca alkaloids",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which vinca alkaloid has neurotoxicity, including paralytic ileus and constipation, as its dose-limiting toxicity?",
+   "opts": [
+    [
+     "Vinblastine",
+     "Vinblastine's dose limit is set by myelosuppression, not neurotoxicity. The vinca alkaloid limited by neurotoxicity with paralytic ileus and constipation is vincristine.",
+     "adjacent fact"
+    ],
+    [
+     "Vinorelbine",
+     "Vinorelbine, like vinblastine, has dose-limiting myelosuppression, so its dose is limited by the marrow, not the nerves. Neurotoxicity with paralytic ileus and constipation is the dose limit for vincristine.",
+     "adjacent fact"
+    ],
+    [
+     "Paclitaxel",
+     "Paclitaxel also causes peripheral neuropathy, but it is a taxane, not a vinca alkaloid, and ileus is not listed for it. The vinca alkaloid limited by neurotoxicity is vincristine.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Vincristine",
+     "Correct. Vincristine's dose-limiting toxicity is neurotoxicity, including paralytic ileus and constipation, while vinblastine and vinorelbine are limited instead by myelosuppression. All three are vesicants and fatal intrathecally."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 37"
+  },
+  {
+   "topic": "Taxanes",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which taxane is listed with fluid retention?",
+   "opts": [
+    [
+     "Paclitaxel",
+     "Paclitaxel is the other taxane, but its listed toxicities are neurotoxicity (peripheral neuropathies) and hypersensitivity, not fluid retention. Fluid retention is the listed docetaxel toxicity, and both taxanes cause myelosuppression.",
+     "adjacent fact"
+    ],
+    [
+     "Vincristine",
+     "Vincristine is a vinca alkaloid whose dose-limiting toxicity is neurotoxicity with paralytic ileus and constipation. The taxane with fluid retention is docetaxel.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Vinorelbine",
+     "Vinorelbine is a vinca alkaloid, not a taxane, and its listed dose limit is myelosuppression, not fluid retention. Among the taxanes, fluid retention belongs to docetaxel, while paclitaxel causes neuropathy and hypersensitivity.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Docetaxel",
+     "Correct. Docetaxel's listed toxicity is fluid retention, while paclitaxel's are neurotoxicity (peripheral neuropathy) and hypersensitivity. Both taxanes cause myelosuppression, and both require pretreatment with corticosteroids to limit side effects."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 36"
+  },
+  {
+   "topic": "Taxanes",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "To which class do paclitaxel and docetaxel belong?",
+   "opts": [
+    [
+     "Vinca alkaloids",
+     "The vinca alkaloids are vincristine, vinblastine and vinorelbine, which bind tubulin and stop microtubules forming. Paclitaxel and docetaxel are the taxanes, which do the opposite.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Camptothecins",
+     "The camptothecins are topotecan and irinotecan, which inhibit topoisomerase I and act on DNA strands rather than microtubules. Paclitaxel and docetaxel are microtubule drugs, the taxanes, which promote microtubule formation and prevent breakdown.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Taxanes",
+     "Correct. Paclitaxel and docetaxel are the taxanes (plant alkaloids). They promote microtubule formation and prevent breakdown, leaving stable nonfunctional microtubules, and both need corticosteroid pretreatment."
+    ],
+    [
+     "Epipodophyllotoxins",
+     "The epipodophyllotoxins are etoposide and teniposide, which cause DNA strand breaks by inhibiting topoisomerase II. Paclitaxel and docetaxel are the taxanes, plant alkaloids that freeze microtubules in a stable nonfunctional form.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 36"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "drug choice",
+   "q": "How does dexrazoxane protect the heart during doxorubicin therapy?",
+   "opts": [
+    [
+     "It supplies a reduced folate",
+     "Supplying a reduced folate that bypasses the dihydrofolate reductase block is leucovorin's action for methotrexate. Dexrazoxane chelates iron to prevent free radical generation.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It inactivates acrolein",
+     "Binding and inactivating acrolein is mesna's action, protecting the bladder from cyclophosphamide and ifosfamide. Dexrazoxane chelates iron so free radicals are not generated.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "It chelates iron",
+     "Correct. Dexrazoxane is the antidote listed for the anthracyclines: it chelates iron to prevent free radical generation and is cardioprotective, which targets the free radical cardiomyopathy of doxorubicin."
+    ],
+    [
+     "It metabolizes the drug",
+     "Directly metabolizing a chemotherapy drug is glucarpidase's action on methotrexate. Dexrazoxane protects the heart by chelating iron and preventing free radical generation.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Camptothecins",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which enzyme do topotecan and irinotecan inhibit?",
+   "opts": [
+    [
+     "Topoisomerase I",
+     "Correct. Topotecan and irinotecan are the camptothecins, which inhibit topoisomerase I; their toxicities are dose-limiting myelosuppression and, for irinotecan, marked diarrhea. Etoposide and the anthracyclines inhibit topoisomerase II."
+    ],
+    [
+     "Topoisomerase II",
+     "Topoisomerase II is inhibited by the epipodophyllotoxins and the anthracyclines, not by the camptothecins. Topotecan and irinotecan inhibit topoisomerase I, which is their listed mechanism.",
+     "adjacent fact"
+    ],
+    [
+     "Thymidylate synthase",
+     "Thymidylate synthase is fluorouracil's target, an antimetabolite enzyme, not a camptothecin one. Topotecan and irinotecan, the camptothecins, inhibit topoisomerase I, with irinotecan adding marked diarrhea.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Dihydrofolate reductase",
+     "Dihydrofolate reductase is methotrexate's target in the folate pathway, an antimetabolite action. The camptothecins, topotecan and irinotecan, inhibit topoisomerase I instead.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 43"
+  },
+  {
+   "topic": "Microtubule drugs",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which cell process do the microtubule-targeting drugs disrupt?",
+   "opts": [
+    [
+     "DNA synthesis",
+     "DNA synthesis (S phase) is disrupted by the antimetabolites, which mimic nucleotides. Microtubules form the mitotic spindle, so microtubule drugs disrupt mitosis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Mitosis",
+     "Correct. Microtubules are part of the cytoskeleton, help separate chromosomes and form the mitotic spindle during cell replication, so the taxanes and vinca alkaloids, which disrupt microtubule function, stop cells completing mitosis, the M phase."
+    ],
+    [
+     "Purine synthesis",
+     "Purine synthesis is blocked by mercaptopurine and thioguanine, and indirectly by methotrexate. Microtubule-targeting drugs act on the mitotic spindle and so disrupt mitosis.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "DNA unwinding",
+     "Winding and unwinding of DNA depends on the topoisomerases, the target of etoposide, anthracyclines and camptothecins. Microtubule drugs disrupt the mitotic spindle and mitosis.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 35"
+  }
+ ],
+ "onmito2": [
+  {
+   "topic": "Epipodophyllotoxins",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "How does etoposide cause DNA strand breakage?",
+   "opts": [
+    [
+     "By inhibiting topoisomerase II",
+     "Correct. Etoposide and teniposide cause DNA strand breakage by inhibiting topoisomerase II, the enzyme that breaks and reseals DNA so it can wind and unwind. Breaks that cannot be resealed kill the cell."
+    ],
+    [
+     "By inhibiting topoisomerase I",
+     "Topoisomerase I is inhibited by the camptothecins, topotecan and irinotecan, not by etoposide. Etoposide is an epipodophyllotoxin and causes DNA strand breakage by inhibiting topoisomerase II, with dose-limiting myelosuppression.",
+     "adjacent fact"
+    ],
+    [
+     "By methylating guanine",
+     "Methylating guanine is the dacarbazine and temozolomide mechanism, through a metabolite, among the other alkylators. Etoposide works on the DNA-unwinding enzyme instead, causing strand breakage by inhibiting topoisomerase II.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "By inhibiting DNA polymerase",
+     "Inhibiting DNA polymerase is how cytarabine and gemcitabine stop DNA elongation as false nucleotides. Etoposide, an epipodophyllotoxin, causes DNA strand breakage by inhibiting topoisomerase II instead.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 40"
+  },
+  {
+   "topic": "Vinca alkaloids",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "contraindication",
+   "q": "By which route must a vinca alkaloid such as vincristine never be given?",
+   "opts": [
+    [
+     "Intravenously",
+     "No warning is attached to the intravenous route for the vinca alkaloids; the route flagged as fatal for vincristine, vinblastine and vinorelbine, and never to be used, is intrathecal.",
+     "reversed direction or value"
+    ],
+    [
+     "Orally",
+     "No warning is attached to an oral route for the vinca alkaloids. The single route flagged as fatal for vincristine, vinblastine and vinorelbine is intrathecal. Vincristine's dose-limiting toxicity is neurotoxicity, including paralytic ileus and constipation.",
+     "adjacent fact"
+    ],
+    [
+     "Subcutaneously",
+     "No subcutaneous warning is listed; the concern with tissue outside the vein is extravasation, because vinca alkaloids are vesicants. The route that is fatal for them is intrathecal.",
+     "adjacent fact"
+    ],
+    [
+     "Intrathecally",
+     "Correct. The vinca alkaloids (vincristine, vinblastine and vinorelbine) are fatal if given intrathecally. They bind tubulin and disrupt microtubule formation so cells cannot complete mitosis, and they are vesicants, so extravasation causes severe tissue damage."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 37"
+  },
+  {
+   "topic": "Camptothecins",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which camptothecin causes far more diarrhea than the other?",
+   "opts": [
+    [
+     "Topotecan",
+     "Topotecan is the camptothecin with much LESS diarrhea, so it is the partner, not the answer. Irinotecan causes far more diarrhea, alongside its decreased cholinesterase activity; both inhibit topoisomerase I.",
+     "reversed direction or value"
+    ],
+    [
+     "Irinotecan",
+     "Correct. Diarrhea is listed as irinotecan much greater than topotecan, and irinotecan also decreases cholinesterase activity. Both camptothecins inhibit topoisomerase I and share dose-limiting myelosuppression, nausea, vomiting and alopecia."
+    ],
+    [
+     "Etoposide",
+     "Etoposide is an epipodophyllotoxin that inhibits topoisomerase II, not a camptothecin, so it is outside the pair being compared. Of topotecan and irinotecan, irinotecan causes far more diarrhea.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Docetaxel",
+     "Docetaxel is a taxane known for fluid retention, not a camptothecin and not a topoisomerase inhibitor. The camptothecin with much more diarrhea than topotecan is irinotecan, which also decreases cholinesterase activity.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 43"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "Before starting doxorubicin, which test should be performed?",
+   "opts": [
+    [
+     "Pulmonary function tests",
+     "Pulmonary function matters for the alkylating agents and busulfan, which cause pulmonary fibrosis. Doxorubicin's cardiac risk calls for a baseline echocardiogram.",
+     "adjacent fact"
+    ],
+    [
+     "A hearing test",
+     "Hearing testing fits the platinum analogs, which are ototoxic, not doxorubicin. Before an anthracycline such as doxorubicin, the listed test is a baseline echocardiogram, because of cardiomyopathy and heart failure.",
+     "adjacent fact"
+    ],
+    [
+     "A baseline echocardiogram",
+     "Correct. Anthracyclines cause cardiomyopathy and heart failure, and a patient can receive only a lifetime maximum dose, so a baseline echocardiogram should be performed before doxorubicin to know the starting heart function."
+    ],
+    [
+     "Methotrexate levels",
+     "Drug levels guide leucovorin rescue for methotrexate, not anthracycline therapy. Doxorubicin's cardiomyopathy and heart failure call for a baseline echocardiogram before treatment and respect for the lifetime maximum dose.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Taxanes",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "What is given before paclitaxel or docetaxel to limit their side effects?",
+   "opts": [
+    [
+     "Leucovorin",
+     "Leucovorin (folinic acid) is the reduced folate that rescues healthy cells from methotrexate's dihydrofolate reductase block; it does nothing for taxane reactions. Paclitaxel and docetaxel are preceded by corticosteroid pretreatment.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Dexrazoxane",
+     "Dexrazoxane chelates iron to protect the heart from doxorubicin, an anthracycline antidote, and is not given before taxanes. The pretreatment that limits paclitaxel and docetaxel side effects is a corticosteroid.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Mesna",
+     "Mesna inactivates acrolein to protect the bladder from cyclophosphamide and ifosfamide; taxanes make no acrolein. Paclitaxel and docetaxel are preceded by corticosteroids to limit hypersensitivity and other side effects.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Corticosteroids",
+     "Correct. Both taxanes require pretreatment with corticosteroids to limit side effects, which covers paclitaxel's hypersensitivity and docetaxel's fluid retention. Myelosuppression is shared by both, so pretreatment is part of every taxane dose."
+    ]
+   ],
+   "c": 3,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 36"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Describe the molecular mechanisms of action for different classes of cancer medications",
+   "slot": "mechanism",
+   "q": "Which mechanism is listed for the anthracyclines but not for etoposide?",
+   "opts": [
+    [
+     "Intercalation into DNA",
+     "Correct. Etoposide and the anthracyclines both inhibit topoisomerase II, but only the anthracyclines also intercalate into DNA and produce free radicals, the mechanism listed for doxorubicin, daunorubicin and mitoxantrone."
+    ],
+    [
+     "Inhibition of topoisomerase II",
+     "Topoisomerase II inhibition is shared: etoposide breaks DNA by inhibiting it too. What the anthracyclines add is intercalation into DNA and free radical production.",
+     "adjacent fact"
+    ],
+    [
+     "Inhibition of topoisomerase I",
+     "Topoisomerase I is the camptothecin target, inhibited by neither the anthracyclines nor etoposide. The anthracycline-only mechanism here is intercalation into DNA.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Binding of tubulin",
+     "Tubulin binding is listed for etoposide and the vinca alkaloids, not for the anthracyclines, so it is the reverse of what is asked. Of the two topoisomerase II inhibitors, only the anthracyclines intercalate into DNA and produce free radicals.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 41"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Describe clinical monitoring and clinical interventions for common side effects of drug classes used in the treatment of cancer",
+   "slot": "monitoring",
+   "q": "Why can a patient receive only a limited lifetime amount of an anthracycline?",
+   "opts": [
+    [
+     "Cumulative hearing loss",
+     "Hearing loss (ototoxicity) is a platinum analog toxicity and is not what limits anthracyclines. The lifetime maximum for anthracyclines exists because of cardiomyopathy and heart failure, from the heart's poor handling of free radicals.",
+     "adjacent fact"
+    ],
+    [
+     "Cumulative bladder injury",
+     "Bladder injury (hemorrhagic cystitis) comes from the acrolein of cyclophosphamide and ifosfamide, prevented with mesna. The anthracycline lifetime maximum is for cardiomyopathy.",
+     "adjacent fact"
+    ],
+    [
+     "Cumulative cardiomyopathy",
+     "Correct. Anthracyclines carry a lifetime maximum dose a patient can receive because of cardiomyopathy and heart failure, from the myocardium's limited ability to detoxify free radicals. A baseline echocardiogram is done for the same reason."
+    ],
+    [
+     "Cumulative liver injury",
+     "Liver injury is not the listed reason for the anthracycline limit, and hepatotoxicity is not among their listed toxicities. The anthracycline lifetime maximum is set by cardiomyopathy and heart failure, so a baseline echocardiogram is done.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 2,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 42"
+  },
+  {
+   "topic": "Taxanes",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which toxicities set paclitaxel apart from docetaxel?",
+   "opts": [
+    [
+     "Fluid retention and edema",
+     "Fluid retention is the docetaxel toxicity, so it is what sets docetaxel apart, not paclitaxel. Paclitaxel is set apart by neurotoxicity (peripheral neuropathies) and hypersensitivity, and both taxanes need corticosteroid pretreatment.",
+     "adjacent fact"
+    ],
+    [
+     "Peripheral neuropathy and hypersensitivity",
+     "Correct. Paclitaxel causes neurotoxicity (peripheral neuropathies) and hypersensitivity, while docetaxel causes fluid retention. Both taxanes need pretreatment with corticosteroids to limit side effects."
+    ],
+    [
+     "Cardiomyopathy and heart failure",
+     "Cardiomyopathy and heart failure, with a lifetime maximum dose, belong to the anthracyclines. Paclitaxel is set apart by peripheral neuropathy and hypersensitivity.",
+     "adjacent fact"
+    ],
+    [
+     "Hemorrhagic cystitis and encephalopathy",
+     "Hemorrhagic cystitis (acrolein) and encephalopathy belong to cyclophosphamide and ifosfamide. Paclitaxel's distinguishing toxicities are peripheral neuropathy and hypersensitivity.",
+     "adjacent fact"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 36"
+  },
+  {
+   "topic": "Camptothecins",
+   "io": "Identify unique and common adverse events of drug classes used in the treatment of cancer",
+   "slot": "adverse effect",
+   "q": "Which enzyme activity is decreased by irinotecan, in line with its diarrhea?",
+   "opts": [
+    [
+     "Aromatase",
+     "Aromatase activity is lowered by anastrozole, letrozole and exemestane to cut estrogen in breast cancer, a hormonal therapy. Irinotecan, a camptothecin, decreases cholinesterase activity, in line with its diarrhea.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Cholinesterase",
+     "Correct. Irinotecan decreases cholinesterase activity, which fits its marked diarrhea (irinotecan much greater than topotecan). It is a camptothecin that inhibits topoisomerase I, with dose-limiting myelosuppression."
+    ],
+    [
+     "Thymidylate synthase",
+     "Thymidylate synthase is inhibited by fluorouracil, a false pyrimidine. The enzyme activity irinotecan lowers is cholinesterase, which fits its marked diarrhea compared with topotecan.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Ribonucleotide reductase",
+     "Ribonucleotide reductase is inhibited by gemcitabine, a pyrimidine analog. Irinotecan decreases cholinesterase activity, the listed effect that sits beside its diarrhea (irinotecan much greater than topotecan).",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 1,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 43"
+  },
+  {
+   "topic": "Anthracyclines",
+   "io": "Identify drug classes used in the treatment of cancer in the following categories: traditional chemotherapy, small molecule inhibitors, monoclonal antibodies, immunotherapies",
+   "slot": "class",
+   "q": "Which drug is grouped with doxorubicin and daunorubicin as an anthracycline?",
+   "opts": [
+    [
+     "Mitoxantrone",
+     "Correct. The anthracyclines are doxorubicin, daunorubicin and mitoxantrone, even though mitoxantrone's name does not end in -rubicin. All three inhibit topoisomerase II, intercalate into DNA and produce free radicals."
+    ],
+    [
+     "Irinotecan",
+     "Irinotecan is a camptothecin that inhibits topoisomerase I, a different group of topoisomerase inhibitors. The third anthracycline beside doxorubicin and daunorubicin is mitoxantrone, which inhibits topoisomerase II and intercalates DNA.",
+     "confused mechanism or drug class"
+    ],
+    [
+     "Teniposide",
+     "Teniposide is an epipodophyllotoxin with etoposide, a topoisomerase II inhibitor that does not intercalate into DNA. The drug grouped with doxorubicin and daunorubicin as an anthracycline is mitoxantrone.",
+     "adjacent fact"
+    ],
+    [
+     "Vinorelbine",
+     "Vinorelbine is a vinca alkaloid that binds tubulin and blocks microtubule formation, so it is not a topoisomerase inhibitor at all. The third anthracycline beside doxorubicin and daunorubicin is mitoxantrone.",
+     "confused mechanism or drug class"
+    ]
+   ],
+   "c": 0,
+   "cite": "Oncology Jax Pharmacology.pptx, Slide 41"
+  }
+ ]
+}

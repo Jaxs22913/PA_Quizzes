@@ -25,8 +25,8 @@ fibrillation, never as "first line"; the "dopamine maintains renal function" cla
 SRC = "Diuretics and Heart Failure Drugs.pptx"
 
 
-def c(n):
-    return "%s, Slide %d" % (SRC, n)
+def c(n, *more):
+    return "%s, Slide %d" % (SRC, n) if not more else "%s, Slides %s" % (SRC, ", ".join(str(s) for s in (n,) + more))
 
 
 IO = {
@@ -182,8 +182,8 @@ POOL = [
          ["A carbonic anhydrase inhibitor",
           "It works in the proximal tubule, causes metabolic acidosis, is a weak diuretic, and is not the class used to treat hypertension with calcium stones."],
          ["An aldosterone antagonist",
-          "Its uses are primary aldosteronism, edema states and advanced heart failure, and its main risk is hyperkalemia; it is not the stone-preventing diuretic."]],
-   c=0, cite=c(24)),
+          "Aldosterone antagonists increase calcium excretion, so they would not lower urinary calcium; thiazides decrease it."]],
+   c=0, cite=c(24, 22, 13, 36, 39, 43)),
 
  dict(topic=T_THZ, io=IO["ae2"], slot="adverse effect", lead="diagnosis",
    q="A 70-year-old woman takes hydrochlorothiazide for hypertension. Routine laboratory tests show a slightly raised serum calcium, and she has no symptoms. Which is the most likely cause of this finding?",
@@ -273,14 +273,14 @@ POOL = [
  dict(topic=T_KS, io=IO["ae2"], slot="drug choice", lead="next step",
    q="A 60-year-old man with advanced heart failure takes spironolactone and reports breast tenderness and enlargement. He wants to keep the benefit of the drug. Which change is most appropriate?",
    opts=[["Switch to eplerenone",
-          "Correct. Eplerenone has less effect on androgen receptors and rarely causes gynecomastia, so it keeps the aldosterone antagonist benefit."],
+          "Correct. Eplerenone has less effect on androgen receptors and is listed with no gynecomastia, so it keeps the aldosterone antagonist benefit."],
          ["Switch to amiloride",
-          "Amiloride is a potassium-sparing diuretic that blocks sodium channels and lacks the aldosterone antagonist's heart failure mortality benefit."],
+          "Amiloride is a potassium-sparing diuretic, and it is not the drug listed with less effect on androgen receptors; that drug is eplerenone."],
          ["Add a thiazide diuretic",
           "A thiazide does nothing to relieve the androgen receptor effect and adds potassium loss and hyperglycemia."],
          ["Switch to acetazolamide",
-          "A carbonic anhydrase inhibitor is a weak diuretic that causes metabolic acidosis and has no place in advanced heart failure."]],
-   c=0, cite=c(38)),
+          "A carbonic anhydrase inhibitor is a weak diuretic that causes metabolic acidosis and does not block aldosterone, so it would not keep the benefit."]],
+   c=0, cite=c(38, 26, 27, 31, 73)),
 
  dict(topic=T_KS, io=IO["moa"], slot="adverse effect", lead="mechanism",
    q="A 42-year-old woman takes spironolactone for primary aldosteronism and develops irregular menstrual periods and breast tenderness. Which property of the drug best explains this?",
@@ -431,14 +431,14 @@ POOL = [
  dict(topic=T_HF, io=IO["ind"], slot="indication", lead="benefit",
    q="A 69-year-old man with class III heart failure takes lisinopril, carvedilol, spironolactone and furosemide. Which drug in his regimen relieves symptoms but has not been shown to prolong survival?",
    opts=[["Furosemide",
-          "Correct. Diuretics are for symptomatic relief only; there is no evidence that they slow progression or lower mortality."],
+          "Correct. Loop diuretics such as furosemide are for symptomatic relief only; there is no evidence that they slow progression or lower mortality."],
          ["Lisinopril",
           "Angiotensin-converting enzyme inhibitors slow progression and decrease mortality in heart failure."],
          ["Carvedilol",
           "Carvedilol is one of three beta blockers shown to decrease mortality in heart failure."],
          ["Spironolactone",
           "Spironolactone reduces mortality in advanced heart failure, so it does more than relieve symptoms."]],
-   c=0, cite=c(53)),
+   c=0, cite=c(53, 57, 73)),
 
  dict(topic=T_HF, io=IO["ind"], slot="indication", lead="first-line treatment",
    q="A 58-year-old man has newly diagnosed heart failure with reduced ejection fraction, mild symptoms and no edema. Which drug combination should he take regardless of symptoms to prolong survival?",

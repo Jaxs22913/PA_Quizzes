@@ -350,7 +350,7 @@ QUESTIONS = [
   ["Carvedilol", "Correct. Carvedilol is one of the three beta blockers with a mortality benefit and is first-line therapy."],
   ["Digoxin", "Digoxin improves symptoms but has no survival benefit, unlike the classes that prolong survival."],
   ["Hydrochlorothiazide", "A thiazide is not potent enough for most patients and does not lower mortality."],
-  ["Atenolol", "Atenolol is not one of the beta blockers with a proven mortality benefit in heart failure."]],
+  ["Milrinone", "Milrinone is a phosphodiesterase 3 inhibitor whose long-term use is associated with higher mortality than placebo; a beta blocker such as carvedilol lowers it."]],
  "c": 0, "cite": D + ", Slide 60"},
 
 {"topic": BB, "io": IO_PROT, "slot": "protocol",

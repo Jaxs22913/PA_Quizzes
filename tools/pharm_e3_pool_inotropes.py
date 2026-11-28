@@ -38,7 +38,7 @@ IO_EDU = "Outline appropriate patient education for diuretics and heart failure 
 
 
 def Q(topic, io, slot, q, opts, slide):
-    return {"topic": topic, "io": io, "slot": slot, "q": q, "opts": opts, "c": 0, "cite": "%s, Slide %d" % (D, slide)}
+    return {"topic": topic, "io": io, "slot": slot, "q": q, "opts": opts, "c": 0, "cite": "%s, Slide %d" % (D, slide) if isinstance(slide, int) else "%s, Slides %s" % (D, ", ".join(str(s) for s in slide))}
 
 
 QUESTIONS = [
@@ -125,9 +125,9 @@ Q("Milrinone and inamrinone", IO_AE, "adverse effect",
 Q("Milrinone and inamrinone", IO_AE, "adverse effect",
   "Which phosphodiesterase 3 inhibitor causes less thrombocytopenia?",
   [["Milrinone", "Correct. Thrombocytopenia occurs with both drugs, but milrinone causes less of it than inamrinone."],
-   ["Inamrinone", "Inamrinone is the one that causes more thrombocytopenia, which is part of why milrinone is the more common choice."],
+   ["Inamrinone", "Inamrinone is the one that causes more thrombocytopenia; milrinone causes less of it than inamrinone."],
    ["Dobutamine", "Dobutamine is a beta-1 agonist, not a phosphodiesterase 3 inhibitor; milrinone is the inhibitor with less thrombocytopenia."],
-   ["Dopamine", "Dopamine acts through dopamine and beta receptors, not phosphodiesterase 3; milrinone is the inhibitor with less thrombocytopenia."]], 76),
+   ["Dopamine", "Dopamine acts through dopamine and beta receptors, not phosphodiesterase 3; milrinone is the inhibitor with less thrombocytopenia."]], [76, 74]),
 
 Q("Milrinone and inamrinone", IO_AE, "adverse effect",
   "Which cardiac adverse effect do milrinone and inamrinone share?",
@@ -224,10 +224,10 @@ Q("Ivabradine", IO_AE, "adverse effect",
 
 Q("Ivabradine", IO_EDU, "education",
   "A patient on ivabradine notices brief brightness in part of the visual field. What should the patient be told?",
-  [["It may resolve on its own", "Correct. Visual phosphenes can resolve on their own, so the patient can be reassured and told to report persistent symptoms."],
-   ["It is permanent retinal damage", "The effect is retinal persistency that can resolve on its own, not permanent damage."],
+  [["It may resolve on its own", "Correct. Visual phosphenes come from an effect on retinal photoreceptors and can resolve on their own."],
+   ["It is permanent retinal damage", "The brightness is a transient effect on retinal photoreceptors that can resolve on its own, not permanent damage."],
    ["It means digoxin toxicity", "Digoxin toxicity gives yellow-green halos; the brightness is a known effect of ivabradine on retinal photoreceptors."],
-   ["It requires stopping all heart failure drugs", "No such step is needed; the visual effect can resolve on its own."]], 80),
+   ["It requires stopping all heart failure drugs", "No such step is needed; the visual effect can resolve on its own."]], [80, 68]),
 
 Q("Ivabradine", IO_CONTRA, "contraindication",
   "Which finding makes ivabradine inappropriate?",

@@ -113,7 +113,7 @@ dict(q="Which of these is a loop diuretic?",
 
 dict(q="Which drug can cause ototoxicity by damaging the cochlea, the hearing organ of the inner ear?",
      ans="Furosemide", src=("HF", 18),
-     why="Ototoxicity, damage to the cochlea (classically described as hair-cell damage, though often reversible), is a listed adverse effect of loop diuretics such as furosemide.",
+     why="Ototoxicity, damage to the cochlea, is a listed adverse effect of loop diuretics such as furosemide.",
      wrong=[("Hydrochlorothiazide", "Hydrochlorothiazide's listed adverse effects include hypercalcemia, hyperuricemia, photosensitivity and sexual dysfunction, not ototoxicity."),
             ("Amiloride", "Amiloride's main adverse effects are hyperkalemia and azotemia, not ototoxicity."),
             ("Spironolactone", "Spironolactone's main adverse effects are hyperkalemia and androgen receptor effects, not ototoxicity.")]),

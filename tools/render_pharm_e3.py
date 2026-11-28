@@ -152,6 +152,109 @@ TOPICS11 = [
   "vaccines every patient should get."),
 ]
 
+SUB12 = "Pharmacology I &middot; Exam 3 &middot; Hematologic Drugs"
+NOTE12 = ("<b>What these do and do not ask.</b> <b>Drug choice, indications, adverse effects, monitoring labs, antidotes, "
+          "contraindications and patient education are in</b>, weighted above mechanism. <b>Doses are out</b>, and so are bare "
+          "percentages, half-life numbers and which drug is a prodrug, which is why the sets run shorter than the usual 30. "
+          "Every option carries its own reason, correct and incorrect alike.")
+
+# Lecture 12 topics: key, heading, file stem, chips, blurb
+TOPICS12 = [
+ ("hmplt", "Hemostasis, Aspirin &amp; Nonsteroidal Anti-Inflammatory Drugs", "heme-hemostasis-aspirin-quiz",
+  ["Hemostasis", "Platelet activation", "Aspirin", "Cyclooxygenase 1 and 2", "Other anti-inflammatories"],
+  "Arterial clots are mostly <b>platelets</b>, so antiplatelet drugs work there. <b>Aspirin</b> irreversibly blocks "
+  "cyclooxygenase, so its effect lasts the <b>life of the platelet</b>; other nonsteroidal anti-inflammatory drugs (NSAIDs) are reversible and short-lived, and "
+  "a pure cyclooxygenase-2 (COX-2) blocker removes prostacyclin but not thromboxane A2."),
+ ("hmadp", "Adenosine Diphosphate Receptor Blockers &amp; Glycoprotein IIb/IIIa Blockers", "heme-adp-gp2b3a-blockers-quiz",
+  ["P2Y12 receptor", "Clopidogrel", "Prasugrel and ticagrelor", "Abciximab", "Eptifibatide and tirofiban", "Synergy"],
+  "<b>Clopidogrel, prasugrel and ticagrelor</b> block the P2Y12 adenosine diphosphate (ADP) receptor, take days for full effect without a loading "
+  "dose, and add to aspirin. The intravenous <b>glycoprotein IIb/IIIa blockers</b> stop fibrinogen cross-linking platelets "
+  "during angioplasty. Two drugs with the <b>same mechanism</b> do not add to each other."),
+ ("hmhep", "Heparin, Low Molecular Weight Heparin &amp; Fondaparinux", "heme-heparins-quiz",
+  ["Coagulation cascade", "Antithrombin", "Unfractionated heparin", "Heparin-induced thrombocytopenia", "Enoxaparin", "Fondaparinux"],
+  "Heparin works through <b>antithrombin</b> on thrombin and factor Xa and is followed with the <b>activated partial thromboplastin time (aPTT)</b> and reversed "
+  "with <b>protamine</b>. The low molecular weight heparins act mostly on Xa, need no routine monitoring (anti-factor Xa "
+  "when needed), and fondaparinux is the selective synthetic Xa inhibitor. Know <b>heparin-induced thrombocytopenia</b>."),
+ ("hmwarf", "Direct Thrombin Inhibitors &amp; Warfarin", "heme-dti-warfarin-quiz",
+  ["Lepirudin, bivalirudin, argatroban", "Vitamin K antagonism", "Protein C and the bridge", "International normalized ratio", "Interactions", "Reversal"],
+  "The <b>direct thrombin inhibitors</b> come from the leech's hirudin and are the drugs for heparin-induced "
+  "thrombocytopenia. <b>Warfarin</b> blocks vitamin K epoxide reductase, takes days to work, is followed with the "
+  "<b>international normalized ratio (INR)</b>, interacts with diet and drugs, and is reversed with <b>vitamin K</b> and fresh frozen plasma."),
+ ("hmdoac", "Oral Anticoagulants &amp; Their Reversal Agents", "heme-oral-anticoagulants-reversal-quiz",
+  ["Dabigatran", "Idarucizumab", "Rivaroxaban and apixaban", "Edoxaban", "Andexanet alfa"],
+  "The oral alternatives to warfarin need <b>no routine monitoring</b>. <b>Dabigatran</b> blocks thrombin and is reversed "
+  "with <b>idarucizumab</b>; <b>rivaroxaban, apixaban and edoxaban</b> block factor Xa and are reversed with prothrombin "
+  "complex concentrate or <b>andexanet alfa</b>. Know what sets apixaban and edoxaban apart."),
+ ("hmanem", "Anemia: Erythropoiesis Stimulating Agents &amp; Iron", "heme-anemia-esa-iron-quiz",
+  ["Goals", "Anemia of chronic kidney disease", "Epoetin and darbepoetin", "Boxed warnings", "Oral and intravenous iron"],
+  "<b>Erythropoiesis stimulating agents</b> raise hemoglobin in chronic kidney disease but carry a <b>boxed warning</b> for "
+  "death, myocardial infarction, stroke and clots when hemoglobin is pushed too high, and they fail without "
+  "<b>iron</b>. Oral iron first; know its side effects and when intravenous iron is used."),
+]
+
+SUB13 = "Pharmacology I &middot; Exam 3 &middot; Oncology Drugs"
+NOTE13 = ("<b>What these do and do not ask.</b> <b>Mechanisms, unique toxicities, antidotes, monitoring and patient education "
+          "are in.</b> <b>Doses are out</b>, and so are which cancer each chemotherapy drug treats, routes (except the one that "
+          "kills), mutation names and the effects every chemotherapy drug shares (myelosuppression, nausea and vomiting) as the "
+          "thing that tells drugs apart. Every option carries its own reason, correct and incorrect alike.")
+
+# Lecture 13 topics: key, heading, file stem, chips, blurb
+TOPICS13 = [
+ ("onprin", "Cancer &amp; the Principles of Chemotherapy", "onc-principles-quiz",
+  ["Carcinogenesis", "Gompertzian growth", "Cell kill", "Cell cycle", "Cycle specific or not", "Combination therapy", "Resistance"],
+  "Chemotherapy kills <b>rapidly dividing cells</b>, cancerous or not, so its toxicities fall on marrow, gut, hair and "
+  "reproductive cells. Know how tumors grow, why therapy is given in <b>cycles</b> and in combination, what separates "
+  "<b>cell-cycle specific</b> from non-specific drugs, and how tumors resist."),
+ ("onanti", "Antimetabolites", "onc-antimetabolites-quiz",
+  ["Pyrimidine analogs", "Cytarabine and gemcitabine", "Fluorouracil", "Purine analogs", "Methotrexate", "Antidotes"],
+  "False nucleotides that stop DNA and RNA being made. Know each drug's <b>enzyme</b> (thymidylate synthase, "
+  "dihydrofolate reductase), the <b>cerebellar syndrome</b> of the pyrimidine analogs, and the <b>methotrexate antidotes</b>: "
+  "leucovorin, sodium bicarbonate and glucarpidase, and what each one does."),
+ ("onmito", "Microtubule &amp; Topoisomerase Inhibitors", "onc-microtubule-topoisomerase-quiz",
+  ["Taxanes", "Vinca alkaloids", "Epipodophyllotoxins", "Anthracyclines", "Dexrazoxane", "Camptothecins"],
+  "<b>Taxanes</b> freeze microtubules and <b>vinca alkaloids</b> stop them forming (and are <b>fatal intrathecally</b>). "
+  "<b>Anthracyclines</b> carry a lifetime maximum dose for their <b>cardiomyopathy</b>, turn urine red and are protected "
+  "against by dexrazoxane; irinotecan's diarrhea comes from lower cholinesterase activity."),
+ ("onalk", "Alkylating Agents", "onc-alkylating-agents-quiz",
+  ["Mechanism", "Nitrogen mustards and mesna", "Nitrosoureas", "Platinum analogs", "Dacarbazine and temozolomide", "Busulfan"],
+  "The oldest chemotherapy, born from mustard gas: they <b>bind and cross-link DNA</b> in any phase of the cycle. Know "
+  "<b>acrolein</b> and its antidote <b>mesna</b>, why nitrosoureas reach the brain, the platinum toxicities "
+  "(kidney, ear, nerve) and <b>busulfan's</b> lung."),
+ ("onhorm", "Hormonal Therapies", "onc-hormonal-therapy-quiz",
+  ["Corticosteroids", "Tamoxifen", "Raloxifene", "Fulvestrant", "Aromatase inhibitors", "Anti-androgens", "Leuprolide and goserelin"],
+  "Hormone-sensitive tumors are starved of their hormone. Know where <b>tamoxifen</b> is an antagonist and where it is "
+  "an agonist (and what that costs), the pure anti-estrogen, the <b>aromatase inhibitors</b>, the <b>anti-androgens</b> and "
+  "why <b>continuous</b> gonadotropin-releasing hormone (GnRH) analogs shut testosterone down."),
+ ("onbio", "Targeted Therapy, Monoclonal Antibodies &amp; Immunotherapy", "onc-targeted-biologic-immunotherapy-quiz",
+  ["Tyrosine kinases", "Imatinib and gefitinib", "Antibody names", "Rituximab", "Alemtuzumab", "Bevacizumab", "Interferon alfa", "Aldesleukin"],
+  "Targeted drugs trade breadth for precision: fewer toxicities, fewer patients. Know each <b>target</b> (CD20, CD52, "
+  "vascular endothelial growth factor, the tyrosine kinases), what <b>-ximab</b> and <b>-umab</b> mean, and the "
+  "signature toxicities of <b>interferon alfa</b> and <b>aldesleukin</b> (capillary leak syndrome)."),
+ ("onsupp", "Monitoring, Safe Handling &amp; Supportive Care", "onc-monitoring-supportive-care-quiz",
+  ["Count-dependent dosing", "Organ monitoring", "Safe handling", "Myelosuppression", "Neutropenic precautions", "Mucositis", "Extravasation"],
+  "Treating the patient, not just the tumor: <b>monitor counts and organ function</b>, protect staff from the drugs and the "
+  "patient's excreta, keep the <b>neutropenic</b> patient away from infection, care for the mouth, and know which drugs "
+  "<b>damage tissue</b> if they leak out of the vein."),
+]
+
+VCHIPS12 = ["Antiplatelets", "Heparins", "Heparin-induced thrombocytopenia", "Warfarin", "Oral anticoagulants", "Reversal", "Anemia"]
+VINTRO12 = ("Clinical vignettes that open with a patient rather than a fact. The topic quizzes test the drugs one at a time; "
+            "these ask what you would <b>choose</b>, which <b>lab</b> you would follow, what you would <b>reverse</b> it with, "
+            "which interaction explains a new bleed and what you would <b>teach</b>. The last sentence decides the answer, so "
+            "read it twice. Expect the classic contrasts: the activated partial thromboplastin time against anti-factor Xa against the international normalized ratio, heparin-induced "
+            "thrombocytopenia and what replaces heparin, the warfarin bridge, and the antidote for each oral anticoagulant. "
+            "<b>No doses</b> are asked. Every option carries its own reason, correct and incorrect alike, and every question cites its slide.")
+
+VCHIPS13 = ["Antimetabolites", "Methotrexate rescue", "Microtubule drugs", "Anthracyclines", "Alkylating agents", "Hormonal therapy", "Biologics", "Supportive care"]
+VINTRO13 = ("Clinical vignettes that open with a patient rather than a fact. The topic quizzes test the drugs one at a time; "
+            "these ask which drug explains a new <b>toxicity</b>, which <b>antidote</b> or protective drug belongs, what to "
+            "<b>monitor</b> before the next cycle and what to <b>teach</b>. The last sentence decides the answer, so read it twice. "
+            "Expect the classic contrasts: hemorrhagic cystitis and mesna, anthracycline cardiomyopathy and dexrazoxane, the "
+            "methotrexate antidotes, the vinca alkaloid that must never go intrathecally, and the neutropenic patient. "
+            "<b>No doses</b> are asked, and no question asks which cancer a drug treats. Every option carries its own reason, "
+            "correct and incorrect alike, and every question cites its slide.")
+
+
 VCHIPS11 = ["Pneumonia", "Tuberculosis", "Anaphylaxis", "Asthma", "Inhalers", "Smoking cessation"]
 VINTRO11 = ("Clinical vignettes that open with a patient rather than a fact. The topic quizzes test the drugs one at a time; "
             "these ask what you would <b>choose</b> for the setting, what you would <b>avoid</b>, which drug explains a new "
@@ -227,13 +330,15 @@ def vignettes(setfile, stem, topic_title, topic_h1, chips, intro):
 
 def main():
     want = set(a for a in sys.argv[1:] if not a.startswith("-"))
-    known = {t[0] for t in TOPICS + TOPICS10 + TOPICS11} | {"v9", "v10", "v11"}
+    known = {t[0] for t in TOPICS + TOPICS10 + TOPICS11 + TOPICS12 + TOPICS13} | {"v9", "v10", "v11", "v12", "v13"}
     bad = want - known
     if bad:
         sys.exit("unknown key(s): %s (known: %s)" % (", ".join(sorted(bad)), ", ".join(sorted(known))))
     topics(TOPICS, SUB, NOTE, want)
     topics(TOPICS10, SUB10, NOTE10, want)
     topics(TOPICS11, SUB11, NOTE11, want)
+    topics(TOPICS12, SUB12, NOTE12, want)
+    topics(TOPICS13, SUB13, NOTE13, want)
     if not want or "v9" in want:
         vignettes("pharm_e3_vignette_sets.json", "pharm-e3-vignettes", "Diuretics and Heart Failure Drugs",
                   "Diuretics &amp; Heart Failure Drugs", VCHIPS, VINTRO)
@@ -243,6 +348,12 @@ def main():
     if not want or "v11" in want:
         vignettes("pharm_e3_l11_vignette_sets.json", "pharm-e3-pulmonary-vignettes",
                   "Pulmonary Infections, Asthma and Chronic Obstructive Pulmonary Disease", "Pulmonary Infections, Asthma &amp; Chronic Obstructive Pulmonary Disease", VCHIPS11, VINTRO11)
+    if not want or "v12" in want:
+        vignettes("pharm_e3_l12_vignette_sets.json", "pharm-e3-hematologic-vignettes", "Hematologic Drugs",
+                  "Hematologic Drugs", VCHIPS12, VINTRO12)
+    if not want or "v13" in want:
+        vignettes("pharm_e3_l13_vignette_sets.json", "pharm-e3-oncology-vignettes", "Oncology Drugs",
+                  "Oncology Drugs", VCHIPS13, VINTRO13)
 
 
 if __name__ == "__main__":
