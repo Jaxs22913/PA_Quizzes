@@ -378,7 +378,7 @@ window.__themeKit = (function () {
       var y = 2 + 4 * sag * t * (1 - t);
       groups[i % G] += '<i class="th-bulb" style="left:' + x.toFixed(1) + "px;top:" + y.toFixed(1) + "px;--c:" + COLORS[i % COLORS.length] + '"></i>';
     }
-    for (i = 0; i < G; i++) html += '<div class="th-grp" style="--d:' + (-(i * 0.34)).toFixed(2) + 's">' + groups[i] + "</div>";
+    for (i = 0; i < G; i++) html += '<div class="th-grp" style="--d:' + (-(i * 0.3)).toFixed(2) + 's">' + groups[i] + "</div>";
     host.innerHTML = html;
     place();
   }

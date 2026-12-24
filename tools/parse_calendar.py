@@ -21,6 +21,13 @@ MONTH_NUM = {m: i + 1 for i, m in enumerate(
 # Course detection. Order matters: "PD II" must beat a bare "PD", and the
 # calendar itself misspells PDM I as "PMD I" on three of its four exam entries.
 COURSES = [
+    # Spring 2027. None of these can match a "... I" title, or the other way round.
+    ("cms-3",        re.compile(r"\bCMS\s*III\b", re.I)),
+    ("cms-2",        re.compile(r"\bCMS\s*II\b", re.I)),
+    ("clin-path-2",  re.compile(r"\bClin(?:ical)?\s*Path(?:ophysiology)?\s*II\b", re.I)),
+    ("pharm-2",      re.compile(r"\bPharm(?:acology)?\s*II\b", re.I)),
+    ("pdm-2",        re.compile(r"\bP[DM]M\s*II\b|\bPMD\s*II\b", re.I)),
+    ("physical-diagnosis-3", re.compile(r"\bPD\s*III\b", re.I)),
     ("cms-1",        re.compile(r"\bCMS\s*I\b", re.I)),
     ("clin-path-1",  re.compile(r"\bClin(?:ical)?\s*Path(?:ophysiology)?\s*I\b", re.I)),
     ("pharm-1",      re.compile(r"\bPharm\s*I\b", re.I)),
@@ -61,10 +68,10 @@ def course_of(title):
     return None
 
 
-def parse():
+def parse(src=SRC, months=MONTHS):
     events = []
-    for fn in MONTHS:
-        doc = fitz.open(os.path.join(SRC, fn))
+    for fn in months:
+        doc = fitz.open(os.path.join(src, fn))
         lines = []
         for page in doc:
             lines += [l.rstrip() for l in page.get_text().split("\n")]

@@ -8,6 +8,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_guide_links as BG      # load_questions: how many questions a page holds
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER_CLASS = [
+    # the Spring courses first, or the "I" patterns below would swallow them
+    (r"^Physical Diagnosis (3|III)\b", "physical-diagnosis-3"), (r"^Pharmacology (2|II)\b", "pharm-2"),
+    (r"^Clinical Medicine and Surgery (3|III)\b", "cms-3"), (r"^Clinical Medicine and Surgery (2|II)\b", "cms-2"),
+    (r"^Clinical Path\w* (2|II)\b", "clin-path-2"), (r"^Principles of Diagnostic Medicine (2|II)\b", "pdm-2"),
     (r"^Physical Diagnosis 2", "physical-diagnosis-2"), (r"^Pharmacology", "pharm-1"),
     (r"^Clinical Medicine", "cms-1"), (r"^Clinical Path", "clin-path-1"),
     (r"^Principles of Diagnostic Medicine", "pdm-1"), (r"^Microbiology", "microbiology"),

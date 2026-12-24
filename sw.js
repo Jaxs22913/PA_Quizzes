@@ -36,6 +36,9 @@ self.addEventListener("activate", (event) => {
       .then(() => caches.open(CACHE_NAME))
       .then((c) => c.keys().then((reqs) => Promise.all(reqs.filter((r) => r.url.includes("/_e/")).map((r) => c.delete(r)))))
       .catch(() => {})
+      // let a page's request start while this worker is still waking up (2026-12-24)
+      .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable())
+      .catch(() => {})
       .then(() => self.clients.claim())
   );
 });
@@ -77,8 +80,10 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/audio/")) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
         return res;
       }))
     );
@@ -93,11 +98,18 @@ self.addEventListener("fetch", (event) => {
   // come back as a tiny 304 instead of a full re-download. With "no-store" every
   // page re-downloaded theme.js (119 KB) and Pip in full, which on slow Wi-Fi
   // left the Start button on screen for seconds before theme.js had run.
+  // A page navigation uses the preloaded response when the browser has one; HTML is sent
+  // "max-age=0, must-revalidate", so that request asks the server just the same.
+  // Only good answers are kept: a 404 or a server error must never replace the saved
+  // copy a student may need offline.
   event.respondWith(
-    fetch(req, { cache: "no-cache" })
+    Promise.resolve(event.preloadResponse).catch(() => null)
+      .then((pre) => pre || fetch(req, { cache: "no-cache" }))
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req))

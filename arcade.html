@@ -150,7 +150,7 @@
       semesters: reg.all,
       activeId: activeSemesterId(),
       onPick: function (id) {
-        try { localStorage.setItem(SEMESTER_KEY, id); } catch (e) {}
+        reg.remember(id);
         renderHome();
       }
     });

@@ -24,6 +24,34 @@ EXPORT_PDF = _exports[-1] if _exports else None
 EXPORT_FROM = EXPORTS[0][1] if EXPORTS else "9999-12-31"   # monthly PDFs before this
 
 
+# Later terms (2026-12-24). Fall keeps its own hand-tuned path. Every other
+# "<Term> Semester - <year>" folder needs no code: drop in month print-outs
+# ("January.pdf" ...) and/or "Outlook export <date>.pdf"; the year and the semester
+# id come from the folder name, matched to the labels in semesters.js.
+_CAL = os.path.expanduser("~/Desktop/PA Quizzes/Calendars")
+_MONTHS = "January February March April May June July August September October November December".split()
+
+
+def later_term_events(cal=_CAL):
+    js = open(_REPO + "/semesters.js", encoding="utf-8").read()
+    out = []
+    for sid, label in re.findall(r'id:\s*"([^"]+)",\s*label:\s*"([^"]+)"', js):
+        folder = os.path.join(cal, label.replace("\u2013", "-"))
+        if sid in ("summer-1-2026", "fall-2026") or not os.path.isdir(folder):
+            continue
+        exps = sorted(glob.glob(folder + "/Outlook export *.pdf"))
+        parsed = [parse_calendar_export.parse(p, int(label[-4:])) for p in exps]
+        firsts = [min(e["date"] for e in es) for es in parsed] + ["9999-12-31"]
+        months = [m + ".pdf" for m in _MONTHS if os.path.exists(os.path.join(folder, m + ".pdf"))]
+        evs = [e for e in (parse(folder, months) if months else []) if e["date"] < firsts[0]]
+        for i, es in enumerate(parsed):
+            evs += [e for e in es if firsts[i] <= e["date"] < firsts[i + 1]]
+        print("%s: %d events from %d month print-out(s), %d export(s)" % (sid, len(evs), len(months), len(exps)),
+              file=sys.stderr)
+        out += [dict(e, semester=sid) for e in evs]
+    return out
+
+
 def export_events():
     """The exports' events, each export from its first date to the next one's."""
     out = []
@@ -180,7 +208,7 @@ def apply_moves(out):
 def main():
     evs = [e for e in parse() if e["date"] < EXPORT_FROM]
     seen = set()
-    for e in export_events():
+    for e in export_events() + later_term_events():
         k = (e["date"], e["title"])   # the export lists both halves of a lunch-split session
         if k in seen:
             continue
@@ -195,8 +223,8 @@ def main():
     for e in evs:
         title = tidy(e["title"])
         course = e["course"]
-        sem = "fall-2026" if e["date"] >= FALL_START else "summer-1-2026"
-        if course is None:
+        sem = e.get("semester") or ("fall-2026" if e["date"] >= FALL_START else "summer-1-2026")
+        if course is None and not e.get("semester"):   # Summer I names, never a later term's
             for rx, cid in SUMMER_COURSE:
                 if rx.search(title):
                     course = cid

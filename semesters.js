@@ -13,7 +13,10 @@
      3. That's it — the switcher, the progress bar, search scoping, the guides
         page, Arcade's class tabs and the Group Study picker all follow.
 
-   Once a term actually STARTS, one more manual step: move its block to the top
+   A term with an empty `classes` list is never the one a page opens on (see
+   home() below): until its courses are listed here, visitors keep landing on the
+   last term that has something in it. Once a term's classes ARE listed, one more
+   manual step: move its block to the top
    of #semester-card in index.html and give `hidden` back to the term that just
    ended. Everything is toggled by home.js, but only after it runs, so whichever
    block is unhidden in the markup is what paints first — leave a finished term
@@ -102,10 +105,14 @@
       label: "Spring Semester – 2027",
       short: "Semester 3",
       estimated: true,
-      start: "2027-01-11",
+      // Still an estimate, but a sourced one (2026-12-24): the university registrar's
+      // Winter 2027 term is Jan 4 - May 2, and its Fall 2026 dates (Aug 17 - Dec 6)
+      // were exactly the ones our Fall syllabi printed. `end` leaves the week after
+      // for retests and remediation, as Fall did.
+      start: "2027-01-04",
       end: "2027-05-07",
       lastClassDay: "2027-04-30",
-      totalWeeks: 16,
+      totalWeeks: 17,
       classes: []
     },
     {
@@ -169,13 +176,40 @@
      not follow you to the next, because reviewing old material is a detour,
      not a new home.
 
+     "For that visit" is sessionStorage, written by remember(). Without it the
+     Arcade re-asked this function right after a pick, was told the finished term
+     had ended, and never drew its decks (found 2026-12-24).
+
+     A saved term with no classes is ignored too: from Dec 12 the homepage opened
+     on empty Spring for everyone and saved that as though it had been chosen.
+
      Nothing needs editing at the next rollover; the dates already say which
      term is which. Callers still have to check that they can actually DISPLAY
      the answer -- a page may not have a block for every term. */
   function preferred(saved, now) {
+    var visit = null;
+    try { visit = sessionStorage.getItem("visitSemester"); } catch (e) {}
+    if (visit && byId(visit)) return visit;
     var sem = saved ? byId(saved) : null;
-    if (sem && (now || new Date()) <= endOf(sem)) return sem.id;
-    return current(now).id;
+    if (sem && sem.classes.length && (now || new Date()) <= endOf(sem)) return sem.id;
+    return home(now).id;
+  }
+
+  /* The term to open on when nobody has chosen: the current one, unless it has no
+     classes yet -- then the latest term that does. current() itself stays purely
+     about dates, for the callers that mean "what does the calendar say". */
+  function home(now) {
+    var cur = current(now);
+    for (var i = SEMESTERS.indexOf(cur); i >= 0; i--) {
+      if (SEMESTERS[i].classes.length) return SEMESTERS[i];
+    }
+    return cur;
+  }
+
+  /* Call when a person PICKS a term (never for the term a page opened on). */
+  function remember(id) {
+    try { sessionStorage.setItem("visitSemester", id); } catch (e) {}
+    try { localStorage.setItem("activeSemester", id); } catch (e) {}
   }
 
   /* Two surfaces spell the same class differently: the Arcade's tab id for
@@ -206,20 +240,31 @@
     // Physical Diagnosis 2 must be tested before Physical Diagnosis, which
     // would otherwise swallow it and file every Fall folder under Summer I.
     [/^Physical Diagnosis 2/i, "physical-diagnosis-2"],
+    [/^Physical Diagnosis (3|III)\b/i, "physical-diagnosis-3"],
     [/^Physical Diagnosis/i, "physical-diagnosis"],
     [/^CAM.?Nutrition/i, "cam-nutrition"],
     [/^Nutrition Class/i, "cam-nutrition"],
     // Likewise Pharmacology I vs Pharmacodynamics: both start "Pharma".
     [/^Pharmacodynamics/i, "pharmacodynamics"],
+    // The Spring courses (II, III) come before the Fall ones for the same reason.
+    // Their ids are ready here; a course only appears once it is in a term's `classes`.
+    [/^Pharmacology (2|II)\b/i, "pharm-2"],
     [/^Pharmacology/i, "pharm-1"],
     [/^Intro to PA/i, "intro-pa"],
     // Both spellings for the two courses the school abbreviates: content
     // folders use the full name, but the calendar and the school's own
     // paperwork say CMS and PDM, so either can turn up in a path.
+    [/^Clinical Medicine( and | ?& ?)Surgery (3|III)\b/i, "cms-3"],
+    [/^Clinical Medicine( and | ?& ?)Surgery (2|II)\b/i, "cms-2"],
     [/^Clinical Medicine( and | ?& ?)Surgery/i, "cms-1"],
+    [/^CMS (3|III)\b/i, "cms-3"],
+    [/^CMS (2|II)\b/i, "cms-2"],
     [/^CMS/i, "cms-1"],
+    [/^Clinical Path[a-z]* (2|II)\b/i, "clin-path-2"],
     [/^Clinical Path/i, "clin-path-1"],
+    [/^Principles of Diagnostic Medicine (2|II)\b/i, "pdm-2"],
     [/^Principles of Diagnostic Medicine/i, "pdm-1"],
+    [/^PDM (2|II)\b/i, "pdm-2"],
     [/^PDM/i, "pdm-1"],
     [/^Microbiology/i, "microbiology"],
     [/^Interpretation of Medical Literature/i, "med-lit"]
@@ -242,6 +287,8 @@
     all: SEMESTERS,
     current: current,
     preferred: preferred,
+    home: home,
+    remember: remember,
     byId: byId,
     ofClass: ofClass,
     classOfPath: classOfPath,

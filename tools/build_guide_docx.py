@@ -78,6 +78,12 @@ CLASS_DIRS = {
     "physical-diagnosis-2": "Physical Diagnosis 2 Exam",
     "clin-path-1":          "Clinical Pathophysiology I Exam",
     "med-lit":              "Interpretation of Medical Literature Exam",
+    "cms-2":                "Clinical Medicine and Surgery II Exam",
+    "cms-3":                "Clinical Medicine and Surgery III Exam",
+    "pdm-2":                "Principles of Diagnostic Medicine II Exam",
+    "pharm-2":              "Pharmacology II Exam",
+    "physical-diagnosis-3": "Physical Diagnosis 3 Exam",
+    "clin-path-2":          "Clinical Pathophysiology II Exam",
 }
 
 
