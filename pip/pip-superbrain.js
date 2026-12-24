@@ -48,7 +48,8 @@
 
   // can this browser read a reply as it arrives? (old ones get the whole answer at once, as before)
   function canStream() { return !!(window.ReadableStream && window.TextDecoder && window.Response && "body" in Response.prototype); }
-  function call(path, body, onDelta, onEvent) {
+  // sse: ask for a stream with the Accept header; a helper that doesn't know it answers in plain JSON as before
+  function call(path, body, onDelta, onEvent, sse) {
     var u = user();
     if (!u) return Promise.resolve({ ok: false, code: "signed_out" });
     // give up after 30 s: Clawd waits for the answer, but not for one that is never coming
@@ -57,7 +58,8 @@
       if (ctl) timer = setTimeout(function () { timedOut = true; ctl.abort(); }, 30000);
       return fetch(endpoint() + path, {
         method: body ? "POST" : "GET",
-        headers: { authorization: "Bearer " + tok, "content-type": "application/json" },
+        headers: sse ? { authorization: "Bearer " + tok, "content-type": "application/json", accept: "text/event-stream" }
+                     : { authorization: "Bearer " + tok, "content-type": "application/json" },
         body: body ? JSON.stringify(body) : undefined,
         signal: ctl ? ctl.signal : undefined
       });
@@ -185,9 +187,11 @@
   // invite-only: a classmate enters the class code once and the server adds their account
   function join(code) { return call("/v1/join", { code: clip(String(code || "").trim(), 64) }).then(function (r) { statusP = null; return r; }); }
   // OSCE practice: the station routes only. The grading is always a stream (progress events, then done or error).
+  // A turn with onEvent is streamed where the browser can: "say" {text}, the patient's first sentence, then the reply.
   function osce(what, body, onEvent) {
     if (!/^(status|start|turn|grade)$/.test(what)) return Promise.resolve({ ok: false, code: "bad_route" });
     if (what === "grade" && !canStream()) return Promise.resolve({ ok: false, code: "old_browser", message: "This browser can't receive the grading. Try an up-to-date Chrome, Edge or Safari." });
+    if (what === "turn" && onEvent && canStream()) return call("/v1/osce/turn", body, null, onEvent, true);
     return call("/v1/osce/" + what, what === "status" ? undefined : body, null, what === "grade" ? (onEvent || function () {}) : null);
   }
   // Google's natural voice for one line: {ok: true, blob} or {ok: false, code} (the page falls back to the free voices)
