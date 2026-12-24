@@ -989,9 +989,12 @@
   var early = null, earlyN = 0, lastAsk = 0, earlyTimer = 0;
   function sameWords(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim(); }
   function heardNow() { return (heardFinal + " " + heardInterim).replace(/\s+/g, " ").trim(); }
-  function askHelper(turns) {
+  // onSay gets the patient's first sentence as soon as it is written, while the rest of the reply is still coming
+  // (2026-12-24); it is always how the finished first line starts. An older helper or browser just never calls it.
+  function askHelper(turns, onSay) {
     lastAsk = Date.now(); S.asks = (S.asks || 0) + 1;
-    return SB().osce("turn", { station: S.st, case: S.c.id, session: S.session, rules: S.rules, turns: turns });
+    return SB().osce("turn", { station: S.st, case: S.c.id, session: S.session, rules: S.rules, turns: turns },
+      function (ev, d) { if (ev === "say" && d && typeof d.text === "string" && d.text) onSay(d.text); });
   }
   function askEarly() {
     if (!S || S.over || S.busy || S.phase === "present" || S.talk === "typed") return;
@@ -1000,9 +1003,13 @@
     if (earlyN >= 2 || S.asks >= 160 || Date.now() - lastAsk < 450) return;   // the helper: 0.4 s apart
     earlyN++;
     var e = early = { key: key };
-    e.p = askHelper(requestTurns({ r: "s", t: t.slice(0, 1990), at: elapsed() })).then(function (r) {
+    e.p = askHelper(requestTurns({ r: "s", t: t.slice(0, 1990), at: elapsed() }), function (say) {
+      e.said = say;
+      if (e.go) e.go(say);                              // the student has finished: speak it now
+      else if (early === e && !S.busy && !S.over) S.ready = { t: say, p: prepare(say, "p") };
+    }).then(function (r) {
       // in before the pause is over: get the patient's first line ready to speak too
-      if (early === e && r && r.ok && !S.busy && !S.over) {
+      if (early === e && !e.said && r && r.ok && !S.busy && !S.over) {
         var first = (r.lines || []).filter(function (l) { return l.r === "P"; })[0];
         if (first) S.ready = { t: first.t, p: prepare(first.t, "p") };
       }
@@ -1014,17 +1021,28 @@
     pauseMic();
     setMicState('Patient is answering <span class="thinking"><i></i><i></i><i></i></span>');
     var startedAt = S.session, sentLen = S.turns.length, last = S.turns[sentLen - 1];
-    var pre = !retry && early && last && last.r === "s" && early.key === sameWords(last.t) + "|" + (sentLen - 1) ? early.p : null;
+    var asked = !retry && early && last && last.r === "s" && early.key === sameWords(last.t) + "|" + (sentLen - 1) ? early : null;
+    var pre = asked ? asked.p : null, head = null;
     early = null;
     if (!pre) S.ready = null;
+    // the first sentence, spoken while the rest is on its way; playReply() carries on from it
+    function begin(t) {
+      if (head || !S || S.session !== startedAt || S.over || S.phase === "present") return;
+      var p = S.ready && S.ready.t === t ? S.ready.p : prepare(t, "p");
+      S.ready = null;
+      head = { t: t, node: addLine("p", patientName(), esc(t)), cuts: S.cuts || 0 };
+      head.done = speakLine(p, head.node);
+    }
+    if (asked) { if (asked.said) begin(asked.said); else asked.go = begin; }
     // the helper refuses a turn within 0.4 s of the one before (a dropped early ask included)
     var wait = pre ? 0 : Math.max(0, lastAsk + 450 - Date.now());
-    (pre || new Promise(function (ok) { setTimeout(ok, wait); }).then(function () { return askHelper(requestTurns()); })).then(function (r) {
+    (pre || new Promise(function (ok) { setTimeout(ok, wait); }).then(function () { return askHelper(requestTurns(), begin); })).then(function (r) {
       if (!S || S.session !== startedAt || S.over) return;
       if (S.phase === "present") { if (r && r.ok) S.turns.splice(sentLen, 0, { r: "a", t: r.reply, at: elapsed() }); S.busy = false; return; }
       if (!r || !r.ok) {
         if (r && r.code === "osce_gap" && !retry) return setTimeout(function () { sendTurn(true); }, 700);
         S.busy = false;
+        if (head) { stopAudio(); head.node.remove(); }          // the reply broke off after its first sentence
         if (r && r.code === "osce_turns") { addLine("err", "", esc(r.message || "This station has reached its limit of turns.")); return toPresentation("Please give your one-minute presentation."); }
         if (r && r.code === "osce_session") { addLine("err", "", esc(r.message || "This station has ended.")); return toPresentation(); }
         var e = addLine("err", "", esc((r && r.message) || "The patient didn't answer. Check your connection.") + ' <button type="button" class="btn quiet small">Ask again</button>');
@@ -1033,20 +1051,35 @@
       }
       // after the words it answers: anything said while it was on its way comes next, as the student's next turn
       S.turns.splice(sentLen, 0, { r: "a", t: r.reply, at: elapsed() });
-      playReply(r.lines || []).then(function () {
+      playReply(r.lines || [], head).then(function () {
         S.busy = false;
         if (S.over || S.phase === "present") return;
         if (S.pending) sendTurn(); else resumeMic();
       });
     });
   }
-  // the reply's lines in order. Only the patient speaks (Jaxon: "Remove the facilitaor and just do the patient"):
+  function speakLine(p, node) {
+    return p.then(function (play) {
+      if (S.over || S.phase === "present") return;
+      node.classList.add("speaking");
+      setMicState(patientName() + " is speaking…");
+      return play().then(function () { node.classList.remove("speaking"); });
+    });
+  }
+  // the reply's lines in order (head: the first sentence, already on the screen and being spoken). Only the patient speaks (Jaxon: "Remove the facilitaor and just do the patient"):
   // findings and notes show on the screen at once and are never read aloud.
-  function playReply(lines) {
-    var said = [];
+  function playReply(lines, head) {
+    var said = [], first = head ? lines.filter(function (l) { return l.r === "P"; })[0] : null;
+    if (first && first.t.indexOf(head.t) !== 0) { stopAudio(); head.node.remove(); head = first = null; }   // never expected: say the line whole
     lines.forEach(function (l) {
       S.log.push({ r: l.r, t: l.t, at: elapsed(), name: l.name });
-      if (l.r === "P") said.push({ t: l.t, node: addLine("p", patientName(), esc(l.t)) });
+      if (l === first) {
+        head.node.innerHTML = '<span class="who">' + esc(patientName()) + "</span>" + esc(l.t);
+        var rest = l.t.slice(head.t.length).trim();
+        // cut off by the student (hold-to-talk, typing): the rest of that line is not spoken over them
+        if (rest) said.push({ t: rest, node: head.node, unless: function () { return (S.cuts || 0) !== head.cuts; } });
+      }
+      else if (l.r === "P") said.push({ t: l.t, node: addLine("p", patientName(), esc(l.t)) });
       else if (l.r === "X") addLine("x", "Finding", '<span class="mname">' + esc(l.name || "") + ":</span> " + esc(l.t));
       else if (l.r === "T") {
         var card = addLine(l.here ? "t" : "t away", l.here ? "Result" : "Test", testCard(l)), pic = card.querySelector("img");
@@ -1055,23 +1088,19 @@
       else addLine("f", "Note", esc(l.t));
     });
     // prepare each line's audio as soon as the one before it starts playing
-    var chain = Promise.resolve();
+    var chain = head ? head.done : Promise.resolve();
     var preps = [];
     function prep(i) {
       if (i < said.length && !preps[i]) preps[i] = i === 0 && S.ready && S.ready.t === said[0].t ? S.ready.p : prepare(said[i].t, "p");
       if (i === 0) S.ready = null;
       return preps[i];
     }
+    if (head && said.length) prep(0);       // the rest is made while the first sentence plays
     said.forEach(function (l, i) {
       chain = chain.then(function () {
-        if (S.over || S.phase === "present") return;
+        if (S.over || S.phase === "present" || (l.unless && l.unless())) return;
         var p = prep(i); prep(i + 1);
-        return p.then(function (play) {
-          if (S.over || S.phase === "present") return;
-          l.node.classList.add("speaking");
-          setMicState(patientName() + " is speaking…");
-          return play().then(function () { l.node.classList.remove("speaking"); });
-        });
+        return speakLine(p, l.node);
       });
     });
     return chain;
@@ -1205,6 +1234,7 @@
     if (e) e.preventDefault();
     if (holding) return;
     holding = true;
+    S.cuts = (S.cuts || 0) + 1;
     stopAudio();
     startRec();
   }
@@ -1228,6 +1258,7 @@
   $("typed").addEventListener("submit", function (e) {
     e.preventDefault();
     var v = $("typed-in").value; $("typed-in").value = "";
+    if (S) S.cuts = (S.cuts || 0) + 1;
     stopAudio();
     studentSays(v);
   });
