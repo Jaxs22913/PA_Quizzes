@@ -25,7 +25,8 @@
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var DOWL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var COLORS = ["--a-blue", "--a-violet", "--a-amber", "--a-teal", "--a-green", "--a-crimson", "--muted"];
-  var CLASS_COLOR = { "cms-1": 0, "pdm-1": 1, "microbiology": 2, "pharm-1": 3, "physical-diagnosis-2": 4, "clin-path-1": 5, "med-lit": 6 };
+  var CLASS_COLOR = { "cms-1": 0, "pdm-1": 1, "microbiology": 2, "pharm-1": 3, "physical-diagnosis-2": 4, "clin-path-1": 5, "med-lit": 6,
+    "cms-2": 0, "pdm-2": 1, "cms-3": 2, "pharm-2": 3, "physical-diagnosis-3": 4, "clin-path-2": 5 };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

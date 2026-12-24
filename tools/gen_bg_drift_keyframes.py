@@ -12,6 +12,9 @@ Choose N so one step changes a color by about one level of 255 or less (invisibl
   arcade.css bg-drift       (saturated 26 s mode-color drift)                         steps(16) -> about 25 a second
   arcade.css bg-drift-soft  (its pale 16 s seasonal tints)                            steps(6)
 
+2026-12-24: every N above was halved (6 -> 3, 16 -> 8): the drift was still most of the idle cost of the home
+page and the Arcade. One step is now at most about two levels of 255.
+
 Usage: python3 tools/gen_bg_drift_keyframes.py STEPS [INDENT]   then paste between the @keyframes braces.
 """
 import sys

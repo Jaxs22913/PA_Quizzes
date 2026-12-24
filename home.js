@@ -550,7 +550,8 @@ document.querySelectorAll(".semester").forEach(semester => {
 
       var pickers = [];
 
-      function show(id) {
+      // `auto` = the term the page opened on, not one the person picked: never saved
+      function show(id, auto) {
         Object.keys(blocks).forEach(function (k) {
           blocks[k].classList.toggle("hidden", k !== id);
         });
@@ -558,7 +559,7 @@ document.querySelectorAll(".semester").forEach(semester => {
         // heading is right whichever block you land on
         pickers.forEach(function (p) { p.setActive(id); });
         window.__activeSemester = id;
-        try { localStorage.setItem("activeSemester", id); } catch (e) {}
+        if (!auto) reg.remember(id);
         // search results are scoped to the visible semester, so re-run them
         var input = document.getElementById("site-search");
         if (input && input.value.trim() && window.__runSearch) window.__runSearch(input.value);
@@ -571,7 +572,7 @@ document.querySelectorAll(".semester").forEach(semester => {
       // Which term to open on -- the rule lives in the registry, because the
       // guides page and the Arcade share this same saved key and have to agree.
       var initial = reg.preferred(saved);
-      if (!blocks[initial]) initial = reg.current().id;
+      if (!blocks[initial]) initial = reg.home().id;
       if (!blocks[initial]) initial = present.length ? present[0].id : null;
 
       if (present.length < 2) {
@@ -598,7 +599,7 @@ document.querySelectorAll(".semester").forEach(semester => {
         pickers.push(picker);
       });
 
-      show(initial);
+      show(initial, true);
     })();
 
     (function () {

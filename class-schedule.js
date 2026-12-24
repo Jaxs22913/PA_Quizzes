@@ -21,7 +21,7 @@
      the school's typing leaves behind. */
   function shorten(title) {
     var t = title
-      .replace(/^(CMS|PDM|PMD|Pharm|Clin(?:ical)?\s*Path(?:ophysiology)?|PD)\s*I{1,2}\b\s*[-–—:]?\s*/i, "")
+      .replace(/^(CMS|PDM|PMD|Pharm|Clin(?:ical)?\s*Path(?:ophysiology)?|PD)\s*I{1,3}\b\s*[-–—:]?\s*/i, "")
       .replace(/^Microbiology\s*[-–—:]?\s*/i, "")
       .replace(/^Interpretation of Med(?:ical)?\s*Lit(?:erature)?\s*[-–—:]?\s*/i, "");
     /* Lecture ranges first: "(10-14)" -> "(10–14)". This has to run BEFORE the
