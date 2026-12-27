@@ -1,14 +1,12 @@
-/* Exam roadmap for a class that has no quizzes yet.
+/* The exams still to come, on the homepage and the Guides page.
 
-   A new semester's tabs are empty for weeks -- the courses exist and the exam
-   dates are known long before any lecture is posted. An empty tab reads as
-   broken, so each one shows that course's exams from calendar-data.js until
-   there is something to actually study.
+   Exam dates and the lectures each exam covers are known long before any lecture is posted, and an empty tab
+   reads as broken. So every class lists its upcoming exams from calendar-data.js, each one opening to the
+   lectures it covers.
 
-   It stands aside the moment real content arrives: a panel containing an
-   .exam-section is left completely alone, so adding the first quiz to a class
-   retires its roadmap automatically, one class at a time. Nothing to remember
-   to delete later. */
+   It steps aside exam by exam (2026-12-27; it used to be class by class): an exam that has a real .exam-section
+   on the homepage, or a real .guide-subgroup on the Guides page, is left out here, and so is one already sat.
+   Nothing to remember to delete later. */
 (function () {
   "use strict";
 
@@ -30,8 +28,8 @@
        deliberately lists only hyphen and em-dash, so it cannot undo the
        en-dash just inserted here. */
     t = t.replace(/(\d)\s*[-–]\s*(\d)/g, "$1–$2");
-    // "EXAM #2- Ophthalmology" -> "Exam #2 — Ophthalmology"
-    t = t.replace(/\s*[-—]\s*/g, " — ").replace(/#\s+/g, "#").replace(/\s{2,}/g, " ");
+    // "EXAM #2- Ophthalmology" -> "Exam #2 — Ophthalmology"; "Acid-Base" and "OB-GYN" keep their hyphen
+    t = t.replace(/\s*—\s*|\s+-\s*|-\s+|(#\d+)-/g, "$1 — ").replace(/#\s+/g, "#").replace(/\s{2,}/g, " ");
     t = t.replace(/\bEXAM\b/g, "Exam").replace(/\bRETEST\b/g, "Retest")
          .replace(/\bCOURSE REMEDIATION EXAM\b/gi, "Course Remediation Exam");
     return t.trim().replace(/^—\s*/, "");
@@ -51,48 +49,72 @@
 
   var today = ymd(new Date());
 
+  // "Exam 1" or "GI OSCE", what it is on, and the lecture range, from "CMS II - EXAM #1 - GI (Lectures 1-7)"
+  function describe(e) {
+    var t = shorten(e.t), m = /^Exam\s*#(\d+)\s*(?:—\s*)?([^(]*)(?:\((.*)\))?/i.exec(t);
+    if (!m) return { key: t.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: t, topic: "", covers: "" };
+    var covers = (m[3] || "").replace(/Lectures (\d+)$/, "Lecture $1").replace(/\bLab (\d+–)/, "Labs $1");
+    return { key: m[1], num: +m[1], name: "Exam " + m[1], topic: m[2].trim(), covers: covers };
+  }
+  function inRange(n, text, word) {
+    var m = new RegExp(word + "s? (\\d+)(?:–(\\d+))?").exec(text);
+    return !!m && n >= +m[1] && n <= +(m[2] || m[1]);
+  }
+  // The lectures (and labs) an exam covers, once each, in number order
+  function covered(cls, d) {
+    var seen = {};
+    return cal.all.filter(function (e) {
+      if (e.c !== cls || (e.k !== "lecture" && e.k !== "lab")) return false;
+      var n = /#(\d+)/.exec(e.t), k = e.k + (n && n[1]);
+      if (!n || seen[k] || !inRange(+n[1], d.covers, e.k === "lab" ? "Lab" : "Lecture")) return false;
+      seen[k] = 1; return true;
+    }).map(function (e) {
+      var n = +/#(\d+)/.exec(e.t)[1];
+      // the topic only: lecturer names on the calendar have been wrong before, and many still say TBD
+      var topic = shorten(e.t).replace(/^(LECTURE|LAB)( GROUP)?\s*(#\d+)?\s*—?\s*/i, "").replace(/^#\d+\s*—\s*/, "").replace(/\s*—?\s*#\d+.*$/, "").replace(/\s*—\s*TBD.*$/, "");
+      return { n: n, lab: e.k === "lab", topic: topic, d: e.d };
+    }).sort(function (a, b) { return a.lab - b.lab || a.n - b.n; });
+  }
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
+  function toCome(cls) { return cal.all.filter(function (e) { return e.c === cls && e.k === "exam" && e.d >= today; }); }
+
+  /* ----- homepage: one closed section per exam ----- */
   document.querySelectorAll(".tab-panel[data-class]").forEach(function (panel) {
-    // Real quizzes win. Also bail if something already rendered here.
-    if (panel.querySelector(".exam-section") || panel.querySelector(".class-schedule")) return;
-
-    var cls = panel.dataset.class;
-    var mine = cal.all.filter(function (e) { return e.c === cls; });
-    if (!mine.length) return;
-
-    // Retests are excluded on purpose: every block exam has one, and listing
-    // both doubles the roadmap with dates that only matter if you fail.
-    var graded = mine.filter(function (e) { return e.k === "exam" || e.k === "remediation"; });
-    if (!graded.length) return;
-
-    var lectures = mine.filter(function (e) { return e.k === "lecture"; }).length;
-
-    var wrap = document.createElement("div");
-    wrap.className = "class-schedule";
-
-    var lead = document.createElement("p");
-    lead.className = "cs-lead";
-    lead.innerHTML = "No quizzes yet — these appear as each lecture is posted. " +
-      "<b>" + lectures + "</b> lecture" + (lectures === 1 ? "" : "s") +
-      " and <b>" + graded.length + "</b> exam" + (graded.length === 1 ? "" : "s") +
-      " are on the academic calendar for this course.";
-    wrap.appendChild(lead);
-
-    var list = document.createElement("ol");
-    list.className = "cs-list";
-    graded.forEach(function (e) {
-      var li = document.createElement("li");
-      li.className = "cs-row" + (e.d < today ? " past" : "");
-      var dt = document.createElement("span");
-      dt.className = "cs-date";
-      dt.textContent = shortDate(e.d);
-      var ti = document.createElement("span");
-      ti.className = "cs-title";
-      ti.textContent = shorten(e.t);
-      li.appendChild(dt);
-      li.appendChild(ti);
-      list.appendChild(li);
+    var cls = panel.dataset.class, built = {};
+    panel.querySelectorAll(".exam-section > summary").forEach(function (s) {
+      var m = /Exam\s*(\d+)/i.exec(s.textContent); if (m) built[m[1]] = 1;
     });
-    wrap.appendChild(list);
-    panel.appendChild(wrap);
+    toCome(cls).forEach(function (e) {
+      var d = describe(e); if (built[d.key]) return;
+      var sec = el("details", "exam-section exam-planned"), sum = el("summary"), name = el("span");
+      name.textContent = d.name + (d.topic ? " — " + d.topic : "") + (d.covers ? " (" + d.covers + ")" : "");
+      sum.appendChild(name); sum.appendChild(el("span", "ep-date", shortDate(e.d))); sec.appendChild(sum);
+      var box = el("div", "exam-content"), list = covered(cls, d);
+      if (list.length) {
+        var ol = el("ol", "cs-list");
+        list.forEach(function (l) {
+          var li = el("li", "cs-row"); li.appendChild(el("span", "cs-date", shortDate(l.d)));
+          li.appendChild(el("span", "cs-title", (l.lab ? "Lab " : "") + l.n + ". " + l.topic)); ol.appendChild(li);
+        });
+        box.appendChild(ol);
+      }
+      box.appendChild(el("p", "cs-lead", d.num ? "Quizzes show up here as each lecture is posted." : "Practice stations and run-sheets for this one show up here."));
+      sec.appendChild(box); panel.appendChild(sec);
+    });
+  });
+
+  /* ----- Guides page: one card per exam, until that exam has real guides ----- */
+  document.querySelectorAll(".guide-group[data-class]").forEach(function (group) {
+    var cls = group.dataset.class, reg = window.Semesters, sem = reg && reg.ofClass ? reg.ofClass(cls) : null, grid = null;
+    toCome(cls).forEach(function (e) {
+      var d = describe(e);
+      if (group.querySelector('.guide-subgroup[data-exam="' + d.key + '"]')) return;
+      if (!grid) { var sg = el("div", "guide-subgroup"); sg.appendChild(el("p", "guide-subgroup-title", "Coming up")); grid = el("div", "guide-grid"); sg.appendChild(grid); group.appendChild(sg); }
+      var c = el("div", "guide-card planned"); if (sem) c.setAttribute("data-semester", sem.id || sem);
+      c.appendChild(el("span", "planned-badge", shortDate(e.d)));
+      c.appendChild(el("p", "guide-card-title", d.name + (d.topic ? " — " + d.topic : "")));
+      c.appendChild(el("p", "guide-card-desc", d.num ? (d.covers ? d.covers + ". " : "") + "The study guide, cram sheet and charts go here." : "The run-sheet and charts go here."));
+      grid.appendChild(c);
+    });
   });
 })();

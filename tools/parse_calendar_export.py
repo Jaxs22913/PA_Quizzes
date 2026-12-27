@@ -17,7 +17,7 @@ from parse_calendar import classify, course_of
 DAY = re.compile(r"^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})$")
 TIME = re.compile(r"^(All day|(\d{1,2}:\d{2} [AP]M) - (\d{1,2}:\d{2} [AP]M))$")
 TYPES = {"EXAM", "RETEST", "REMEDIATION", "LECTURE", "LAB/SIM", "OTHER", "DEADLINE", "NO CLASS"}
-SKIP = re.compile(r"^(PA Class of 2028 Academic Calendar.*|Page \d+|Day|Date|Time|Type|Event|Week of .*)$")
+SKIP = re.compile(r"^(PA Class of 2028 Academic Calendar.*|PA Class of 2028, .*As of .*|Page \d+|Day|Date|Time|Type|Event|Week of .*)$")
 MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
 
@@ -52,6 +52,12 @@ def parse(path, year=2026):
         e["title"] = re.sub(r"\s+", " ", e["title"]).strip()
         e["course"] = course_of(e["title"])
         e["type"] = classify(e["title"])
+        # The export's own Type column settles two things a title can't: "LAB - Female Breast and
+        # Pelvic Exam" is a lab, never a graded exam, and a NO CLASS day (Spring Break) is a holiday.
+        if e["xtype"] == "LAB/SIM" and e["type"] in ("exam", "retest", "remediation"):
+            e["type"] = "lab"
+        if e["xtype"] == "NO CLASS":
+            e["type"] = "holiday"
     return events
 
 

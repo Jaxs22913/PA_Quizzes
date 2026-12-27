@@ -17005,6 +17005,12 @@ function chainProgress(id) {
 // tab/exam-section pattern. deckIds fill in as real decks are authored per
 // class/exam.
 var DEMO_CLASSES = [
+  { id: "cms-2", name: "Clinical Medicine and Surgery II", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }, { name: "Exam 3", deckIds: [] }, { name: "Exam 4", deckIds: [] }, { name: "Exam 5", deckIds: [] }, { name: "Exam 6", deckIds: [] }, { name: "Exam 7", deckIds: [] }] },
+  { id: "cms-3", name: "Clinical Medicine and Surgery III", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }, { name: "Exam 3", deckIds: [] }, { name: "Exam 4", deckIds: [] }, { name: "Exam 5", deckIds: [] }, { name: "Exam 6", deckIds: [] }, { name: "Exam 7", deckIds: [] }, { name: "Exam 8", deckIds: [] }] },
+  { id: "pharm-2", name: "Pharmacology II", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }, { name: "Exam 3", deckIds: [] }, { name: "Exam 4", deckIds: [] }, { name: "Exam 5", deckIds: [] }] },
+  { id: "pdm-2", name: "Principles of Diagnostic Medicine II", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }, { name: "Exam 3", deckIds: [] }] },
+  { id: "physical-diagnosis-3", name: "Physical Diagnosis 3", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }] },
+  { id: "clin-path-2", name: "Clinical Pathophysiology II", exams: [{ name: "Exam 1", deckIds: [] }, { name: "Exam 2", deckIds: [] }] },
   { id: "microbiology", name: "Microbiology", exams: [
     { id: "exam1", name: "Exam 1", deckIds: ["mb-general-microbiology", "mb-antibiotics-resistance", "mb-microbe-human-interactions", "mb-transmission", "mb-host-defenses", "mb-specific-immunity"] },
     { id: "exam2", name: "Exam 2", deckIds: [

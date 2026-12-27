@@ -91,7 +91,7 @@
                 "physical-diagnosis-2", "clin-path-1", "med-lit"]
     },
 
-    /* The last two didactic terms have no syllabus yet, so these dates are
+    /* A didactic term with no calendar yet (Summer 2 now) has dates that are
        ESTIMATED from the usual academic calendar and are marked `estimated` —
        the UI says "dates to be confirmed" rather than stating them as fact.
        Replace them with the real ones (and drop the flag) as each calendar
@@ -104,16 +104,16 @@
       id: "spring-2027",
       label: "Spring Semester – 2027",
       short: "Semester 3",
-      estimated: true,
-      // Still an estimate, but a sourced one (2026-12-24): the university registrar's
-      // Winter 2027 term is Jan 4 - May 2, and its Fall 2026 dates (Aug 17 - Dec 6)
-      // were exactly the ones our Fall syllabi printed. `end` leaves the week after
-      // for retests and remediation, as Fall did.
+      // From the class's Outlook calendar, exported 2026-12-27 (the school calls the term
+      // Winter 2027): first day Jan 4, last course exam Apr 30 (CMS III #8), retests and
+      // remediation through May 7. Professor Shah finalizes it by Jan 4, so expect changes.
       start: "2027-01-04",
       end: "2027-05-07",
       lastClassDay: "2027-04-30",
       totalWeeks: 17,
-      classes: []
+      /* Most of the term first, as in Fall. CMS III starts Mar 15, when CMS II ends. */
+      classes: ["cms-2", "cms-3", "pharm-2", "pdm-2",
+                "physical-diagnosis-3", "clin-path-2"]
     },
     {
       id: "summer-2-2027",

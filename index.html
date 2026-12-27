@@ -260,14 +260,37 @@
            paints first. Summer I used to hold that spot and kept painting its own
            heading, progress bar and seven tabs for a beat before being swapped out
            for Fall. At each rollover, move the new term's block up here and hand
-           `hidden` back to the old one; see semesters.js.
+           `hidden` back to the old one; see semesters.js. -->
+      <!-- Spring Semester - 2027. The exam schedule comes from the class calendar. Panels start empty on purpose:
+           class-schedule.js lists every exam still to come, and steps aside exam by exam as real .exam-section
+           blocks are added here. -->
+      <div class="semester" data-semester="spring-2027">
+      <h2 class="semester-header">Spring Semester &ndash; 2027</h2>
+      <div class="semester-progress">
+        <div class="semester-progress-track"><i class="semester-progress-fill"></i></div>
+        <div class="semester-progress-label"></div>
+      </div>
+      <div class="semester-countdown" hidden></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="cms-2">Clinical Medicine and Surgery II</button>
+        <button class="tab-btn" data-tab="cms-3">Clinical Medicine and Surgery III</button>
+        <button class="tab-btn" data-tab="pharm-2">Pharma&shy;cology II</button>
+        <button class="tab-btn" data-tab="pdm-2">Principles of Diagnostic Medicine II</button>
+        <button class="tab-btn" data-tab="physical-diagnosis-3">Physical Diagnosis 3</button>
+        <button class="tab-btn" data-tab="clin-path-2">Clinical Patho&shy;physiology II</button>
+      </div>
+      <p class="ai-disclaimer"><strong>AI-assisted.</strong> Built from your lecture slides and syllabus objectives; answer keys are machine-checked. Spot an error? <a href="#" class="ai-report" onclick="event.preventDefault(); window.reportMistake &amp;&amp; window.reportMistake();">Report it</a></p>
 
-           Fall Semester - 2026. Dates and the exam schedule are confirmed from the
-           academic calendar; no lectures are posted yet, so each tab shows that
-           course's exam roadmap until real quizzes replace it. Panels are left empty
-           on purpose -- class-schedule.js fills any panel that has no .exam-section
-           in it, and stands aside once one does. -->
-      <div class="semester" data-semester="fall-2026">
+      <div class="tab-panel active" id="cms-2" data-class="cms-2"></div>
+      <div class="tab-panel" id="cms-3" data-class="cms-3"></div>
+      <div class="tab-panel" id="pharm-2" data-class="pharm-2"></div>
+      <div class="tab-panel" id="pdm-2" data-class="pdm-2"></div>
+      <div class="tab-panel" id="physical-diagnosis-3" data-class="physical-diagnosis-3"></div>
+      <div class="tab-panel" id="clin-path-2" data-class="clin-path-2"></div>
+      </div>
+
+      <!-- Fall Semester - 2026, complete. -->
+      <div class="semester hidden" data-semester="fall-2026">
       <h2 class="semester-header">Fall Semester &ndash; 2026</h2>
       <div class="semester-progress">
         <div class="semester-progress-track"><i class="semester-progress-fill"></i></div>
@@ -3100,22 +3123,6 @@
 
       </div>
 
-
-      <!-- Spring Semester - 2027: no content yet. The block exists so the semester is visible
-           in the switcher; it fills in the same way Summer 1 did. -->
-      <div class="semester hidden" data-semester="spring-2027">
-      <h2 class="semester-header">Spring Semester &ndash; 2027</h2>
-      <div class="semester-progress">
-        <div class="semester-progress-track"><i class="semester-progress-fill"></i></div>
-        <div class="semester-progress-label"></div>
-      </div>
-      <div class="semester-countdown" hidden></div>
-      <div class="semester-empty">
-        <p class="semester-empty-title">Nothing here yet</p>
-        <p>Quizzes, guides and Arcade decks appear here once this semester&rsquo;s
-           lectures start. Dates are estimated until the syllabi are out.</p>
-      </div>
-      </div>
 
       <!-- Summer Semester 2 - 2027: no content yet. The block exists so the semester is visible
            in the switcher; it fills in the same way Summer 1 did. -->
