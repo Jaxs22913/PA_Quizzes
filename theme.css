@@ -3946,16 +3946,21 @@ body.th-paused .vd-beat { animation-play-state: paused; }
 @media print { .qa-past, .qa-res { display: none !important; } }
 
 /* ============================================================
-   FIRST WEEK OF TERM (theme-newterm.js, homepage only, 2026-12-27 or ?theme=newterm): a 3D scene behind the page with
-   balloon letters to throw. The gradients here show for the moment before the scene has loaded.
+   FIRST WEEK OF TERM (theme-newterm.js, homepage only, 2026-12-27 or ?theme=newterm): a stethoscope whose tubing writes
+   "welcome back" where the logo usually is (the monogram is engraved on its chestpiece), in window light.
    ============================================================ */
-:root[data-theme="light"]:not(.th-fx-off) body.homepage.newterm-theme { --muted: #3f4b5c; background: linear-gradient(#4fa8f0, #a9dafb 50%, #ffe2bd); background-attachment: fixed; animation: none; }
-:root[data-theme="dark"]:not(.th-fx-off) body.homepage.newterm-theme { background: linear-gradient(#0a1030, #1b2257 50%, #5a3a72); background-attachment: fixed; animation: none; }
+:root[data-theme="light"]:not(.th-fx-off) body.homepage.newterm-theme { --muted: #4b5563; background: #ebe9e6; animation: none; }
+:root[data-theme="dark"]:not(.th-fx-off) body.homepage.newterm-theme { background: #11151f; animation: none; }
 :root:not(.th-fx-off) body.homepage.newterm-theme .edge-decor,
 :root:not(.th-fx-off) body.homepage.newterm-theme .bottom-decor { display: none; }
-@media (max-width: 999px) { :root:not(.th-fx-off) body.homepage.newterm-theme .page > header { padding-top: 172px; } }
+:root:not(.th-fx-off) body.homepage.newterm-theme .brand-mark,
+:root:not(.th-fx-off) body.homepage.newterm-theme .brand-bars { visibility: hidden; }
+@media (max-width: 999px) {
+  :root:not(.th-fx-off) body.homepage.newterm-theme .page > header { padding-top: min(calc(77vw + 34px), 470px); }
+  :root:not(.th-fx-off) body.homepage.newterm-theme .page > header .h1-logo,
+  :root:not(.th-fx-off) body.homepage.newterm-theme .page > header .h1-divider { display: none; }
+}
 .th-nt3 { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
-.th-nt-front { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 500; }
+.th-nt-front { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 500; filter: drop-shadow(0 18px 16px rgba(20, 30, 60, .22)); }
 :root.th-nt-grab, :root.th-nt-grab * { cursor: grab !important; }
 :root.th-nt-holding, :root.th-nt-holding * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
-.pa-toast.th-card-nt { border-color: #60a5fa; box-shadow: 0 10px 30px rgba(59, 130, 246, .24), 0 2px 6px rgba(0, 0, 0, .08); }

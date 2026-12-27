@@ -1087,16 +1087,16 @@ window.__themeKit.fireworks = function (cfg) {
 
 /* ============================================================
    FIRST WEEK OF TERM (2026-12-27) -- the first 7 days of a term (TERM_STARTS in theme.js), or ?theme=newterm.
-   HOMEPAGE ONLY. A real 3D scene (three.js): glossy balloon letters spelling WELCOME BACK, tied to the page's own
-   buttons, with clouds, paper planes and a hot-air balloon. Letters and planes can be grabbed and thrown, a click pops
-   a letter: Jaxon asked for that, so this theme is the exception to the no-mouse-effects rule at the top of this file.
+   HOMEPAGE ONLY. One object: a 3D stethoscope (three.js) whose tubing writes "welcome back" in the logo's place. It can
+   be pulled and springs back, a press sends a heartbeat along it: Jaxon asked for interactive, so this theme is the
+   exception to the no-mouse-effects rule at the top of this file.
    The scene is theme-newterm.js, built from tools/newterm3d/src.js and loaded only here. Reduced motion: a still
    picture. Holiday animations off, or no WebGL: the plain page.
    ============================================================ */
 (function () {
   var kit = window.__themeKit;
   if (!kit.on("newterm") || !document.body.classList.contains("homepage")) return;
-  kit.colors(["#2f6bff", "#ff5a5f", "#ffb01f", "#12b886", "#8b5cf6"]);
+  kit.colors(["#1f5cf0", "#89a9ff", "#dfe3ea", "#131a2b"]);
   var scene = null, asked = false;
   function apply() {
     if (kit.calm()) { if (scene) scene.destroy(); return; }
@@ -1108,10 +1108,6 @@ window.__themeKit.fireworks = function (cfg) {
       scene = kit.newterm = window.__newterm3d(kit);
       if (!scene) { document.body.classList.remove("newterm-theme"); return; }
       apply();
-      kit.card({
-        key: "themeCard:newterm:2027-1b", fresh: kit.fresh("newterm"), cls: "th-card-nt", ms: 9000,
-        html: '<div class="pa-toast-txt"><b>Welcome back, Class of 2028!</b><span>' + (kit.reduced() ? "New semester, clean slate." : "Grab a letter and throw it, or click one to pop it.") + "</span></div>"
-      });
     };
     s.onerror = function () { asked = false; document.body.classList.remove("newterm-theme"); };
     document.head.appendChild(s);
