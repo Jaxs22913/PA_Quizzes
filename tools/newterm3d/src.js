@@ -75,11 +75,13 @@ function engraving() {
   } const color = tex(); color.colorSpace = THREE.SRGBColorSpace; return { bump, color };
 }
 
-window.__newterm3d = function (kit) {
+/* opts.logo: the year-round homepage logo. The same stethoscope, small, writes "Pa" inside opts.box() ({left, width, top, bottom} on the screen). */
+window.__newterm3d = function (kit, opts = {}) {
+  const logo = !!opts.logo;
   const root = document.documentElement, body = document.body, isDark = () => root.getAttribute("data-theme") === "dark";
   let gl;
   try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch (e) { return null; }
-  const el = gl.domElement; el.className = "th-nt3"; el.setAttribute("role", "img"); el.setAttribute("aria-label", "Welcome back, written with the tubing of a stethoscope");
+  const el = gl.domElement; el.className = "th-nt3"; el.setAttribute("role", "img"); el.setAttribute("aria-label", logo ? "PA, Class of 2028: the letters written with the tubing of a stethoscope" : "Welcome back, written with the tubing of a stethoscope");
   gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; gl.autoClear = false; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.VSMShadowMap;
   body.insertBefore(el, body.firstChild);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(22, 1, 10, 9000), world = new THREE.Group(); scene.add(world);
@@ -152,12 +154,16 @@ window.__newterm3d = function (kit) {
   }
 
   /* ----- the tubing ----- */
-  const STEP = 0.065, R = 0.108; let N = 0, K = 0, home = [], X, Y, Z, VX, VY, PX, PY, flow = false, seg = 1;
+  const STEP = 0.065, R = logo ? 0.15 : 0.108; let N = 0, K = 0, home = [], X, Y, Z, VX, VY, PX, PY, flow = false, seg = 1;
   const tube = new Tube(1100, 20, rubber); tube.m.castShadow = tube.m.receiveShadow = true; world.add(tube.m);
   const memo = {};
   function lettering(two) {
     if (memo[two]) return memo[two]; let pts;
-    if (!two) { const a = write("welcome", 0, 0), b = write("back", a.end + 0.62, 0); pts = [[-1.05, 0.62], [-0.55, 0.52], [-0.16, 0.86], ...a, [a.end + 0.1, 0.12], [a.end + 0.42, 0.14], ...b, [b.end + 0.2, 0.14], [b.end + 0.5, 0.38], [b.end + 0.82, 0.4], [b.end + 1.02, 0.12], [b.end + 1.05, -0.12]]; }
+    if (logo) {
+      const k = 1.5, at = (g, x0) => g.map(([x, y]) => [x0 + x * k + y * k * SLANT, y * k]), p = at([[0.26, 0.98], [0.32, 0.45], [0.27, -0.2], [0.14, -0.66], [-0.05, -0.62], [0.02, -0.24], [0.28, 0.24], [0.44, 0.76], [0.74, 1.0], [1.04, 0.78], [1.04, 0.3], [0.78, 0.02], [0.5, 0.06], [0.54, 0.24], [0.86, 0.16], [1.2, 0.24]], 0.1), a = at(PEN.a.p, 0.1 + 1.2 * k), e = 0.1 + 2.32 * k;
+      pts = [[-1.15, 0.72], [-0.75, 0.62], [-0.35, 0.72], [0.02, 1.1], ...p, ...a, [e + 0.26, 0.2], [e + 0.6, 0.62], [e + 0.98, 0.72], [e + 1.26, 0.5], [e + 1.32, 0.2]];
+    }
+    else if (!two) { const a = write("welcome", 0, 0), b = write("back", a.end + 0.62, 0); pts = [[-1.05, 0.62], [-0.55, 0.52], [-0.16, 0.86], ...a, [a.end + 0.1, 0.12], [a.end + 0.42, 0.14], ...b, [b.end + 0.2, 0.14], [b.end + 0.5, 0.38], [b.end + 0.82, 0.4], [b.end + 1.02, 0.12], [b.end + 1.05, -0.12]]; }
     else { const a = write("welcome", 0, 0), b = write("back", 1.35, -3.15); pts = [[-1.6, 1.5], [-0.7, 1.35], [-0.2, 1.2], ...a, [a.end + 0.12, 0.22], [a.end + 0.24, -0.2], [a.end - 0.7, -0.52], [3.4, -0.62], [1.3, -0.9], [0.45, -1.75], [0.5, -2.75], [0.98, -3.1], ...b, [b.end + 0.2, -2.98], [b.end + 0.5, -2.45], [b.end + 0.8, -1.86], [b.end + 1.14, -1.72], [b.end + 1.36, -1.98], [b.end + 1.38, -2.2]]; }
     const p = sample(pts, STEP); return (memo[two] = { p, z: weave(p, R), x0: Math.min(...p.map((q) => q[0])), x1: Math.max(...p.map((q) => q[0])) });
   }
@@ -166,9 +172,10 @@ window.__newterm3d = function (kit) {
     W = window.innerWidth; H = window.innerHeight; small = W < 1000; TAIL = small ? 4 : 8; const sy = window.scrollY, bar = document.querySelector(".search-wrap"), hd = document.querySelector(".page > header"), b = bar && bar.getBoundingClientRect(); ledge = !small && b && b.height ? b.top + sy : 430;
     gl.setPixelRatio(dpr); gl.setSize(W, H, false); D = H / 2 / Math.tan((cam.fov * Math.PI) / 360); cam.aspect = W / H; cam.position.set(0, 0, D); cam.far = D + 3000; cam.updateProjectionMatrix(); wu.uR.value.set(W, H);
     const L = lettering(small), old = u; let base;
-    if (small) { u = Math.min((W - 36) / 8.05, 58); ox = -W / 2 + (W - u * 7.75) / 2; base = (hd ? hd.getBoundingClientRect().top + sy : 20) + 40 + u * 2.4; }
+    if (logo) { const h = opts.box(), left = 3.6, wide = L.x1 + left + 0.7; TAIL = 4; u = Math.min((h.bottom - h.top) / 3.95, (W - 28) / wide); ox = h.left + h.width / 2 - W / 2 - (wide * u) / 2 + left * u; base = h.top + sy + u * 1.86; ledge = h.bottom + sy; }
+    else if (small) { u = Math.min((W - 36) / 8.05, 58); ox = -W / 2 + (W - u * 7.75) / 2; base = (hd ? hd.getBoundingClientRect().top + sy : 20) + 40 + u * 2.4; }
     else { u = Math.min((W - 120) / 17.0, (ledge - 60) / 5.05); const w = 16.4 * u; ox = -w / 2 + 3.5 * u; base = 70 + u * 2.36; }
-    oy = H / 2 - base; head.visible = !small; const n = L.p.length, fresh = n + TAIL !== N; K = n; N = n + TAIL; seg = STEP * 1.35 * u;
+    oy = H / 2 - base; head.visible = logo || !small; const n = L.p.length, fresh = n + TAIL !== N; K = n; N = n + TAIL; seg = STEP * 1.35 * u;
     home = L.p.map((q, i) => [ox + q[0] * u, oy + q[1] * u, L.z[i] * u]);
     if (fresh) { X = new Float64Array(N); Y = new Float64Array(N); Z = new Float64Array(N); VX = new Float64Array(N); VY = new Float64Array(N); PX = new Float64Array(N); PY = new Float64Array(N); }
     if (fresh || old !== u) settle();
@@ -183,8 +190,8 @@ window.__newterm3d = function (kit) {
   function beat(from) { beats.push({ at: from, s: 0 }, { at: from, s: -0.24 }); energy = 1; }
   function step(dt) {
     t += dt; wu.uT.value = t; wu.uIn.value += (1 - wu.uIn.value) * ease(dt, 0.9); wu.uS.value = window.scrollY;
-    if (!wrote) { pen += dt / 3.1; if (pen >= 1) { pen = 1; wrote = true; for (let i = K; i < N; i++) { X[i] = X[K - 1] + (i - K + 1) * seg * 0.6; Y[i] = Y[K - 1] - (i - K + 1) * seg * 0.7; PX[i] = X[i] - 2; PY[i] = Y[i]; } } }
-    const sub = 4, h = dt / sub; let e = 0;
+    if (!wrote) { pen += dt / (logo ? 1.7 : 3.1); if (pen >= 1) { pen = 1; wrote = true; for (let i = K; i < N; i++) { X[i] = X[K - 1] + (i - K + 1) * seg * 0.6; Y[i] = Y[K - 1] - (i - K + 1) * seg * 0.7; PX[i] = X[i] - 2; PY[i] = Y[i]; } } }
+    const sub = 4, h = dt / sub, hush = !held && energy < 0.4 ? 0.975 : 0.9965; let e = 0;   // the last of a swing dies away, so the page can rest
     const pull = held && held.i < K; let ux = 0, uy = 0, um = 0;
     if (pull) {                                                        // the tip of a pull is a round bend: straighten the handwriting there, square to the pull
       const c = held.i, A = home[Math.max(0, c - 26)], B = home[Math.min(K - 1, c + 26)], px = held.x - home[c][0], py = held.y - home[c][1], d = Math.hypot(px, py) || 1, side = clamp((-py * (B[0] - A[0]) + px * (B[1] - A[1])) / d / (u * 0.5), -1, 1);
@@ -202,7 +209,7 @@ window.__newterm3d = function (kit) {
       }
       for (let i = 0; i < K; i++) { X[i] += clamp(VX[i], -4000, 4000) * h; Y[i] += clamp(VY[i], -4000, 4000) * h; e = Math.max(e, Math.abs(VX[i]) + Math.abs(VY[i])); }
       if (wrote) {                                                     // the loose end: a rope with a steel weight on it
-        for (let i = K; i < N; i++) { const vx = (X[i] - PX[i]) * 0.9965, vy = (Y[i] - PY[i]) * 0.9965; PX[i] = X[i]; PY[i] = Y[i]; X[i] += vx; Y[i] += vy - 2300 * h * h; }
+        for (let i = K; i < N; i++) { const vx = (X[i] - PX[i]) * hush, vy = (Y[i] - PY[i]) * hush; PX[i] = X[i]; PY[i] = Y[i]; X[i] += vx; Y[i] += vy - 2300 * h * h; }
         if (held && held.i >= K) { const i = held.i; X[i] += (held.x - X[i]) * 0.5; Y[i] += (held.y - Y[i]) * 0.5; }
         for (let r = 0; r < 14; r++) {
           for (let i = N - 1; i >= K; i--) { const a = i - 1, dx = X[i] - X[a], dy = Y[i] - Y[a], d = Math.hypot(dx, dy) || 1, f = (d - seg) / d, wi = i === N - 1 ? 0.07 : 0.5, wa = a < K ? 0 : 1 - wi; X[i] -= dx * f * (a < K ? 1 : wi); Y[i] -= dy * f * (a < K ? 1 : wi); X[a] += dx * f * wa; Y[a] += dy * f * wa; if (a < K && held && held.i >= K) for (let j = 0; j < 34; j++) { const v = (1 + Math.cos((j / 34) * Math.PI)) * 0.55; VX[a - j] += dx * f * v; VY[a - j] += dy * f * v; } }
@@ -276,21 +283,24 @@ window.__newterm3d = function (kit) {
   const te = (e) => { const c = held && tof(e); if (c) { eat(e); fin = null; drop(); } }; on("touchend", te, cap); on("touchcancel", te, cap);
 
   /* ----- running ----- */
-  let owed = 0, slow = 0, frames = 0, lastY = -1;
+  const RX = new Float64Array(1100), RY = new Float64Array(1100);
+  function moved() { let m = false; for (let i = 0; i < N && !m; i++) m = Math.abs(X[i] - RX[i]) + Math.abs(Y[i] - RY[i]) > 0.8; if (m) { RX.set(X.subarray(0, N)); RY.set(Y.subarray(0, N)); } return m; }   // by what the eye can see
+  let owed = 0, slow = 0, frames = 0, lastY = -1, rest = 0;
   const loop = kit.loop((now, dt) => {
-    owed += dt; const sy = window.scrollY, calm = energy < 0.02 && !hov && sy === lastY; if (calm && owed < 0.09) return; if (sy > ledge + 260 && !held && !front && owed < 0.2 && sy === lastY) return;
+    owed += dt; const sy = window.scrollY; rest = wrote && !hov && !held && !beats.length && energy < 1 && sy === lastY && !moved() ? rest + dt : 0; if (logo && rest > 1.5) { owed = 0; return; }   // still: nothing to draw
+    const calm = energy < 0.02 && !hov && sy === lastY; if (calm && owed < 0.09) return; if (sy > ledge + 260 && !held && !front && owed < 0.2 && sy === lastY) return;
     const d = clamp(owed, 0.001, 0.034); owed = 0; lastY = sy; if (!calm) { if (dt > 0.026) slow++; if (++frames === 90) { if (slow > 45 && dpr > 1) { dpr = Math.max(1, dpr - 0.5); layout(); } frames = slow = 0; } }
     overT = Math.max(0, overT - d); step(d); draw();
   });
   function still() { wrote = true; pen = 1; wu.uIn.value = 1; settle(); for (let i = 0; i < 260; i++) step(0.016); draw(); }
   dpr = Math.min(window.devicePixelRatio || 1, 2); layout(); paint(); if (small) wu.uIn.value = 0.2;
-  let rt = 0; on("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (window.innerWidth === W && Math.abs(window.innerHeight - H) < 130 && small) return; layout(); if (!live) still(); }, 120); });
-  const again = () => { layout(); if (!live) still(); }; on("load", again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+  let rt = 0; on("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (window.innerWidth === W && Math.abs(window.innerHeight - H) < 130 && small) return; layout(); energy = 1; if (!live) still(); }, 120); });
+  const again = () => { layout(); energy = 1; if (!live) still(); }; on("load", again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
   on("scroll", () => { if (!live) draw(); }, { passive: true });
   new MutationObserver(() => { if (isDark() !== dark) { paint(); energy = 1; if (!live) still(); } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   return {
     run(v) { live = v; if (v) loop.start(); else { if (held) { down[3] = 99; drop(); } overT = 0; hover(false); loop.stop(); still(); } },
     destroy() { live = false; loop.stop(); el.style.display = "none"; if (front) { front.remove(); front = null; } root.classList.remove("th-nt-grab", "th-nt-holding"); held = null; },
-    show() { el.style.display = ""; }, beat, at: (i) => { const k = i < 0 ? N + i : i; return [X[k] + W / 2, H / 2 - Y[k] - window.scrollY]; }, piece: () => [piece.position.x + W / 2, H / 2 - piece.position.y - window.scrollY], state: () => ({ K, N, u, wrote, energy, held: held && held.i }), info: () => gl.info.render,
+    show() { el.style.display = ""; }, beat, at: (i) => { const k = i < 0 ? N + i : i; return [X[k] + W / 2, H / 2 - Y[k] - window.scrollY]; }, piece: () => [piece.position.x + W / 2, H / 2 - piece.position.y - window.scrollY], state: () => ({ K, N, u, wrote, energy, held: held && held.i, rest }), info: () => gl.info.render,
   };
 };
