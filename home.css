@@ -1898,4 +1898,19 @@
 .exam-planned summary { gap: 12px; }
 .exam-planned summary > span:first-child { flex: 1; }
 .ep-date { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.exam-planned .cs-lead { margin: 12px 0 0; }
+.exam-planned .cs-lead { margin: 0 0 12px; }
+
+/* Study Guide + Cram Sheet, side by side at the top of an exam (tools/build_exam_guide_links.py) */
+.exam-guides { display: flex; gap: 10px; padding: 12px 16px 2px; }
+.eg-link { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; border: 1px solid; }
+.eg-link svg { width: 17px; height: 17px; flex: none; }
+.eg-guide { color: #1d4fc4; background: #eaf1fe; border-color: #bcd0f8; }
+.eg-cram { color: #17692f; background: #e9f8ee; border-color: #b3dfc1; }
+:root[data-theme="dark"] .eg-guide { color: #b3caff; background: #1a2a4f; border-color: #35508c; }
+:root[data-theme="dark"] .eg-cram { color: #9be3b2; background: #14351f; border-color: #2b6640; }
+.eg-link:hover { border-color: currentColor; }
+@media (max-width: 640px) { .exam-guides { padding-inline: 12px; gap: 8px; } .eg-link { font-size: 13px; padding-inline: 8px; gap: 6px; } }
+
+/* an exam with quizzes keeps its date until the exam is over */
+.exam-section summary:has(.ep-date) { gap: 12px; }
+.exam-section summary:has(.ep-date) > span:first-child { flex: 1; }

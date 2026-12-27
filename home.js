@@ -14,10 +14,20 @@ document.querySelectorAll(".semester").forEach(semester => {
       const semKey = "activeTab:" + semester.dataset.semester;
       semester.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
+          const y = window.scrollY, card = document.getElementById("semester-card");
+          card.style.minHeight = "";
           semester.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           semester.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
           btn.classList.add("active");
           document.getElementById(btn.dataset.tab).classList.add("active");
+          /* A class with fewer exams makes the page shorter, and the browser then drags the
+             scroll up: the tabs jumped down under the pointer. Keep just enough height to stay put. */
+          const short = y + window.innerHeight - document.documentElement.scrollHeight;
+          if (short > 0) {
+            const zoom = parseFloat(getComputedStyle(card.closest(".page")).zoom) || 1;
+            card.style.minHeight = Math.ceil(card.offsetHeight + short / zoom + 1) + "px";
+          }
+          if (window.scrollY !== y) window.scrollTo({ top: y, behavior: "instant" });
           localStorage.setItem(semKey, btn.dataset.tab);
         });
       });

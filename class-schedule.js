@@ -82,14 +82,16 @@
   document.querySelectorAll(".tab-panel[data-class]").forEach(function (panel) {
     var cls = panel.dataset.class, built = {};
     panel.querySelectorAll(".exam-section > summary").forEach(function (s) {
-      var m = /Exam\s*(\d+)/i.exec(s.textContent); if (m) built[m[1]] = 1;
+      var m = /Exam\s*(\d+)/i.exec(s.textContent); if (m) built[m[1]] = s;
     });
     toCome(cls).forEach(function (e) {
-      var d = describe(e); if (built[d.key]) return;
+      var d = describe(e);
+      if (built[d.key]) { built[d.key].appendChild(el("span", "ep-date", shortDate(e.d))); return; }   // real content: keep the date
       var sec = el("details", "exam-section exam-planned"), sum = el("summary"), name = el("span");
       name.textContent = d.name + (d.topic ? " — " + d.topic : "") + (d.covers ? " (" + d.covers + ")" : "");
       sum.appendChild(name); sum.appendChild(el("span", "ep-date", shortDate(e.d))); sec.appendChild(sum);
       var box = el("div", "exam-content"), list = covered(cls, d);
+      box.appendChild(el("p", "cs-lead", d.num ? "Nothing to open yet. These are the lectures on this exam. Its study guide and quizzes go here once they are posted." : "Nothing to open yet. Practice stations and run-sheets go here."));
       if (list.length) {
         var ol = el("ol", "cs-list");
         list.forEach(function (l) {
@@ -98,7 +100,6 @@
         });
         box.appendChild(ol);
       }
-      box.appendChild(el("p", "cs-lead", d.num ? "Quizzes show up here as each lecture is posted." : "Practice stations and run-sheets for this one show up here."));
       sec.appendChild(box); panel.appendChild(sec);
     });
   });
