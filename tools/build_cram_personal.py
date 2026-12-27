@@ -95,6 +95,20 @@ def question_text(q):
     return " ".join(str(p) for p in parts)
 
 
+CELL = re.compile(r'</td>\s*<td[^>]*>', re.S)
+HEAD = re.compile(r'<thead>(.*?)</thead>', re.S)
+
+
+def joined(d, heads):
+    """A row of a wide table, for a page with one text column: each cell on its own labelled line."""
+    cells = CELL.split(d)
+    if len(cells) == 1:
+        return d
+    names = heads[1:] if len(heads) == len(cells) + 1 else [""] * len(cells)
+    return "".join('<div class="cell">%s%s</div>' % ('<i>%s</i> ' % n if n else "", c.strip())
+                   for n, c in zip(names, cells) if c.strip())
+
+
 def parse_cram(path):
     """Sections, their accent styling, and their rows -- in document order."""
     src = open(path, encoding="utf-8").read()
@@ -105,13 +119,22 @@ def parse_cram(path):
         # Entities decoded here, NOT left encoded: my-cram-sheet.html escapes the
         # title before inserting it, so a stored "&amp;" came out on screen as
         # literal "&amp;". Store plain text and let the page do the escaping.
-        title = html.unescape(re.sub(r'<[^>]+>', '', h2.group(1))).strip() if h2 else sid
+        # The heading's own <span class="tag"> (type, lecture, slides) is kept apart: joined to the title it
+        # read "The Four EEG WaveformsClassification".
+        raw = h2.group(1) if h2 else sid
+        tag = re.search(r'<span class="tag"[^>]*>(.*?)</span>', raw, re.S)
+        plain = lambda t: html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+        title = plain(raw.replace(tag.group(0), "") if tag else raw)
+        heads = [(h.end(), [t.strip() for t in re.findall(r'<th[^>]*>(.*?)</th>', h.group(1), re.S)])
+                 for h in HEAD.finditer(body)]
         first = len(rows)
         for r in ROW.finditer(body):
-            rows.append({"t": r.group(1).strip(), "d": r.group(2).strip(), "s": len(sections)})
+            near = [names for at, names in heads if at <= r.start()]
+            rows.append({"t": r.group(1).strip(), "d": r.group(2).strip(), "s": len(sections),
+                         "show": joined(r.group(2).strip(), near[-1] if near else [])})
         if len(rows) == first:
             continue                      # a section with no term rows adds nothing
-        sections.append({"id": sid, "title": title, "style": style})
+        sections.append(dict({"id": sid, "title": title, "style": style}, **({"tag": plain(tag.group(1))} if tag else {})))
     return sections, rows
 
 
@@ -194,6 +217,7 @@ def main():
             nq += len(hits)
             nhit += sum(1 for h in hits if h >= 0)
 
+        rows = [{"t": r["t"], "d": r["show"], "s": r["s"]} for r in rows]   # matched on the original text, shown by cell
         payload = {"title": folder, "sections": sections, "rows": rows, "map": mapping}
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(OUT, key + ".js"), "w", encoding="utf-8") as fh:

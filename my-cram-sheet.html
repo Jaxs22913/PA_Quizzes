@@ -81,6 +81,8 @@
   th.hits{width:88px;text-align:right}
   td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
   tbody tr:last-child td{border-bottom:0}
+  .shead h2 small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:2px}
+  td .cell + .cell{margin-top:5px} td .cell i{font-style:normal;font-weight:700;color:var(--muted)} td .cell i::after{content:":"}
   td.h{font-weight:700;color:var(--acc-ink,var(--ink))}
   tbody tr:nth-child(even){background:var(--acc-zebra,#fafbfd)}
   td.hits{text-align:right;white-space:nowrap;color:var(--muted);font-size:12.5px;font-weight:700}
@@ -286,7 +288,7 @@
         var sec = data.sections[si] || { title: "Other", style: "" };
         var list = bySection[si];
         out += '<section class="topic" data-sec="' + si + '" style="' + esc(sec.style) + '">' +
-          '<div class="shead"><span class="dot"></span><h2>' + esc(sec.title) + '</h2>' +
+          '<div class="shead"><span class="dot"></span><h2>' + esc(sec.title) + (sec.tag ? '<small>' + esc(sec.tag) + '</small>' : '') + '</h2>' +
           '<span class="cnt">' + list.length + (list.length === 1 ? " row" : " rows") + '</span></div>' +
           '<div class="scroll"><table><thead><tr><th class="term">Term</th>' +
           '<th>What you need to know</th><th class="hits">Missed</th><th class="rm"></th>' +
