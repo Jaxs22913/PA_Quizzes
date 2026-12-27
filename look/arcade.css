@@ -1,0 +1,67 @@
+:root[data-look="n"] body { animation: none !important; background: #e3e3e6 !important; --card: #fff; --bg: #f4f4f6; --border: #dcdde3; --ink: #18202f; --muted: #4d5767; --accent: #1f5ae0; --accent-soft: #e6edfd; }
+:root[data-look="n"][data-theme="dark"] body { background: #11151f !important; --card: #1f2739; --bg: #232a3b; --border: #35405a; --ink: #e9edf6; --muted: #a9b3c6; --accent: #8fb0ff; --accent-soft: #2a3654; }
+:root[data-look="n"] body::before { display: none !important; }
+:root[data-look="n"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;  }
+:root[data-look="n"] { --pill: #fff; --pill-in: #eef2fb; --pill-on: #e0e9fd; --lift: 0 1px 2px rgba(36,52,95,.12), 0 8px 18px rgba(36,52,95,.12); --cast: 10px 16px 30px rgba(36,52,95,.17), 1px 2px 4px rgba(36,52,95,.1); }
+:root[data-look="n"][data-theme="dark"] { --pill: #232c42; --pill-in: #2a344d; --pill-on: #33405f; --lift: 0 0 0 1px rgba(255,255,255,.07), 0 8px 18px rgba(0,0,0,.35); --cast: 0 0 0 1px rgba(255,255,255,.06), 10px 16px 30px rgba(0,0,0,.4); }
+:root[data-look="n"] .back-link { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 999px; background: var(--pill); box-shadow: var(--lift); color: var(--ink); font-size: 14px; font-weight: 650; text-decoration: none; margin-bottom: 26px; }
+:root[data-look="n"] .back-link:hover { background: var(--pill-on); color: var(--ink); }
+:root:not([data-look="n"]) .hero3d { display: none; }
+.hero3d { position: absolute; right: 0; pointer-events: none; } .hero3d .mark3d { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; }
+
+ 
+/* ----- Arcade ----- */
+:root[data-look="n"] .edge-decor { display: none !important; }
+:root[data-look="n"] .page { position: relative; }
+:root[data-look="n"] .brand-mark { display: none; }
+:root[data-look="n"] .brand-text h1 { font-size: 52px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800; color: var(--ink); background: none; -webkit-text-fill-color: currentColor; }
+:root[data-look="n"] .brand-text p { font-size: 18px; margin-top: 8px; }
+.hero3d { top: 0; width: 460px; height: 270px; margin-right: 4px; }
+:root[data-look="n"] .streak-pill { border: 0; border-radius: 999px; background: var(--pill); box-shadow: var(--lift); padding: 10px 20px; margin: 18px 0 46px; } :root[data-look="n"] .streak-pill span { color: var(--ink); }
+:root[data-look="n"] .semester-header { color: var(--ink); font-size: 17px; }
+:root[data-look="n"] .tabs { gap: 10px; margin-bottom: 22px; }
+:root[data-look="n"] .tab-btn { border: 0; border-radius: 999px; background: var(--pill); color: var(--ink); box-shadow: var(--lift); padding: 12px 20px; font-size: 14.5px; }
+:root[data-look="n"] .tab-btn:hover { background: var(--pill-on); color: var(--ink); } :root[data-look="n"] .tab-btn.active { background: #1f5ae0; color: #fff; }
+:root[data-look="n"] .exam-section { border: 0; border-radius: 28px; background: var(--card); box-shadow: var(--cast); margin-bottom: 14px; }
+:root[data-look="n"] .exam-section summary { padding: 19px 26px; font-size: 17px; border-radius: 28px; } :root[data-look="n"] .exam-section summary:hover { background: var(--pill-in); }
+:root[data-look="n"] .exam-section.is-soon { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(70,90,140,.28); } :root[data-look="n"][data-theme="dark"] .exam-section.is-soon { box-shadow: inset 0 0 0 1.5px rgba(170,190,235,.25); }
+:root[data-look="n"] .exam-content { padding: 6px 22px 24px; }
+:root[data-look="n"] .deck-card { border: 0 !important; border-radius: 24px; background: var(--pill-in); box-shadow: none; padding: 22px; } :root[data-look="n"] .deck-card:hover { transform: none; box-shadow: var(--lift); }
+:root[data-look="n"] .deck-icon { border-radius: 50%; }
+:root[data-look="n"] .deck-name { font-size: 17px; }
+:root[data-look="n"] .mastery-bar { border-radius: 99px; height: 10px; }
+:root[data-look="n"] .deck-actions .btn { border-radius: 999px; border: 0; } :root[data-look="n"] .deck-actions .btn:not(.primary) { background: var(--pill); box-shadow: var(--lift); } :root[data-look="n"] .deck-actions .btn.primary { background: #1f5ae0; color: #fff; }
+@media (max-width: 900px) { .hero3d { width: 300px; height: 176px; } }
+@media (max-width: 640px) { .hero3d { width: 172px; height: 104px; top: -8px; margin-right: -4px; } :root[data-look="n"] .brand-text h1 { font-size: 36px; } :root[data-look="n"] .back-link { margin-bottom: 38px; } :root[data-look="n"] .streak-pill { margin-bottom: 28px; } }
+/* modes keep their colors, matching the joystick's buttons */
+:root[data-look="n"] .deck-actions .btn.learn, :root[data-look="n"] .deck-actions .btn.sprint, :root[data-look="n"] .deck-actions .btn.match { color: var(--ink); font-weight: 700; }
+:root[data-look="n"] .deck-actions .btn.learn svg { color: #12954b; } :root[data-look="n"] .deck-actions .btn.sprint svg { color: #d98a06; } :root[data-look="n"] .deck-actions .btn.match svg { color: #dc3f76; }
+:root[data-look="n"] .deck-actions .btn:not(.primary):hover { filter: none; background: var(--pill-on); }
+:root[data-look="n"] .mastery-bar { background: #d5ddee; } :root[data-look="n"] .mastery-seg.new { background: transparent; } :root[data-look="n"][data-theme="dark"] .mastery-bar { background: #43506f; }
+:root[data-look="n"] .mastery-labels { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+:root[data-look="n"] .due-badge.some { background: var(--pill); color: var(--accent); }
+@media (max-width: 640px) { .hero3d { top: 118px; width: 190px; height: 116px; margin-right: -6px; } }
+/* the joystick's own right edge sits on the column's right edge, centered on the title block */
+.hero3d { width: 552px; height: 324px; margin-right: -95px; top: 0; }
+@media (max-width: 900px) { .hero3d { width: 340px; height: 200px; margin-right: -58px; } }
+@media (max-width: 640px) { .hero3d { width: 196px; height: 120px; margin-right: -34px; top: 112px; } }
+/* the box stops 14px past the column (room for the shadow), so nothing ever scrolls sideways */
+.hero3d { overflow: hidden; } .hero3d .mark3d { max-width: none; }
+.hero3d { width: 480px; margin-right: -14px; } .hero3d .mark3d { width: 552px; height: 324px; }
+@media (max-width: 900px) { .hero3d { width: 296px; margin-right: -14px; } .hero3d .mark3d { width: 340px; height: 200px; } }
+@media (max-width: 640px) { .hero3d { width: 176px; margin-right: -14px; } .hero3d .mark3d { width: 196px; height: 120px; } }
+@media (max-width: 900px) { .hero3d { margin-right: 6px; } }
+/* the rendered cabinet, and a ring of marquee bulbs */
+.hero3d { top: 18px; width: 268px; height: 330px; } .hero3d .prop { width: 268px; height: 330px; } :root[data-look="n"] .streak-pill { margin-bottom: 78px; }
+@media (max-width: 900px) { .hero3d { top: 4px; width: 210px; height: 258px; margin-right: 0 !important; } .hero3d .prop { width: 210px; height: 258px; } }
+@media (max-width: 640px) { .hero3d { top: 62px; width: 134px; height: 165px; } .hero3d .prop { width: 134px; height: 165px; } :root[data-look="n"] .streak-pill { margin-bottom: 40px; } }
+.bulbs { display: none; } :root[data-look="n"] .bulbs { display: block; position: fixed; inset: 17px; z-index: -1; pointer-events: none; }
+.bulbs i { position: absolute; inset: 0; --b: radial-gradient(circle at 42% 36%, #fffbe9 0 2.5px, #ffd980 4.5px, #eda93a 6px, rgba(150,95,20,.55) 7px, rgba(255,205,110,.42) 8px, rgba(255,205,110,0) 14px); background: var(--b) 0 0 / 60px 24px repeat-x, var(--b) 30px 100% / 60px 24px repeat-x, var(--b) 0 30px / 24px 60px repeat-y, var(--b) 100% 0 / 24px 60px repeat-y; animation: bulbs 1.8s ease-in-out infinite alternate; }
+.bulbs i + i { background-position: 30px 0, 0 100%, 0 0, 100% 30px; animation-delay: -1.8s; } @keyframes bulbs { 0%, 25% { opacity: 1; } 75%, 100% { opacity: .38; } }
+@media (max-width: 999px) { .bulbs { display: none !important; } } @media (prefers-reduced-motion: reduce) { .bulbs i { animation: none; opacity: .9; } }
+:root[data-look="n"]:not([data-theme="dark"]) .bulbs i { --b: radial-gradient(circle at 42% 36%, #fff6d2 0 1.8px, #ffc548 4px, #e08a12 6.2px, #8a5710 7px, rgba(255,176,40,.38) 8px, rgba(255,176,40,0) 14px); }
+/* whole bulbs only: tiles are fitted to the wall, and the sides stop short of the corners */
+:root[data-look="n"] .bulbs i { background: none !important; --x: 25%; } :root[data-look="n"] .bulbs i + i { --x: 75%; }
+.bulbs i::before, .bulbs i::after { content: ""; position: absolute; --g: #fffbe9 0 2.5px, #ffd980 4.5px, #eda93a 6px, rgba(150,95,20,.55) 7px, rgba(255,205,110,.42) 8px, rgba(255,205,110,0) 14px; } :root[data-look="n"]:not([data-theme="dark"]) .bulbs i::before, :root[data-look="n"]:not([data-theme="dark"]) .bulbs i::after { --g: #fff6d2 0 1.8px, #ffc548 4px, #e08a12 6.2px, #8a5710 7px, rgba(255,176,40,.38) 8px, rgba(255,176,40,0) 14px; }
+.bulbs i::before { inset: 0; --h: radial-gradient(circle at var(--x) 50%, var(--g)); background: var(--h) 0 0 / 60px 24px round no-repeat, var(--h) 0 100% / 60px 24px round no-repeat; }
+.bulbs i::after { inset: 18px 0; --h: radial-gradient(circle at 50% var(--x), var(--g)); background: var(--h) 0 0 / 24px 60px no-repeat round, var(--h) 100% 0 / 24px 60px no-repeat round; }

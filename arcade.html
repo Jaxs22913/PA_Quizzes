@@ -7,11 +7,12 @@
 <title>Arcade — Class of 2028</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="arcade.css">
+<script src="look/look.js" data-css="arcade"></script>
 </head>
 <body>
 <svg class="edge-decor left flash-strong" aria-hidden="true"></svg>
 <svg class="edge-decor right flash-strong" aria-hidden="true"></svg>
-<div class="page page-home">
+<div class="page page-home"><div class="hero3d" data-prop="cabinet" hidden></div>
   <a class="back-link" href="index.html">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
     Back to home
@@ -243,5 +244,7 @@
   else go();
 })();
 </script>
+<div class="wallframe" aria-hidden="true" hidden></div>
+<div class="bulbs" aria-hidden="true" hidden><i></i><i></i></div>
 </body>
 </html>

@@ -35,6 +35,13 @@ Session state (in-progress work, decisions, exam dates) is in the newest folder 
   a GitHub outage pushes created no workflow run. After pushing, `curl` the changed file on pa-quizzes.com and
   grep for a string only the new version has.
 
+### The 2027 look
+`look/look.js` (in the head of the 12 restyled pages) turns the new look on from 2027-01-04 by the visitor's clock:
+`look/{home,guides,arcade,page,osce}.css`, then `timeless.css`, `props.js` (rendered objects), and `welcome.js` (home, first
+7 days of a term). Pictures: `immutable/look/v1/` (a changed picture gets a new folder), made in Blender by
+`tools/look2027/`. Preview: `?look=new`, `?look=welcome`, `?look=old`. Until the switch is removed, a layout change to
+these pages must be checked both ways. After adding an exam's guide or cram sheet: `python3 tools/build_exam_guide_links.py`.
+
 ### Pip
 `pip/*.js` (sprites `immutable/pip/v1/`), loaded by the end of `theme.js` on pa-quizzes.com only (every
 theme.js page, plus five self-contained Semester 2 pages with their own loader; never the 11 frozen

@@ -1,0 +1,66 @@
+/* PA Quizzes look from 2027-01-04, home page. Loaded by look/look.js only when the look is on; timeless.css follows it. */
+:root[data-look="n"] body.homepage { animation: none !important; background: #e3e3e6 !important; --shadow: none; --cast: 14px 22px 38px rgba(36,52,95,.15), 2px 3px 5px rgba(36,52,95,.09); --card: #fff; --bg: #f4f4f6; --border: #dcdde3; --ink: #18202f; --muted: #4d5767; }
+:root[data-look="n"][data-theme="dark"] body.homepage { background: #11151f !important; --cast: 14px 22px 38px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.05); --card: #1a2030; --bg: #232a3b; --border: #313a4e; --ink: #e9edf6; --muted: #a5afc2; }
+:root[data-look="n"] body.homepage::before, :root[data-look="n"] body.homepage :is(.edge-decor, .bottom-decor) { display: none !important; }
+:root[data-look="n"] .semester-progress-track { background: #e3e5ea; }
+:root[data-look="n"][data-theme="dark"] .semester-progress-track { background: #313a4e; }
+/* the wall: a still picture of the welcome-back scene's window light */
+:root[data-look="n"] body.homepage::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;  }
+:root[data-look="n"] { --pill: #fff; --pill-in: #eef2fb; --pill-in-on: #e0e9fd; --pill-ic: #2a6df2; --lift: 0 1px 2px rgba(36,52,95,.12), 0 8px 18px rgba(36,52,95,.12); }
+:root[data-look="n"][data-theme="dark"] { --pill: #232c42; --pill-in: #273149; --pill-in-on: #2f3c5c; --pill-ic: #8fb0ff; --lift: 0 0 0 1px rgba(255,255,255,.07), 0 8px 18px rgba(0,0,0,.35); }
+/* one sheet */
+:root[data-look="n"] body.homepage #semester-card { background: var(--card) !important; border: 0; border-radius: 28px; box-shadow: var(--cast) !important; }
+:root[data-look="n"] body.homepage .site-search-input { border: 0; border-radius: 999px; box-shadow: var(--lift); background: var(--pill); }
+:root[data-look="n"] body.homepage .semester-countdown { background: none !important; border: 0 !important; padding-inline: 2px; }
+/* classes: pills, the open one solid blue */
+:root[data-look="n"] .tabs { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0; gap: 10px; }
+:root[data-look="n"] .tab-btn { flex: 1 1 30%; background: var(--pill-in) !important; border: 0 !important; box-shadow: none !important; transform: none !important; color: var(--ink) !important; border-radius: 999px !important; min-height: 56px; padding: 8px 18px; }
+:root[data-look="n"] .tab-btn:hover { background: var(--pill-in-on) !important; }
+:root[data-look="n"] .tab-btn.active { background: #1f5ae0 !important; color: #fff !important; box-shadow: 0 6px 14px rgba(31,90,224,.3) !important; }
+/* exams: a pill that opens into a rounded panel */
+:root[data-look="n"] .exam-section { border: 0 !important; border-radius: 28px !important; margin: 0 0 10px; background: var(--pill-in) !important; box-shadow: none !important; overflow: hidden; }
+:root[data-look="n"] .exam-section summary { background: none !important; padding: 16px 22px; font-size: 16px; }
+:root[data-look="n"] .exam-section summary:hover { background: var(--pill-in-on) !important; }
+/* side tools: white pills on the wall */
+:root[data-look="n"] body.homepage :is(.my-progress-link, .relax-cta, #guides-btn-floating, .guides-btn, .osce-cta-pill) { background: var(--pill) !important; border: 0 !important; border-radius: 999px !important; box-shadow: var(--lift) !important; color: var(--ink) !important; }
+:root[data-look="n"] body.homepage :is(.my-progress-link, .relax-cta, #guides-btn-floating, .guides-btn, .osce-cta-pill) svg { color: var(--pill-ic); }
+:root[data-look="n"] body.homepage .my-progress-link { padding: 9px 18px; font-size: 14.5px; }
+:root[data-look="n"] body.homepage :is(.my-progress-link, .relax-cta, #guides-btn-floating, .guides-btn, .osce-cta-pill):hover { background: var(--pill-in-on) !important; }
+:root[data-look="n"] body.homepage :is(#stats-widget, #planner-widget, #week-widget, #continue-widget) { background: var(--pill) !important; border: 0 !important; border-radius: 28px !important; box-shadow: var(--lift) !important; }
+:root[data-look="n"] body.homepage :is(.week-item, .continue-item) { background: var(--pill-in) !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; padding: 9px 16px; }
+@media (min-width: 1220px) {
+  :root[data-look="n"] body.homepage #stats-widget { background: none !important; box-shadow: none !important; padding: 4px 0 !important; }
+  :root[data-look="n"] body.homepage .stat-links { flex-direction: column; align-items: stretch; gap: 8px; }
+  :root[data-look="n"] body.homepage .stat-links .my-progress-link { justify-content: flex-start; }
+}
+@media (max-width: 640px) { :root[data-look="n"] .tab-btn { flex-basis: 45%; padding-inline: 12px; } }
+:root[data-look="n"]:not([data-theme="dark"]) body.homepage #semester-card { background: #fff !important; }
+@media (min-width: 1220px) { :root[data-look="n"] body.homepage #stats-widget { align-items: stretch; } :root[data-look="n"] body.homepage .stat-links { width: 100%; } :root[data-look="n"] body.homepage .stat-links .my-progress-link { width: 100%; box-sizing: border-box; justify-content: center; } }
+@media (max-width: 640px) { :root[data-look="n"] body.homepage :is(#planner-widget, #week-widget, #continue-widget) { padding: 14px 20px !important; } }
+/* the mark: one copy for wide screens (.brand-mark), one for phones (in the h1) */
+:root[data-look="n"] { --lg: #1f5ae0; } :root[data-look="n"][data-theme="dark"] { --lg: #6f9bff; }
+:root[data-look="n"] body.homepage :is(.brand-mark, .page > header h1) > svg { display: none !important; }
+:root[data-look="n"] body.homepage .brand-mark { width: auto; max-width: none; margin: 0 auto 12px; }
+/* the three lines under the mark stay (Jaxon, 2026-12-27) */
+:root[data-look="n"] body.homepage .brand-bars { margin-bottom: 14px; }
+.nl { color: var(--ink); font-family: -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1; } .nl svg { display: block; } .nl b { font-size: 21px; font-weight: 750; letter-spacing: -.01em; }
+/* the class total: a solid blue panel, same blue as the open class */
+:root[data-look="n"] body.homepage .class-counter { display: grid; justify-items: center; gap: 3px; width: 100%; box-sizing: border-box; padding: 16px 14px 17px; border-radius: 28px; background: linear-gradient(160deg, #3f78f5, #1b50cf); color: #fff; box-shadow: 0 8px 18px rgba(31,90,224,.26); text-align: center; }
+:root[data-look="n"] body.homepage .class-counter .cc-icon { display: none; }
+:root[data-look="n"] body.homepage .class-counter .cc-num { color: #fff; font-size: 34px; letter-spacing: -.02em; }
+:root[data-look="n"] body.homepage .class-counter .cc-label { color: #fff; font-size: 13px; font-weight: 600; white-space: normal; max-width: 19ch; }
+@media (min-width: 641px) { .page > header h1 .nl { display: none !important; } }
+@media (max-width: 640px) { .brand-mark .nl { display: none !important; } }
+:root[data-look="n"] body.homepage .page > header h1 { font-size: 16px; }
+:root[data-look="n"] .nl-4 { display: flex; flex-direction: column; align-items: center; } .nl-4 b { font-weight: 650; }
+@media (max-width: 640px) { .nl b { font-size: 16px; } .nl { margin-bottom: 12px; } }
+:root[data-look="n"] body.homepage .more-links { background: var(--pill) !important; border: 0 !important; border-radius: 28px !important; box-shadow: var(--lift) !important; }
+:root[data-look="n"] body.homepage .page > header .subtitle { display: none; }
+
+/* first week of a term: "welcome back" written across the class seal, which is pressed into the wall where the mark sits */
+.welcome { display: none; }
+:root[data-look="n"][data-welcome] .welcome { display: block; position: relative; height: 292px; margin: 0 auto 6px; cursor: pointer; background: url(../immutable/look/v1/seal-light.webp) center top / 292px 292px no-repeat; }
+:root[data-look="n"][data-welcome][data-theme="dark"] .welcome { background-image: url(../immutable/look/v1/seal-dark.webp); }
+.welcome canvas { position: absolute; left: 50%; top: 50px; width: min(1000px, 94vw); transform: translateX(-50%); pointer-events: none; z-index: 2; }
+:root[data-look="n"][data-welcome] body.homepage :is(.brand-mark, h1 .nl) { display: none !important; }
+@media (max-width: 640px) { :root[data-look="n"][data-welcome] .welcome { height: 272px; margin: 26px auto 0; background-size: 256px 256px; } .welcome canvas { top: 6px; width: 100vw; } }

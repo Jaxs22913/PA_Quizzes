@@ -2917,7 +2917,8 @@ window.__themeSeason = (function () {
   // Themes live on the main screens only (home, the Study Guides list, the Arcade menu), previews included: never in
   // quizzes, guides, games or anywhere else. The first-week theme is the homepage's alone.
   if (!window.ThemeFx.mainScreen()) on = {};
-  if (!document.body.classList.contains("homepage")) delete on.newterm;
+  // The 2027 look has its own first-week piece (look/welcome.js), so the older scene stays off there.
+  if (!document.body.classList.contains("homepage") || document.documentElement.hasAttribute("data-look")) delete on.newterm;
   var CLS = { snow: ["xmas-theme"], lights: ["lights-theme", "xmas-theme"], newyear: ["newyear-theme"],
     fireworks: ["fireworks-theme"], hearts: ["vday-theme"], leaves: ["fall-theme"], halloween: ["halloween-theme"],
     thanksgiving: ["thanksgiving-theme"], clovers: ["stpatricks-theme"], paweek: ["paweek-theme"], newterm: ["newterm-theme"] };

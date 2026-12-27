@@ -1,0 +1,36 @@
+/* loaded last on every page of the 2027 look. Elements marked `hidden` in the pages are shown from here. */
+.hero3d { display: block; } .look-new { display: block; } .look-old { display: none !important; }
+/* ===== the timeless layer: ivory plaster, library-blue night, brass; loaded last on every page ===== */
+:root[data-look="n"] body, :root[data-look="n"] body.homepage { background: #ede3d0 !important; --card: #fffdf8; --bg: #f6f0e3; --border: #e6dcc8; --line: #e6dcc8; --ink: #14203f; --muted: #575c6c; --accent: #1747cf; --accent-soft: #e8edfb; --cast: 0 1px 1px rgba(82,58,20,.10), 0 14px 30px rgba(82,58,20,.16); --shadow: var(--cast); }
+:root[data-look="n"][data-theme="dark"] body, :root[data-look="n"][data-theme="dark"] body.homepage { background: #1c284f !important; --card: #17213f; --bg: #1f2b52; --border: #33426f; --line: #33426f; --ink: #f4eee0; --muted: #b8bfd4; --accent: #9ab6ff; --accent-soft: #26376b; --cast: 0 0 0 1px rgba(217,166,72,.16), 0 14px 30px rgba(4,8,28,.45); }
+:root[data-look="n"] { --pill: #fffdf8; --pill-in: #f4eddf; --pill-on: #eadfc9; --pill-in-on: #eadfc9; --pill-ic: #1747cf; --lift: 0 1px 1px rgba(82,58,20,.10), 0 7px 16px rgba(82,58,20,.14); }
+:root[data-look="n"][data-theme="dark"] { --pill: #223060; --pill-in: #223060; --pill-on: #2e3f78; --pill-in-on: #2e3f78; --pill-ic: #e2b862; --lift: 0 0 0 1px rgba(217,166,72,.18), 0 7px 16px rgba(4,8,28,.4); }
+:root[data-look="n"] body::after, :root[data-look="n"] body.homepage::after { background: url(../immutable/look/v1/wall-light.webp) left top / cover no-repeat; }
+:root[data-look="n"][data-theme="dark"] body::after, :root[data-look="n"][data-theme="dark"] body.homepage::after { background-image: url(../immutable/look/v1/wall-dark.webp); }
+/* the molding: one rendered square, stretched around any window */
+.wallframe { display: none; } :root[data-look="n"] .wallframe { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; border: 58px solid transparent; border-image: url(../immutable/look/v1/frame-light.webp) 60 / 58px stretch; } :root[data-look="n"][data-theme="dark"] .wallframe { border-image-source: url(../immutable/look/v1/frame-dark.webp); }
+@media (min-width: 1000px) { :root[data-look="n"] #corner-actions { top: 58px !important; right: 60px !important; } :root[data-look="n"] #install-app-btn { top: 58px !important; left: 60px !important; } :root[data-look="n"] body:not(.homepage) > :is(.wrap, .page) { padding-top: 66px !important; } }
+@media (max-width: 999px) { :root[data-look="n"] .wallframe { display: none; } }
+:root[data-look="n"] :is(.tab-btn.active, .btn.primary, .btn-primary, .btn.main, .empty-cta, .guide-filter-chip.active, .pl-tab.on, .chip.on) { background: #1747cf !important; color: #fff !important; }
+:root[data-look="n"] body.homepage #semester-card { background: var(--card) !important; } :root[data-look="n"] body.homepage .class-counter { background: linear-gradient(165deg, #2457de, #123aae); }
+:root[data-look="n"] .semester-progress-track { background: var(--pill-on) !important; }
+:root[data-look="n"] .wrap h1, :root[data-look="n"] .brand-text h1 { font-family: var(--font-display, Georgia, serif) !important; letter-spacing: -.015em !important; font-weight: 700 !important; }
+/* rendered objects */
+.prop { display: block; cursor: pointer; } .prop img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; } .prop .p-body { will-change: transform; } .hero3d .prop { position: absolute; left: 0; top: 0; pointer-events: auto; max-width: none; }
+.hero3d { overflow: hidden !important; margin-right: -14px !important; } .nl-4 .prop { width: 262px; height: 262px; margin: -12px 0 -14px; } @media (max-width: 640px) { .nl-4 .prop { width: 176px; height: 176px; margin: -12px 0 -8px; } }
+:root[data-look="n"] body::after, :root[data-look="n"] body.homepage::after { z-index: -2 !important; } :root[data-look="n"] body { isolation: isolate; }
+@media (min-width: 1000px) { :root[data-look="n"] body.homepage .brand-mark { margin-top: 12px; } }
+@media (max-width: 640px) { .hero3d { margin-right: 0 !important; } .hero3d:has(.prop-books) { top: 44px !important; width: 140px !important; height: 108px !important; } .hero3d .prop-books { width: 140px !important; height: 108px !important; } .hero3d:has(.prop-cabinet) { width: 126px !important; height: 155px !important; } .hero3d .prop-cabinet { width: 126px !important; height: 155px !important; } }
+/* the quotes: a small nameplate under the mark, with a fine brass line inside the edge */
+:root[data-look="n"] body.homepage .quote { display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 4px auto 0; padding: 0; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgba(200,146,58,.55), var(--cast); text-align: center; }
+:root[data-look="n"] .quote figure { flex: 0 1 auto; margin: 0; padding: 13px 24px 12px; display: block; position: relative; } .quote figure + figure::before { content: ""; position: absolute; }
+:root[data-look="n"] .quote figure + figure::before { left: 0; top: 16px; bottom: 16px; right: auto; width: 1px; height: auto; background: rgba(200,146,58,.45); }
+:root[data-look="n"] .quote blockquote { margin: 0; font-family: var(--font-display, "Newsreader", Georgia, serif); font-style: italic; text-wrap: balance; font-size: 15px; line-height: 1.3; font-weight: 500; } .quote blockquote::before { content: "\201C"; } .quote blockquote::after { content: "\201D"; }
+:root[data-look="n"] .quote figcaption { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--muted) !important; }
+@media (max-width: 640px) { :root[data-look="n"] body.homepage .quote { margin: 4px auto 6px; } :root[data-look="n"] .quote figure { padding: 11px 13px 10px; } :root[data-look="n"] .quote blockquote { font-size: 13.5px; } :root[data-look="n"] .quote figcaption { font-size: 11.5px; } }
+.hero3d:has(.prop-books) { width: 342px; height: 279px; top: 34px; } .hero3d .prop-books { width: 342px; height: 279px; }
+@media (max-width: 900px) { .hero3d:has(.prop-books) { width: 244px; height: 199px; } .hero3d .prop-books { width: 244px; height: 199px; } }
+@media (max-width: 640px) { .hero3d:has(.prop-books) { width: 132px !important; height: 108px !important; } .hero3d .prop-books { width: 132px !important; height: 108px !important; } }
+
+@media (max-width: 1100px) { .hero3d { margin-right: 0 !important; } }
+@media print { .wallframe, .bulbs, .hero3d, :root[data-look="n"] body::after { display: none !important; } }

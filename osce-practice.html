@@ -193,6 +193,7 @@
     .mic.hot,.thinking i{animation:none;}
   }
 </style>
+<script src="look/look.js" data-css="page osce"></script>
 </head>
 <body>
 <div class="wrap">
@@ -202,11 +203,13 @@
   </a>
 
   <!-- ============================================================ setup -->
-  <section id="v-setup">
+  <section id="v-setup"><div class="hero3d" data-prop="steth" hidden></div>
     <h1>OSCE Practice</h1>
-    <p class="sub">A practice OSCE (objective structured clinical examination) station you run out loud. Read the door
+    <p class="sub look-old">A practice OSCE (objective structured clinical examination) station you run out loud. Read the door
       form for one minute, then walk in: talk to the patient and narrate your exam, and each finding (and any test you
       order) shows on the screen. After twenty minutes, give your one-minute presentation and get graded on that station's OSCE run-sheet.</p>
+<div class="look-new" hidden><p class="sub">Run a full practice station out loud, with a patient who answers you and a grade at the end.</p>
+<ol class="steps"><li><b>1 minute</b>Read the door form</li><li><b>20 minutes</b>Talk to the patient, narrate your exam</li><li><b>1 minute</b>Present your patient</li><li><b>Your grade</b>From the run-sheet</li></ol></div>
 
     <div class="card" id="access">
       <div id="access-msg" class="muted">Checking your sign-in…</div>
@@ -1536,5 +1539,6 @@
   });
 })();
 </script>
+<div class="wallframe" aria-hidden="true" hidden></div>
 </body>
 </html>

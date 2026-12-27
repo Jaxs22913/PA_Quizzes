@@ -29,6 +29,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="theme-color" content="#2a6df2">
   <link rel="stylesheet" href="home.css">
+<script src="look/look.js" data-css="home"></script>
 </head>
 <body class="homepage">
   <button type="button" id="install-app-btn" aria-label="Install as app" title="Install as app" style="position:fixed;top:14px;z-index:600;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);padding:0;">
@@ -45,7 +46,8 @@
     </svg>
   </div>
 
-  <div class="brand-mark">
+  <div class="welcome" role="img" aria-label="Welcome back" hidden><canvas aria-hidden="true"></canvas></div>
+  <div class="brand-mark"><div class="nl nl-4" data-prop="logo" hidden><canvas class="prop prop-logo" width="480" height="480" aria-hidden="true"></canvas><b>Class of 2028</b></div>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="AP logo Class of 2028">
       <title>AP Logo - Class of 2028 - Blue + White</title>
       <style>
@@ -103,7 +105,7 @@
 
   <div class="page">
     <header>
-      <h1>
+      <h1><div class="nl nl-4" data-prop="logo" hidden><canvas class="prop prop-logo" width="480" height="480" aria-hidden="true"></canvas><b>Class of 2028</b></div>
         <svg class="h1-logo" aria-hidden="true" viewBox="0 62 400 144" xmlns="http://www.w3.org/2000/svg">
           <g id="logo-mark-mobile">
             <polyline class="mark-line a-draw" pathLength="100" points="148,171 198,88 218,125" stroke="var(--ink)" stroke-width="5.8" />
@@ -117,7 +119,8 @@
       <div class="h1-divider" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="subtitle">&ldquo;Confident, but humble&rdquo; &mdash;&nbsp;Dr.&nbsp;Rappa</p>
       <p class="subtitle">&ldquo;Read the question carefully, DON&rsquo;T change ya answer&rdquo;</p>
-    </header>
+    <div class="quote" hidden><figure><blockquote>Confident, but humble</blockquote><figcaption>Dr. Rappa</figcaption></figure><figure><blockquote>Read the question carefully, DON’T change ya answer</blockquote><figcaption>Ms. Parisi</figcaption></figure></div>
+</header>
 
     <div class="search-wrap">
       <div class="search-input-box">
@@ -3384,5 +3387,6 @@
 
 
 
+<div class="wallframe" aria-hidden="true" hidden></div>
 </body>
 </html>

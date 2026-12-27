@@ -575,6 +575,7 @@
 <script src="calendar-data.js"></script>
 <script src="semesters.js"></script>
 <script src="semester-picker.js"></script>
+<script src="look/look.js" data-css="guides"></script>
 </head>
 <body class="guides-page">
 <style>
@@ -601,7 +602,7 @@
     <path d="M0,30 L120,30 L135,8 L150,52 L165,30 L300,30" vector-effect="non-scaling-stroke" />
   </svg>
 </div>
-<div class="wrap">
+<div class="wrap"><div class="hero3d" data-prop="books" hidden></div>
   <a class="back-link" href="index.html">&larr; Back to home</a>
   <div class="eyebrow">Class of 2028</div>
   <h1>Guides &amp; Study Aids</h1>
@@ -2134,5 +2135,6 @@
   window.__guidesShowSemester(initial);
 })();
 </script>
+<div class="wallframe" aria-hidden="true" hidden></div>
 </body>
 </html>
