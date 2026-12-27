@@ -10,23 +10,23 @@ if (!window.PAMetrics) window.PAMetrics = (function () {
 })();
 
 // Holiday animations (2026-10-25; the choice under Dark mode in Settings, and in the planner's and the relax page's
-// settings). Jaxon: "turn off the stuff flying around in the themes", then "make a choose (Turn off Everywhere,
-// Everywhere but homepage, or Turn off Just in Quizzes/guides)". localStorage "themeFx" holds the choice:
-//   "on" (default) | "study" = off on quiz, guide, cram-sheet and other study pages (the app pages keep them: home,
-//   Study Guides list, Arcade, planner, My Progress, group study) | "nothome" = off everywhere but the homepage | "off".
-// Off stops everything in a seasonal theme that moves (falling and floating particles, fireworks, flicker, twinkle,
-// pulse) and keeps the holiday tint and still decorations. The live state is the class th-fx-off on <html>, set here
-// before any theme starts: theme-seasonal.js (kit.reduced()) and theme.css read it, so a change applies at once
-// ("themefx" event on this page, the storage event in other tabs). Defined first in this file because the Settings
-// panel is built during init(), which runs partway through it; the SEASON GATE further down needs it too.
+// settings). Since 2026-12-27 every seasonal theme runs ONLY on the main screens (Jaxon: "save the themes to the 3
+// main screens but not in exams or tests or guides or games ... for all themes"): the homepage, the Study Guides
+// list and the Arcade menu. window.ThemeFx.mainScreen() is that rule; the SEASON GATE further down asks it.
+// localStorage "themeFx" holds the student's choice within that:
+//   "on" (default) | "nothome" = off everywhere but the homepage | "off". (An older "study" now reads as "on".)
+// Off stops everything in a seasonal theme that moves and keeps the holiday tint and still decorations. The live
+// state is the class th-fx-off on <html>, set here before any theme starts: theme-seasonal.js (kit.reduced()) and
+// theme.css read it, so a change applies at once ("themefx" event on this page, the storage event in other tabs).
+// Defined first in this file because the Settings panel is built during init(), partway through it.
 window.ThemeFx = (function () {
   var root = document.documentElement;
-  var CHOICES = [["on", "On everywhere"], ["study", "Off in quizzes and guides"], ["nothome", "Off except the homepage"], ["off", "Off everywhere"]];
+  var CHOICES = [["on", "On the main screens"], ["nothome", "Only on the homepage"], ["off", "Off"]];
   function valid(m) { for (var i = 0; i < CHOICES.length; i++) if (CHOICES[i][0] === m) return true; return false; }
   function mode() { var m = null; try { m = localStorage.getItem("themeFx"); } catch (e) {} return valid(m) ? m : "on"; }
   function isHome() { return (document.body && document.body.classList.contains("homepage")) || /\/(index\.html)?$/.test(location.pathname); }
-  function isApp() { return isHome() || /\/(guides|calendar|progress|group-(join|host)|arcade[\w-]*)\.html$/.test(location.pathname); }
-  function offHere(m) { return m === "off" || (m === "nothome" && !isHome()) || (m === "study" && !isApp()); }
+  function isMain() { return isHome() || /\/(guides|arcade)(\.html)?$/.test(location.pathname); }
+  function offHere(m) { return m === "off" || (m === "nothome" && !isHome()); }
   function paint() { root.classList.toggle("th-fx-off", offHere(mode())); }
   function fire() { try { window.dispatchEvent(new Event("themefx")); } catch (e) {} }
   paint();
@@ -34,6 +34,7 @@ window.ThemeFx = (function () {
   return {
     CHOICES: CHOICES,
     mode: mode,
+    mainScreen: isMain,
     off: function () { return root.classList.contains("th-fx-off"); },
     set: function (m) {
       if (!valid(m)) m = "on";
@@ -923,7 +924,7 @@ window.SitePrompts = {
       panel.appendChild(fxRow);
       var fxNote = document.createElement("p");
       fxNote.className = "settings-note";
-      fxNote.textContent = "Snow, falling leaves, floating hearts, fireworks, flickering pumpkins and other moving holiday effects. Off keeps the holiday colors.";
+      fxNote.textContent = "Snow, falling leaves, floating hearts, fireworks, flickering pumpkins and other moving holiday effects on the home, Study Guides and Arcade screens. They never run in quizzes, guides or games. Off keeps the holiday colors.";
       panel.appendChild(fxNote);
     }
 
@@ -2846,9 +2847,9 @@ window.openPauseOverlay = function (opts) {
    theme-seasonal.js (the kit + the themes, window.__themeKit) only when at least one theme is on.
    ============================================================ */
 window.__themeSeason = (function () {
-  var NAMES = ["snow", "lights", "newyear", "hearts", "clovers", "paweek", "leaves", "halloween", "thanksgiving", "fireworks"];
+  var NAMES = ["snow", "lights", "newyear", "hearts", "clovers", "paweek", "leaves", "halloween", "thanksgiving", "fireworks", "newterm"];
   var ALIAS = { xmas: "snow", december: "snow", holiday: "lights", ny: "newyear", vday: "hearts", valentines: "hearts",
-    stpatricks: "clovers", clover: "clovers", fall: "leaves", autumn: "leaves", july4: "fireworks", fourth: "fireworks" };
+    stpatricks: "clovers", clover: "clovers", fall: "leaves", autumn: "leaves", july4: "fireworks", fourth: "fireworks", planes: "newterm", backtoschool: "newterm" };
   function canon(n) {
     n = String(n || "").toLowerCase();
     return NAMES.indexOf(n) >= 0 ? n : (Object.prototype.hasOwnProperty.call(ALIAS, n) ? ALIAS[n] : null);
@@ -2861,6 +2862,13 @@ window.__themeSeason = (function () {
     var thu = 1 + ((4 - firstDow + 7) % 7) + 21;
     return d.getDate() >= thu - 3 && d.getDate() <= thu + 1;
   }
+  // First week of a term (7 days from the first day back). Add the next term's first day here.
+  var TERM_STARTS = [[2027, 0, 4]];
+  function firstWeek(d) {
+    return TERM_STARTS.some(function (t) {
+      return d >= new Date(t[0], t[1], t[2]) && d < new Date(t[0], t[1], t[2] + 7);
+    });
+  }
   var RULES = {                                   // local date, every year unless a year is named
     snow: function (d) { return d.getMonth() === 11; },
     hearts: function (d) { var m = d.getMonth(), x = d.getDate(); return (m === 0 && x === 31) || (m === 1 && x <= 14); },
@@ -2871,7 +2879,8 @@ window.__themeSeason = (function () {
     lights: function (d) { return d.getMonth() === 11 && d.getDate() <= 25; },
     newyear: function (d) { var m = d.getMonth(), x = d.getDate(); return (m === 11 && x === 31) || (m === 0 && x <= 2); },
     thanksgiving: thanksgivingWeek,
-    fireworks: function (d) { return d.getMonth() === 6 && d.getDate() >= 3 && d.getDate() <= 5; }
+    fireworks: function (d) { return d.getMonth() === 6 && d.getDate() >= 3 && d.getDate() <= 5; },
+    newterm: firstWeek
   };
   var YIELDS = [["halloween", "leaves"], ["newyear", "snow"], ["newyear", "lights"]];         // [winner, loser]: on a date both match, only the winner runs
 
@@ -2905,9 +2914,13 @@ window.__themeSeason = (function () {
     NAMES.forEach(function (n) { if (RULES[n](now)) on[n] = true; });
     YIELDS.forEach(function (y) { if (on[y[0]]) delete on[y[1]]; });
   }
+  // Themes live on the main screens only (home, the Study Guides list, the Arcade menu), previews included: never in
+  // quizzes, guides, games or anywhere else. The first-week theme is the homepage's alone.
+  if (!window.ThemeFx.mainScreen()) on = {};
+  if (!document.body.classList.contains("homepage")) delete on.newterm;
   var CLS = { snow: ["xmas-theme"], lights: ["lights-theme", "xmas-theme"], newyear: ["newyear-theme"],
     fireworks: ["fireworks-theme"], hearts: ["vday-theme"], leaves: ["fall-theme"], halloween: ["halloween-theme"],
-    thanksgiving: ["thanksgiving-theme"], clovers: ["stpatricks-theme"], paweek: ["paweek-theme"] };
+    thanksgiving: ["thanksgiving-theme"], clovers: ["stpatricks-theme"], paweek: ["paweek-theme"], newterm: ["newterm-theme"] };
   Object.keys(on).forEach(function (n) { (CLS[n] || []).forEach(function (c) { document.body.classList.add(c); }); });
   return { on: on, fresh: fresh, previewing: list.length > 0 };
 })();

@@ -20,8 +20,9 @@
      themes are built from.
    Rules every theme keeps: behind the content or pointer-events none, no layout shift, nothing runs in
    a hidden tab, reduced motion and the Holiday animations switch respected, calm enough to study beside.
+   Themes run on the main screens only: home, the Study Guides list, the Arcade menu (Jaxon, 2026-12-27).
    NO MOUSE OR TOUCH EFFECTS (Jaxon, 2026-10-25: "remove the mouse effects I dont want them on any theme"):
-   the cursor scatter and the cursor trails were taken out of every theme; do not add them back.
+   the cursor scatter and the cursor trails were taken out of every theme; do not add them back. One exception he asked for: the paper planes (newterm).
    ============================================================ */
 window.__themeKit = (function () {
   var kit = {}, body = document.body;
@@ -1081,4 +1082,421 @@ window.__themeKit.fireworks = function (cfg) {
       '<div class="pa-toast-txt"><b>Happy PA Week, Class of 2028!</b><span></span></div>'
   });
   if (card) card.querySelector("span").textContent = DAYS[dow];
+})();
+
+
+/* ============================================================
+   FIRST WEEK OF TERM (2026-12-27) -- the first 7 days of a term (TERM_STARTS in theme.js), or ?theme=newterm.
+   HOMEPAGE ONLY. A sunrise over a small campus (light mode) or a starry night (dark mode) with paper planes
+   gliding behind the page. The planes can be GRABBED AND THROWN: Jaxon asked for that on this theme, so it is
+   the one exception to the no-mouse-effects rule at the top of this file, with "3d looking ... interact with".
+   The planes are real 3D meshes (rotated, lit and projected here, no library), the hills and clouds are layers at
+   different depths that shift a few pixels with the mouse, and a cloud squashes when poked or flown through.
+   A thrown plane is a real glider (lift grows with speed squared), so a hard throw loops the loop.
+   Reduced motion: a still picture. Holiday animations off: nothing at all.
+   ============================================================ */
+(function () {
+  var kit = window.__themeKit;
+  if (!kit.on("newterm") || !document.body.classList.contains("homepage")) return;
+  var root = document.documentElement, body = document.body, TAU = Math.PI * 2;
+  kit.colors(["#f59e0b", "#3b82f6", "#ec4899", "#10b981", "#f8fafc"]);
+  function dark() { return root.getAttribute("data-theme") === "dark"; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function seeded(n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
+
+  var W = 0, H = 0, dpr = 1, box = null, sky, sunEl, lands = [], air, front = null, clouds = [], LH = 0, PAD = 30;
+  function mkCanvas(parent, cls, w, h) {
+    var c = document.createElement("canvas"); c.className = cls;
+    parent.appendChild(c); sizeCanvas(c, w, h); return c;
+  }
+  function sizeCanvas(c, w, h) {
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    c.style.width = w + "px"; c.style.height = h + "px";
+    c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  /* ----- the scenery: painted once, repainted only on a resize or a light/dark switch ----- */
+  function paintSky() {
+    var c = sky.getContext("2d"), g = c.createLinearGradient(0, 0, 0, H), R = seeded(77), i;
+    (dark() ? [[0, "#0a1024"], [.45, "#161d3f"], [.75, "#2f2a55"], [1, "#5a3a5c"]]
+            : [[0, "#cfe5fa"], [.38, "#e4effa"], [.62, "#fdeedd"], [.82, "#ffd9b8"], [1, "#ffc9a3"]])
+      .forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    if (!dark()) return;
+    var n = Math.round(clamp(W * H / 7000, 60, 220));
+    for (i = 0; i < n; i++) {
+      var y = R() * H * .72;
+      c.globalAlpha = (.25 + R() * .65) * (1 - y / (H * .85)); c.fillStyle = R() < .2 ? "#ffe9c4" : "#ffffff";
+      c.beginPath(); c.arc(R() * W, y, .5 + R() * 1.1, 0, TAU); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  function hillY(k, x) {                                            // in screen pixels; each land canvas starts at H - LH
+    var u = x / Math.max(W, 700), base = [H * .80, H * .865, H * .93][k], a = Math.min(H * .05, 44);
+    return base + a * (Math.sin(u * 5.2 + k * 2.1) * .7 + Math.sin(u * 11 + k * 4.4) * .25);
+  }
+  function ball(c, x, y, r, hi, lo, wide) {                                 // a lit sphere: light from the upper left
+    var g = c.createRadialGradient(x - r * .38, y - r * .42, r * .08, x, y, r * 1.05);
+    g.addColorStop(wide || 0, hi); g.addColorStop(1, lo); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+  }
+  function tree(c, x, y, s, hi, lo, trunk) {
+    c.fillStyle = "rgba(10,25,30,.16)"; c.beginPath(); c.ellipse(x + s * .28, y, s * .5, s * .1, 0, 0, TAU); c.fill();
+    c.fillStyle = trunk; c.fillRect(x - s * .07, y - s * .5, s * .14, s * .52);
+    ball(c, x + s * .25, y - s * .6, s * .29, hi, lo); ball(c, x - s * .25, y - s * .58, s * .29, hi, lo); ball(c, x, y - s * .86, s * .4, hi, lo);
+  }
+  function school(c, x, y, s) {
+    var d = dark(), wall = d ? "#4a3f63" : "#f3b98f", side = d ? "#3b3354" : "#dd9c74", roof = d ? "#2a2543" : "#b4574a", win = d ? "#ffd27a" : "#fff6e0", i;
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = "rgba(10,25,30,.18)"; c.beginPath(); c.ellipse(12, 6, 84, 8, 0, 0, TAU); c.fill();
+    c.fillStyle = side; c.beginPath(); c.moveTo(62, -34); c.lineTo(76, -42); c.lineTo(76, -2); c.lineTo(62, 6); c.fill();        // the building's far side
+    c.fillStyle = roof; c.beginPath(); c.moveTo(-66, -39); c.lineTo(-50, -48); c.lineTo(80, -48); c.lineTo(66, -39); c.fill();
+    c.beginPath(); c.moveTo(66, -39); c.lineTo(80, -48); c.lineTo(80, -42); c.lineTo(66, -33); c.fill();
+    c.fillStyle = wall; c.fillRect(-62, -34, 124, 40);
+    c.fillStyle = roof; c.fillRect(-66, -39, 132, 6);
+    c.fillStyle = side; c.fillRect(-17, -58, 34, 64);
+    c.fillStyle = "rgba(0,0,0,.14)"; c.fillRect(9, -58, 8, 64);
+    c.fillStyle = roof; c.beginPath(); c.moveTo(-22, -57); c.lineTo(0, -78); c.lineTo(22, -57); c.fill();
+    c.fillStyle = win; c.beginPath(); c.arc(0, -48, 7, 0, TAU); c.fill();
+    c.strokeStyle = roof; c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, -52.5); c.lineTo(0, -48); c.lineTo(3.4, -46.4); c.stroke();
+    for (i = 0; i < 3; i++) { c.fillRect(-55 + i * 13, -25, 8, 12); c.fillRect(21 + i * 13, -25, 8, 12); }
+    c.fillStyle = roof; c.fillRect(-7, -18, 14, 24);
+    c.strokeStyle = d ? "#8b84a8" : "#8a6a5a"; c.beginPath(); c.moveTo(0, -78); c.lineTo(0, -98); c.stroke();
+    c.fillStyle = "#3b82f6"; c.beginPath(); c.moveTo(0, -98); c.quadraticCurveTo(8, -102, 17, -96); c.lineTo(17, -87); c.quadraticCurveTo(8, -92, 0, -88); c.fill();
+    c.restore();
+  }
+  function paintLand() {
+    var d = dark(), k, x, R = seeded(41), g, c, top = H - LH;
+    var hi = d ? ["#353463", "#272b56", "#1b2042"] : ["#c9dfc0", "#a3cd9b", "#7fb981"];
+    var lo = d ? ["#20204a", "#171a3a", "#0d1126"] : ["#9cc3a0", "#6ca271", "#467e54"];
+    for (k = 0; k < 3; k++) {
+      c = lands[k].getContext("2d"); c.clearRect(0, 0, W + PAD * 2, LH + PAD);
+      c.save(); c.translate(PAD, -top);
+      if (k === 1) { var sx = W < 700 ? W * .78 : Math.max(62, W * .045); school(c, sx, hillY(1, sx) + 2, W < 700 ? .62 : .82); }
+      var n = Math.round(clamp(W / 130, 3, 13)), ts = [];
+      for (x = 0; x < n; x++) { var tx = (x + R()) / n * W, sz = (14 + k * 9) * (.75 + R() * .6); if (R() < .72) ts.push([tx, sz]); }
+      g = c.createLinearGradient(W * .1, H * .76, W * .3, H); g.addColorStop(0, hi[k]); g.addColorStop(1, lo[k]);
+      c.save(); c.shadowColor = d ? "rgba(0,0,10,.5)" : "rgba(35,80,60,.30)"; c.shadowBlur = 26 * dpr; c.shadowOffsetY = -7 * dpr;   // lifts each hill off the one behind
+      c.fillStyle = g; c.beginPath(); c.moveTo(-PAD, H + PAD);
+      for (x = -PAD; x <= W + PAD + 12; x += 12) c.lineTo(x, hillY(k, x));
+      c.lineTo(W + PAD, H + PAD); c.fill(); c.restore();
+      c.strokeStyle = d ? "rgba(170,180,255,.16)" : "rgba(255,255,240,.55)"; c.lineWidth = 2; c.beginPath();                       // sunlit rim
+      for (x = -PAD; x <= W + PAD + 12; x += 12) c.lineTo(x, hillY(k, x) + 1);
+      c.stroke();
+      ts.forEach(function (t) { tree(c, t[0], hillY(k, t[0]) + 3, t[1], d ? "#3d4478" : ["#c6e2ba", "#a0d097", "#7cc07f"][k], d ? "#14183a" : ["#83b088", "#558f60", "#326b44"][k], d ? "#0f1230" : "#7d5f49"); });
+      c.restore();
+    }
+  }
+  function paintCloud(o) {
+    var w = o.w, h = w * .46, c, R = seeded(o.seed), i, g;
+    sizeCanvas(o.el, w, h); c = o.el.getContext("2d");
+    c.clearRect(0, 0, w, h);
+    var d = dark(), hi = d ? "#6a6ea6" : "#ffffff", lo = d ? "#34366a" : "#dbe6f4", puffs = [];
+    for (i = 0; i < 9; i++) {
+      var t = (i + .5) / 9, r = h * (.16 + .22 * Math.sin(t * Math.PI) * (.7 + R() * .5));
+      puffs.push([w * (.13 + .74 * t), h * .72 - r * (.35 + R() * .45), r]);
+    }
+    puffs.sort(function (a, b) { return a[1] - b[1]; });               // back puffs first
+    c.fillStyle = lo; c.beginPath(); c.ellipse(w / 2, h * .74, w * .42, h * .12, 0, 0, TAU); c.fill();
+    puffs.forEach(function (q) { ball(c, q[0], q[1], q[2], hi, lo, d ? 0 : .5); });
+    c.globalCompositeOperation = "source-atop"; g = c.createLinearGradient(0, h * .35, 0, h * .86);
+    g.addColorStop(0, d ? "rgba(36,38,80,0)" : "rgba(250,205,180,0)"); g.addColorStop(1, d ? "rgba(28,30,66,.85)" : "rgba(250,205,180,.42)");
+    c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "source-over";
+  }
+  function paintAll() { paintSky(); paintLand(); clouds.forEach(paintCloud); }
+
+  /* ----- planes ----- */
+  var PAPER = [["#ffffff", "#dfe7f1", "#b6c3d4"], ["#fff1b8", "#fbd96b", "#dba92f"], ["#cfe4ff", "#93c1fb", "#5a94e0"],
+               ["#ffd9e6", "#fba9c6", "#dd7299"], ["#d3f5e2", "#93dfb8", "#57b488"]];
+  var planes = [], bits = [], held = null, G = 190, V0 = 185;      // G, V0: gravity (px/s2) and the speed at which lift balances it
+  function spawn(p, anywhere) {
+    p.s = Math.random() < .6 ? 1 : -1; p.size = rnd(.78, 1.3) * (W < 700 ? .8 : 1);
+    p.x = anywhere ? rnd(0, W) : (p.s > 0 ? -50 : W + 50);
+    p.base = p.y = rnd(H * .07, H * (W < 700 ? .5 : .7));
+    p.th = 0; p.cruise = rnd(42, 78) * p.size; p.v = p.cruise; p.mode = "cruise"; p.over = 0; p.t = 0; p.turn = 0; p.loops = 0;
+    p.ph = rnd(0, TAU); p.w = rnd(.45, .8); p.yaw = p.s > 0 ? 0 : Math.PI; p.sway = 0; p.roll = 0; p.spin = 0; p.trail = []; p.gap = 0; p.wait = anywhere ? 0 : rnd(.3, 3.5);
+    return p;
+  }
+  // Every plane flies in its own right-facing frame: th is the climb angle, s mirrors it for a left-facing plane.
+  function step(p, dt) {
+    var i, n, h, dth, ox = p.x, oy = p.y;
+    p.t += dt;
+    for (i = p.trail.length - 1; i >= 0; i--) if ((p.trail[i].a -= dt / 2.6) <= 0) p.trail.splice(i, 1);
+    if (p.wait > 0) { p.wait -= dt; return; }
+    p.yaw += ((p.s > 0 ? 0 : Math.PI) - p.yaw) * (1 - Math.exp(-dt * 7));                 // turning round is a real turn, not a flip
+    if (p.spin) { var sp = Math.min(Math.abs(p.spin), dt * 8) * (p.spin > 0 ? 1 : -1); p.spin -= sp; p.roll += sp; if (!p.spin) p.roll = 0; }
+    p.sway += ((p.mode === "cruise" && p !== held ? 1 : .25) - p.sway) * (1 - Math.exp(-dt * 1.5));
+    if (p === held) {
+      var k = 1 - Math.exp(-dt * 22);
+      p.x += (p.hx - p.x) * k; p.y += (p.hy - p.y) * k;
+      var vx = (p.x - ox) / Math.max(dt, .004), vy = (p.y - oy) / Math.max(dt, .004);
+      if (Math.abs(vx) > 90) p.s = vx > 0 ? 1 : -1;
+      var aim = Math.hypot(vx, vy) > 60 ? clamp(Math.atan2(-vy, Math.abs(vx)), -1.1, 1.1) : .12;
+      p.th += (aim - p.th) * (1 - Math.exp(-dt * 10)); p.over = 1; return;
+    }
+    if (p.mode === "free") {
+      n = Math.max(1, Math.ceil(dt * 120)); h = dt / n;
+      for (i = 0; i < n; i++) {
+        p.v = Math.max(28, p.v + h * (-G * Math.sin(p.th) - G * p.v * p.v / (V0 * V0) / 7));
+        dth = h * G * (p.v / (V0 * V0) - Math.cos(p.th) / p.v); dth = clamp(dth, -9 * h, 9 * h);
+        p.th += dth; p.turn += dth;
+        p.x += p.s * p.v * Math.cos(p.th) * h; p.y -= p.v * Math.sin(p.th) * h;
+      }
+      bump(p);
+      if (p.turn >= TAU) { p.turn -= TAU; p.th -= TAU; p.loops++; burst(p.x, p.y); }
+      if (p.t > 2.2 && p.v < V0 * 1.45 && Math.abs(p.th) < .55) { p.mode = "cruise"; p.base = clamp(p.y - 30, H * .08, H * .72); }
+    } else {
+      p.v += (p.cruise - p.v) * (1 - Math.exp(-dt * .7));
+      var want = .13 * Math.sin(p.t * p.w + p.ph) + clamp((p.y - p.base) / 260, -.3, .3);
+      p.th += (want - p.th) * (1 - Math.exp(-dt * 1.8));
+      p.x += p.s * p.v * Math.cos(p.th) * dt; p.y -= p.v * Math.sin(p.th) * dt;
+      p.over = Math.max(0, p.over - dt / 1.2);                       // slips back behind the page
+    }
+    p.gap += Math.hypot(p.x - ox, p.y - oy);
+    if (p.gap > 13) { p.gap = 0; p.trail.push({ x: p.x - p.s * Math.cos(p.th) * 24 * p.size, y: p.y + Math.sin(p.th) * 24 * p.size, a: 1 }); }
+    if (p.x < -70 || p.x > W + 70 || p.y > H + 70) { var tr = p.trail; spawn(p, false); p.trail = tr; }
+  }
+  function burst(x, y) {
+    for (var i = 0; i < 18; i++) {
+      var a = rnd(0, TAU), v = rnd(50, 190);
+      bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, r: rnd(0, TAU), w: rnd(-7, 7), a: 1, c: PAPER[i % 5][i % 5 ? 1 : 0] });
+    }
+  }
+  /* The plane: nose along +x, up +y, wings along z. Turned by roll, climb and heading, then seen from a little above. */
+  var V = [[31, 0, 0], [-19, 0, -1.6], [-19, 0, 1.6], [-25, 5, -19], [-25, 5, 19], [-17, -11, 0]];
+  var F = [[0, 1, 3, 0], [0, 2, 4, 0], [0, 1, 5, 1], [0, 2, 5, 1]];                     // two wings, two sides of the keel
+  var CT = Math.cos(.52), ST = Math.sin(.52), LIGHT = [-.42, .74, .52];
+  function mix(a, b, t) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+    function ch(n) { return Math.round((x >> n & 255) + ((y >> n & 255) - (x >> n & 255)) * t); }
+    return "rgb(" + ch(16) + "," + ch(8) + "," + ch(0) + ")";
+  }
+  function drawPlane(c, p, alpha) {
+    if (p.wait > 0 || alpha <= 0) return;
+    var col = PAPER[p.col], sz = p.size * (p === held ? 1.2 : 1), w = Math.sin(p.t * p.w * 1.3 + p.ph);
+    var roll = p.roll + w * .5 * p.sway + (p.s > 0 ? -1 : 1) * Math.sin(p.yaw) * .9, yaw = p.yaw + Math.cos(p.t * p.w * 1.3 + p.ph) * .42 * p.sway;
+    var cr = Math.cos(roll), sr = Math.sin(roll), cp = Math.cos(p.th), sp = Math.sin(p.th), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    var P = V.map(function (v) {
+      var y = v[1] * cr - v[2] * sr, z = v[1] * sr + v[2] * cr, x = v[0] * cp - y * sp; y = v[0] * sp + y * cp;
+      var X = x * cy + z * sy; z = -x * sy + z * cy;                   // z points at the viewer
+      var Y = y * CT - z * ST, Z = y * ST + z * CT, k = 230 / (230 - Z) * sz;
+      return [X * k, -Y * k, Z, X, Y];
+    });
+    var faces = F.map(function (f) {
+      var a = P[f[0]], b = P[f[1]], d = P[f[2]], ux = b[3] - a[3], uy = b[4] - a[4], uz = b[2] - a[2], vx = d[3] - a[3], vy = d[4] - a[4], vz = d[2] - a[2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) || 1; if (nz < 0) l = -l;
+      var lit = clamp((nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]) / l, 0, 1);
+      return { a: a, b: b, d: d, keel: f[3], z: a[2] + b[2] + d[2], lit: lit, area: (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) };
+    }).sort(function (m, n) { return m.z - n.z; });
+    c.save(); c.globalAlpha = alpha; c.translate(p.x, p.y); c.lineJoin = "round";
+    if (p.over > .05) {                                                // its shadow falls on the page underneath
+      c.save(); c.shadowColor = "rgba(20,30,60,.30)"; c.shadowBlur = 14 * dpr; c.shadowOffsetY = 20 * dpr; c.shadowOffsetX = 8 * dpr; c.fillStyle = mix(col[0], col[2], .5); c.beginPath();
+      faces.forEach(function (f) { var q = f.area > 0 ? [f.a, f.b, f.d] : [f.a, f.d, f.b]; c.moveTo(q[0][0], q[0][1]); c.lineTo(q[1][0], q[1][1]); c.lineTo(q[2][0], q[2][1]); c.closePath(); });
+      c.fill(); c.restore();
+    }
+    faces.forEach(function (f) {
+      c.beginPath(); c.moveTo(f.a[0], f.a[1]); c.lineTo(f.b[0], f.b[1]); c.lineTo(f.d[0], f.d[1]); c.closePath();
+      var t = clamp(1.08 - f.lit * 1.12 + (f.keel ? .22 : 0), 0, 1);
+      c.fillStyle = t < .5 ? mix(col[0], col[1], t * 2) : mix(col[1], col[2], t * 2 - 1); c.fill();
+      c.strokeStyle = dark() ? "rgba(10,14,34,.5)" : "rgba(52,70,98,.38)"; c.lineWidth = .8; c.stroke();
+      if (f.keel) return;
+      c.strokeStyle = "rgba(70,120,190,.30)"; c.lineWidth = .7; c.beginPath();                      // ruled notebook lines, along the wing
+      for (var i = 1; i < 4; i++) {
+        var m = i / 4, ex = f.b[0] + (f.d[0] - f.b[0]) * m, ey = f.b[1] + (f.d[1] - f.b[1]) * m;
+        c.moveTo(f.a[0] + (ex - f.a[0]) * .3, f.a[1] + (ey - f.a[1]) * .3); c.lineTo(ex, ey);
+      }
+      c.stroke();
+    });
+    c.restore();
+  }
+  /* Clouds are soft: a poke, or a thrown plane flying through one, squashes it and knocks out a few wisps. */
+  function squash(o, x, y) {
+    var now = performance.now(); if (now - (o.hit || 0) < 700) return; o.hit = now;
+    if (o.el.animate) o.el.animate([{ scale: "1 1" }, { scale: "1.16 .8", offset: .18 }, { scale: ".93 1.1", offset: .42 }, { scale: "1.04 .97", offset: .68 }, { scale: "1 1" }], { duration: 900, easing: "ease-out" });
+    for (var i = 0; i < 7; i++) bits.push({ puff: rnd(4, 9), x: x + rnd(-14, 14), y: y + rnd(-8, 8), vx: rnd(-70, 70), vy: rnd(-60, 10), r: 0, w: 0, a: 1, c: dark() ? "#6a6ea6" : "#ffffff" });
+  }
+  function cloudAt(x, y) {
+    for (var i = clouds.length - 1; i >= 0; i--) { var b = clouds[i].el.getBoundingClientRect(); if (x > b.left + b.width * .1 && x < b.right - b.width * .1 && y > b.top + b.height * .2 && y < b.bottom - b.height * .12) return clouds[i]; }
+    return null;
+  }
+  function bump(p) { if (p.t - (p.looked || 0) < .09 && p.t >= (p.looked || 0)) return; p.looked = p.t; var o = cloudAt(p.x, p.y); if (o) squash(o, p.x, p.y); }
+  var wiped = [];
+  function wipe(c, x, y, r) { wiped.push([x - r, y - r, r * 2, r * 2]); }
+  function draw() {
+    var c = air.getContext("2d"), i, j, p, q, up = false, d = dark();
+    for (i = 0; i < wiped.length; i++) c.clearRect(wiped[i][0], wiped[i][1], wiped[i][2], wiped[i][3]);
+    wiped.length = 0;
+    c.fillStyle = d ? "#cdd7ff" : "#5f86b8";
+    for (i = 0; i < planes.length; i++) {
+      p = planes[i]; if (p.over > 0 && p.wait <= 0) up = true;
+      for (j = 0; j < p.trail.length; j++) {
+        q = p.trail[j]; c.globalAlpha = q.a * (d ? .42 : .5);
+        c.beginPath(); c.arc(q.x, q.y, 1.7, 0, TAU); c.fill(); wipe(c, q.x, q.y, 4);
+      }
+    }
+    for (i = 0; i < planes.length; i++) { p = planes[i]; drawPlane(c, p, p === held ? 0 : 1 - p.over * .999); if (p.wait <= 0) wipe(c, p.x, p.y, 58 * p.size); }
+    c.globalAlpha = 1;
+    // Held and thrown planes fly OVER the page, on a second canvas that exists only while it is needed.
+    if (up || bits.length) {
+      if (!front) { front = mkCanvas(body, "th-nt-front", W, H); front.setAttribute("aria-hidden", "true"); }
+      c = front.getContext("2d"); c.clearRect(0, 0, W, H);
+      for (i = 0; i < bits.length; i++) {
+        q = bits[i];
+        if (q.puff) { c.globalAlpha = q.a * .8; c.fillStyle = q.c; c.beginPath(); c.arc(q.x, q.y, q.puff * (1.6 - q.a * .6), 0, TAU); c.fill(); continue; }
+        c.save(); c.globalAlpha = Math.min(1, q.a * 1.6); c.translate(q.x, q.y); c.rotate(q.r); c.scale(1, Math.cos(q.r * 1.7));
+        c.fillStyle = q.c; c.strokeStyle = "rgba(52,70,98,.35)"; c.lineWidth = .7; c.fillRect(-4, -3, 8, 6); c.strokeRect(-4, -3, 8, 6); c.restore();
+      }
+      for (i = 0; i < planes.length; i++) drawPlane(c, planes[i], planes[i].over);
+    } else if (front) { front.remove(); front = null; }
+  }
+  var owed = 0, loop = kit.loop(function (now, dt) {
+    owed += dt;
+    if (!held && !front && owed < .031) return;                     // 30 frames a second is plenty until someone plays
+    var t = Math.min(owed, .05), i; owed = 0;
+    for (i = 0; i < planes.length; i++) step(planes[i], t);
+    for (i = bits.length - 1; i >= 0; i--) {
+      var q = bits[i]; q.vy += (q.puff ? -10 : 240) * t; q.vx *= 1 - 1.6 * t; q.vy *= 1 - 1.6 * t; q.x += q.vx * t; q.y += q.vy * t; q.r += q.w * t;
+      if ((q.a -= t / 1.5) <= 0) bits.splice(i, 1);
+    }
+    if (Math.abs(aimX - eyeX) + Math.abs(aimY - eyeY) > .002) {        // depth: near layers shift more than far ones
+      eyeX += (aimX - eyeX) * (1 - Math.exp(-t * 5)); eyeY += (aimY - eyeY) * (1 - Math.exp(-t * 5));
+      depth.forEach(function (d) { d[0].style.transform = "translate3d(" + (-eyeX * d[1]).toFixed(2) + "px," + (-eyeY * d[1] * .45).toFixed(2) + "px,0)"; });
+    }
+    draw();
+  });
+  var aimX = 0, aimY = 0, eyeX = 0, eyeY = 0, depth = [];
+
+  /* ----- grab and throw. Only a press ON a plane you can see is taken; every other click, tap, scroll and
+     text selection is left alone. ----- */
+  var live = false, trackd = [], hovering = false;
+  var NOT = "a,button,input,textarea,select,label,summary,video,audio,iframe,[role=button],[role=dialog],[tabindex],[onclick],[contenteditable]";
+  function openSky(el) {                                              // nothing solid between the pointer and the scenery
+    if (!el || !el.closest || el.closest(NOT)) return false;
+    for (; el && el !== body && el !== root; el = el.parentElement) {
+      var cs = getComputedStyle(el);
+      if (cs.backgroundImage !== "none" || !/^(transparent|rgba\(.*, 0\))$/.test(cs.backgroundColor)) return false;
+    }
+    return true;
+  }
+  function planeAt(x, y, el, touch) {
+    var best = null, bd = 1e9, i, p, dd;
+    for (i = 0; i < planes.length; i++) {
+      p = planes[i]; if (p.wait > 0) continue;
+      dd = Math.hypot(p.x - x, p.y - y);
+      if (dd < Math.max(touch ? 34 : 24, 28 * p.size) && dd < bd) { bd = dd; best = p; }
+    }
+    if (!best || !el || !el.closest || el.closest(NOT)) return null;
+    if (best.over < .5 && !openSky(el)) return null;                  // hidden behind a card: not grabbable
+    return best;
+  }
+  function hover(on) { if (on !== hovering) { hovering = on; root.classList.toggle("th-nt-grab", on); } }
+  function grab(p, x, y) {
+    held = p; p.hx = x; p.hy = y; p.mode = "held"; p.trail = []; trackd = [[performance.now(), x, y]];
+    hover(false); root.classList.add("th-nt-holding");
+  }
+  function moveTo(x, y) {
+    held.hx = x; held.hy = y; var t = performance.now(); trackd.push([t, x, y]);
+    while (trackd.length > 2 && t - trackd[0][0] > 90) trackd.shift();
+  }
+  function release() {
+    var p = held, a = trackd[0], b = trackd[trackd.length - 1], t = Math.max(.016, (b[0] - a[0]) / 1000);
+    var vx = (b[1] - a[1]) / t, vy = (b[2] - a[2]) / t, sp = Math.hypot(vx, vy);
+    held = null; root.classList.remove("th-nt-holding");
+    if (performance.now() - b[0] > 120) sp = 0;                       // held still, then let go: it just glides off
+    p.mode = "free"; p.t = 0; p.turn = 0;
+    if (sp > 70) {
+      if (Math.abs(vx) > 20) p.s = vx > 0 ? 1 : -1;
+      p.th = Math.atan2(-vy, Math.abs(vx)); p.v = clamp(sp * .55, 120, 680);
+      if (sp > 700) p.spin = (Math.random() < .5 ? -1 : 1) * TAU;          // a hard throw also barrel-rolls
+    } else { p.th = .05; p.v = V0 * .8; }
+  }
+  function poke(x, y, el) { var o = openSky(el) && cloudAt(x, y); if (o) squash(o, x, y); }     // never blocks the click itself
+  function onDown(e) {
+    if (!live || e.button !== 0 || held) return;
+    var p = planeAt(e.clientX, e.clientY, e.target, false);
+    if (!p) { poke(e.clientX, e.clientY, e.target); return; }
+    e.preventDefault(); e.stopPropagation(); grab(p, e.clientX, e.clientY);
+  }
+  function onMove(e) {
+    if (!live) return;
+    aimX = e.clientX / W * 2 - 1; aimY = e.clientY / H * 2 - 1;
+    if (held) { if (e.buttons === 0) release(); else moveTo(e.clientX, e.clientY); return; }
+    hover(!e.buttons && !!planeAt(e.clientX, e.clientY, e.target, false));
+  }
+  function eatClick(e) { e.preventDefault(); e.stopPropagation(); }
+  function onUp(e) {
+    if (!held) return; moveTo(e.clientX, e.clientY); release();
+    window.addEventListener("click", eatClick, true);                 // the click that ends a throw must not press what is under it
+    setTimeout(function () { window.removeEventListener("click", eatClick, true); }, 0);
+  }
+  var finger = null;
+  function touchOf(e) { for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === finger) return e.changedTouches[i]; return null; }
+  function onTouch(e) {
+    if (!live || held || e.touches.length > 1) return;
+    var t = e.changedTouches[0], p = planeAt(t.clientX, t.clientY, e.target, true);
+    if (!p) { poke(t.clientX, t.clientY, e.target); return; }
+    e.preventDefault(); e.stopPropagation(); finger = t.identifier; grab(p, t.clientX, t.clientY);
+  }
+  function onTouchMove(e) { var t = held && touchOf(e); if (t) { e.preventDefault(); e.stopPropagation(); moveTo(t.clientX, t.clientY); } }
+  function onTouchEnd(e) { var t = held && touchOf(e); if (t) { e.preventDefault(); e.stopPropagation(); finger = null; release(); } }
+  window.addEventListener("mousedown", onDown, true);
+  window.addEventListener("mousemove", onMove, { passive: true });
+  window.addEventListener("mouseup", onUp, true);
+  window.addEventListener("blur", function () { if (held) { finger = null; release(); } });
+  window.addEventListener("touchstart", onTouch, { capture: true, passive: false });
+  window.addEventListener("touchmove", onTouchMove, { capture: true, passive: false });
+  window.addEventListener("touchend", onTouchEnd, { capture: true, passive: false });
+  window.addEventListener("touchcancel", onTouchEnd, { capture: true, passive: false });
+
+  /* ----- build, resize, switch off ----- */
+  function measure() { W = window.innerWidth; H = window.innerHeight; LH = Math.round(H * .36); dpr = Math.min(window.devicePixelRatio || 1, 2); }
+  function build() {
+    measure();
+    box = document.createElement("div"); box.className = "th-nt"; box.setAttribute("aria-hidden", "true");
+    sky = mkCanvas(box, "th-nt-sky", W, H);
+    var sun = document.createElement("div"); sun.className = "th-nt-sun"; sun.innerHTML = "<i></i><b></b>"; box.appendChild(sun);
+    sunEl = document.createElement("div"); sunEl.className = "th-nt-layer"; sunEl.appendChild(sun); box.appendChild(sunEl);
+    var far0 = document.createElement("div"), near0 = document.createElement("div"); far0.className = near0.className = "th-nt-layer"; box.appendChild(far0); box.appendChild(near0);
+    var n = W < 700 ? 4 : 7; clouds = [];
+    for (var i = 0; i < n; i++) {
+      var far = i % 2, o = { w: Math.round((far ? rnd(110, 160) : rnd(190, 290)) * (W < 700 ? .7 : 1)), seed: 11 + i * 97 }, dur = far ? rnd(190, 240) : rnd(110, 150);
+      o.el = mkCanvas(far ? far0 : near0, "th-nt-cloud", 10, 10); o.el.style.top = (5 + (i * 23) % 56) + "%"; o.el.style.opacity = far ? .6 : .92;
+      o.el.style.animationDuration = dur + "s"; o.el.style.animationDelay = -dur * ((i + rnd(.1, .6)) / n) + "s"; clouds.push(o);
+    }
+    lands = [0, 1, 2].map(function () { return mkCanvas(box, "th-nt-land", W + PAD * 2, LH + PAD); });
+    eyeX = eyeY = 0; depth = [[sunEl, 4], [far0, 8], [near0, 15], [lands[0], 6], [lands[1], 13], [lands[2], 24]]; air = mkCanvas(box, "th-nt-air", W, H);
+    body.insertBefore(box, body.firstChild); paintAll();
+    planes = []; n = W < 700 ? 3 : 6;
+    for (i = 0; i < n; i++) planes.push(spawn({ col: i % 5 }, true));
+    draw();
+  }
+  function destroy() {
+    loop.stop(); held = null; hover(false); root.classList.remove("th-nt-holding"); bits = []; wiped = [];
+    if (box) { box.remove(); box = null; } if (front) { front.remove(); front = null; }
+  }
+  function apply() {
+    if (kit.calm()) { live = false; destroy(); return; }
+    if (!box) build();
+    live = !kit.reduced(); box.classList.toggle("still", !live);
+    if (live) loop.start(); else { if (held) release(); hover(false); loop.stop(); planes.forEach(function (p) { p.over = 0; }); bits = []; draw(); }
+  }
+  var rt = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt); rt = setTimeout(function () {
+      if (!box || (window.innerWidth === W && Math.abs(window.innerHeight - H) < 130 && window.innerHeight <= H)) return;   // a phone's address bar sliding
+      measure(); [sky, air].forEach(function (c) { sizeCanvas(c, W, H); }); lands.forEach(function (c) { sizeCanvas(c, W + PAD * 2, LH + PAD); }); if (front) sizeCanvas(front, W, H);
+      wiped = []; paintAll(); planes.forEach(function (p) { if (p.base > H * .72) p.base = H * .5; }); draw();
+    }, 120);
+  });
+  if (window.MutationObserver) new MutationObserver(function () { if (box) { paintAll(); draw(); } })
+    .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  kit.onMotion(apply);
+  apply();
+  kit.newterm = { planes: function () { return planes; }, clouds: function () { return clouds; } };          // for the browser test
+
+  kit.card({
+    key: "themeCard:newterm:2027-1", fresh: kit.fresh("newterm"), cls: "th-card-nt", ms: 11000,
+    html: '<svg class="th-nt-icon" viewBox="-30 -20 62 36" aria-hidden="true"><path d="M29 0L-21-15-14-2z" fill="#93c1fb"/><path d="M29 0L-14-2-10 11z" fill="#3f78c4"/><path d="M29 0L-14-2-27 6z" fill="#cfe4ff"/></svg>' +
+      '<div class="pa-toast-txt"><b>Welcome back, Class of 2028!</b><span>' + (live ? "New semester, clean slate. Go on, throw a paper plane." : "New semester, clean slate.") + "</span></div>"
+  });
 })();

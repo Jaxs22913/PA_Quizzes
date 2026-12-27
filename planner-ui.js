@@ -808,7 +808,7 @@
   // below marks the planner touched (a saved record), and this is not a planner setting.
   function fxRow() {
     var F = window.ThemeFx; if (!F) return "";
-    return '<div class="pl-fxrow"><label for="pl-themefx"><b>Holiday animations</b><span>Snow, leaves, pumpkins and other moving holiday effects, on every page of the site.</span></label>' +
+    return '<div class="pl-fxrow"><label for="pl-themefx"><b>Holiday animations</b><span>Snow, leaves, pumpkins and other moving holiday effects on the home, Study Guides and Arcade screens.</span></label>' +
       '<select id="pl-themefx">' + F.CHOICES.map(function (c) { return '<option value="' + c[0] + '"' + (F.mode() === c[0] ? " selected" : "") + ">" + esc(c[1]) + "</option>"; }).join("") + "</select></div>";
   }
   function wireFx() {

@@ -281,10 +281,9 @@
   <div class="r-set-row r-set-stack">
     <label for="r-themefx">Holiday animations</label>
     <select id="r-themefx">
-      <option value="on">On everywhere</option>
-      <option value="study">Off in quizzes and guides</option>
-      <option value="nothome">Off except the homepage</option>
-      <option value="off">Off everywhere</option>
+      <option value="on">On the main screens</option>
+      <option value="nothome">Only on the homepage</option>
+      <option value="off">Off</option>
     </select>
   </div>
   <label class="sound-toggle"><input type="checkbox" id="sound-on" checked> Gentle sound cues</label>
@@ -530,7 +529,7 @@
   // This page runs no seasonal theme itself, but the setting belongs in every Settings panel (Jaxon: "put it in all
   // the settings"), so it is offered here too.
   var rFx = document.getElementById("r-themefx");
-  try { var fxv = localStorage.getItem("themeFx"); if (["on", "study", "nothome", "off"].indexOf(fxv) >= 0) rFx.value = fxv; } catch (e) {}
+  try { var fxv = localStorage.getItem("themeFx"); if (["on", "nothome", "off"].indexOf(fxv) >= 0) rFx.value = fxv; } catch (e) {}
   rFx.addEventListener("change", function () { try { localStorage.setItem("themeFx", rFx.value); } catch (e) {} });
 
   // appearance — writes relaxTheme, which the head bootstrap reads FIRST (ahead
