@@ -2870,7 +2870,7 @@ window.__themeSeason = (function () {
     });
   }
   var RULES = {                                   // local date, every year unless a year is named
-    snow: function (d) { return d.getMonth() === 11; },
+    snow: function () { return false; },          // falling snow removed (Jaxon, 2026-12-27); only ?theme=snow still shows it
     hearts: function (d) { var m = d.getMonth(), x = d.getDate(); return (m === 0 && x === 31) || (m === 1 && x <= 14); },
     clovers: function (d) { var m = d.getMonth(), x = d.getDate(); return m === 2 && x >= 3 && x <= 17; },
     paweek: function (d) { return d.getFullYear() === 2026 && d.getMonth() === 9 && d.getDate() >= 5 && d.getDate() <= 9; },

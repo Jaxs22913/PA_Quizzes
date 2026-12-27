@@ -221,6 +221,7 @@ window.__themeKit = (function () {
   return kit;
 })();
 
+// SWITCHED OFF 2026-12-27 at Jaxon's request (RULES.snow in theme.js); ?theme=snow still previews it.
 // Seasonal snowfall (added 2026-07-16, brought up to the Halloween standard 2026-10-01) -- December (Dec 1-30;
 // Dec 31 is New Year's). Lives here rather than in any one page's HTML so every current page picks it up for free and
 // every future page does too, as long as it includes theme.js. A canvas fixed to the viewport and pushed behind all real
