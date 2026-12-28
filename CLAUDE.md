@@ -40,7 +40,9 @@ Session state (in-progress work, decisions, exam dates) is in the newest folder 
 `look/{home,guides,arcade,page,osce}.css`, then `timeless.css`, `props.js` (rendered objects), and `welcome.js` (home, first
 7 days of a term). Pictures: `immutable/look/v1/` (a changed picture gets a new folder), made in Blender by
 `tools/look2027/`. Preview: `?look=new`, `?look=welcome`, `?look=old`. Until the switch is removed, a layout change to
-these pages must be checked both ways. After adding an exam's guide or cram sheet: `python3 tools/build_exam_guide_links.py`.
+these pages must be checked both ways. Quizzes, guides, cram sheets and charts from Semester 2 on use `look/study.css` through one line in
+their head: after adding a page run `python3 tools/look2027/add_study_look.py`, then `python3 tools/dark_tokens.py`
+(the templates already carry the line). Semester 1 keeps the old look. New main guides need many teaching pictures; cram sheets none (new builds only: do not go back over old guides). After adding an exam's guide or cram sheet: `python3 tools/build_exam_guide_links.py`.
 
 ### Pip
 `pip/*.js` (sprites `immutable/pip/v1/`), loaded by the end of `theme.js` on pa-quizzes.com only (every
