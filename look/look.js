@@ -13,7 +13,8 @@
     var s = S.byId(id), a = s && !s.estimated && S.startOf(s); return a && now >= a && now < new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7);
   })));
   if (week) root.setAttribute("data-welcome", "");
-  document.write((me.dataset.css + " timeless").split(" ").map(function (n) { return '<link rel="stylesheet" href="look/' + n + '.css">'; }).join(""));
+  var css = me.dataset.css, dir = me.getAttribute("src").replace(/look\.js.*$/, "");   // "study" (quizzes, guides, cram sheets, charts) stands alone
+  document.write((css === "study" ? [css] : [css, "timeless"]).map(function (n) { return '<link rel="stylesheet" href="' + dir + n + '.css">'; }).join(""));
   addEventListener("DOMContentLoaded", function () {
     if (!week && !document.querySelector("[data-prop]")) return;
     var s = document.createElement("script"); s.src = week ? "look/welcome.js" : "look/props.js"; document.body.appendChild(s);
