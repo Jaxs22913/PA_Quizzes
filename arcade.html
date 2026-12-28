@@ -46,6 +46,8 @@
 <script src="semesters.js"></script>
 <script src="semester-picker.js"></script>
 <script src="arcade.js"></script>
+<script src="calendar-data.js" defer></script>
+<script src="class-schedule.js" defer></script>
 <script src="theme.js" defer></script>
 <script>
 (function () {
@@ -210,9 +212,14 @@
             (started ? '<span class="due">' + (due ? due + " due" : "all caught up") + "</span>" : "") +
             '<span class="mode-dots" title="Study, Learn, Sprint and Match" aria-label="Four modes: Study, Learn, Sprint, Match"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></span></span>'
           : '<span class="exam-meta"><span>Coming soon</span></span>';
+        // the 2027 look names each exam's topic and date, from the class calendar
+        var num = /(\d+)/.exec(exam.name), info = document.documentElement.dataset.look && num && window.examInfo ? window.examInfo(cls.id, num[1]) : null;
+        var title = exam.name + (info && info.topic && exam.name.indexOf(info.topic) < 0 ? " \u2014 " + info.topic : "");
+        if (info && !decks.length) meta = '<span class="exam-meta"><span>' + (info.covers || "Coming soon") + '</span></span>';
+        var date = info && info.date ? '<span class="exam-date">' + info.date + '</span>' : "";
         return (
           '<details class="exam-section' + (decks.length ? "" : " is-soon") + '">' +
-            '<summary><span class="exam-title"><span>' + exam.name + '</span>' + meta + '</span></summary>' +
+            '<summary><span class="exam-title"><span>' + title + '</span>' + meta + '</span>' + date + '</summary>' +
             '<div class="exam-content"><div class="deck-grid">' + decksHTML + '</div></div>' +
           '</details>'
         );

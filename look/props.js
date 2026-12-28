@@ -8,7 +8,7 @@
     logo: { w: 480, h: 480, n: 49, cols: 7, reach: .85, k: 46, c: 4.6, kick: 5.2 },
     books: { w: 540, h: 440, n: 49, cols: 7, reach: .7, k: 42, c: 4.8, kick: 5 },
     steth: { w: 760, h: 950, turn: 9, pivot: "49.2% 24.5%", reach: .16, k: 17, c: .95, kick: 3.4 },
-    cabinet: { w: 520, h: 640, n: 16, cols: 5, loop: 9 }
+    cabinet: { pic: "cabinet-big", w: 640, h: 900, n: 16, cols: 4, loop: 9 }
   };
   var BASE = "immutable/look/v1/", hover = matchMedia("(hover: hover)").matches;
   function picture(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = BASE + src + ".webp"; }); }   // onload, not decode(): Safari sometimes rejects or never settles decode()
@@ -24,13 +24,13 @@
       if (K.turn) { el.lastChild.src = BASE + "steth-" + d + ".webp"; el.firstChild.src = BASE + "peg-" + d + ".webp"; return; }
       if (sets[d]) { cur = sets[d]; return draw(); }
       cur = null;
-      stills[d] = stills[d] || picture(name + "-still-" + d);
+      stills[d] = stills[d] || picture((K.pic || name) + "-still-" + d);
       stills[d].then(function (i) { if (mode() === d && !cur) { g.clearRect(0, 0, K.w, K.h); g.drawImage(i, 0, 0, K.w, K.h); } }).catch(function () {});
       if (!want || calm || asked[d]) return;
       asked[d] = true;
       Promise.all(["", "-shadow"].map(function (part, p) {   // the crisp object, and its soft shadow at a quarter of the size
         var q = p ? 4 : 1, W = K.w / q, H = K.h / q;
-        return picture(name + part + "-" + d).then(function (im) { return Promise.all(Array.from({ length: K.n }, function (_, i) { return createImageBitmap(im, i % K.cols * W, Math.floor(i / K.cols) * H, W, H); })); });   // cut into ready-to-draw pictures once, so no frame waits on it later
+        return picture((K.pic || name) + part + "-" + d).then(function (im) { return Promise.all(Array.from({ length: K.n }, function (_, i) { return createImageBitmap(im, i % K.cols * W, Math.floor(i / K.cols) * H, W, H); })); });   // cut into ready-to-draw pictures once, so no frame waits on it later
       })).then(function (s) { sets[d] = s; if (mode() === d) { cur = s; draw(); kick(); } }).catch(function () { asked[d] = false; });
     }
     function motion() { if (!want) { want = true; load(); } }

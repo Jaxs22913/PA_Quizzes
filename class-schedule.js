@@ -78,6 +78,15 @@
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
   function toCome(cls) { return cal.all.filter(function (e) { return e.c === cls && e.k === "exam" && e.d >= today; }); }
 
+  /* ----- Arcade (arcade.html renders its own rows): what an exam covers, and its date while it is still ahead ----- */
+  window.examInfo = function (cls, n) {
+    for (var i = 0; i < cal.all.length; i++) {
+      var e = cal.all[i], d = e.c === cls && e.k === "exam" ? describe(e) : null;
+      if (d && d.num === +n) return { topic: d.topic, covers: d.covers, date: e.d >= today ? shortDate(e.d) : "" };
+    }
+    return null;
+  };
+
   /* ----- homepage: one closed section per exam ----- */
   document.querySelectorAll(".tab-panel[data-class]").forEach(function (panel) {
     var cls = panel.dataset.class, built = {};
