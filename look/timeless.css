@@ -7,20 +7,11 @@
 :root[data-look="n"][data-theme="dark"] { --pill: #223060; --pill-in: #223060; --pill-on: #2e3f78; --pill-in-on: #2e3f78; --pill-ic: #e2b862; --lift: 0 0 0 1px rgba(217,166,72,.18), 0 7px 16px rgba(4,8,28,.4); }
 :root[data-look="n"] body::after, :root[data-look="n"] body.homepage::after { background: url(../immutable/look/v1/wall-light.webp) left top / cover no-repeat; }
 :root[data-look="n"][data-theme="dark"] body::after, :root[data-look="n"][data-theme="dark"] body.homepage::after { background-image: url(../immutable/look/v1/wall-dark.webp); }
-/* the molding: one rendered square, stretched around any window */
-.wallframe { display: none; } :root[data-look="n"] .wallframe { display: block !important; position: fixed; inset: 0; z-index: 30; pointer-events: none; }
-/* it is in front of the page, with its own strip of wall behind it, so whatever scrolls passes behind the frame */
-.wallframe::before, .wallframe::after { content: ""; position: absolute; inset: 0; }
-.wallframe::before { padding: 43px; background: url(../immutable/look/v1/wall-light.webp) left top / cover no-repeat; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.wallframe::after { border: 58px solid transparent; border-image: url(../immutable/look/v1/frame-light.webp) 60 / 58px stretch; }
-:root[data-theme="dark"] .wallframe::before { background-image: url(../immutable/look/v1/wall-dark.webp); } :root[data-theme="dark"] .wallframe::after { border-image-source: url(../immutable/look/v1/frame-dark.webp); }
-@media (min-width: 1000px) { :root[data-look="n"] body { padding-bottom: 84px !important; } } @media (min-width: 1000px) and (max-width: 1260px) { :root[data-look="n"] body:not(.homepage) > :is(.wrap, .page) { padding-inline: 66px !important; } }
-@media (min-width: 1000px) { :root[data-look="n"] #corner-actions { top: 58px !important; right: 60px !important; } :root[data-look="n"] #install-app-btn { top: 58px !important; left: 60px !important; } :root[data-look="n"] body:not(.homepage) > :is(.wrap, .page) { padding-top: 66px !important; } }
-@media (max-width: 999px) { :root[data-look="n"] .wallframe { display: none !important; } }
 :root[data-look="n"] :is(.tab-btn.active, .btn.primary, .btn-primary, .btn.main, .empty-cta, .guide-filter-chip.active, .pl-tab.on, .chip.on) { background: #1747cf !important; color: #fff !important; }
 :root[data-look="n"] body.homepage #semester-card { background: var(--card) !important; } :root[data-look="n"] body.homepage .class-counter { background: linear-gradient(165deg, #2457de, #123aae); }
 :root[data-look="n"] .semester-progress-track { background: var(--pill-on) !important; }
 :root[data-look="n"] .wrap h1, :root[data-look="n"] .brand-text h1 { font-family: var(--font-display, Georgia, serif) !important; letter-spacing: -.015em !important; font-weight: 700 !important; }
+@media (min-width: 1000px) { :root[data-look="n"] #corner-actions { right: 14px !important; } :root[data-look="n"] body:not(.homepage) > :is(.wrap, .page) { padding-top: 28px !important; } :root[data-look="n"] body { padding-bottom: 60px !important; } }
 /* rendered objects */
 .prop { display: block; cursor: pointer; } .prop img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; } .prop .p-body { will-change: transform; } .hero3d .prop { position: absolute; left: 0; top: 0; pointer-events: auto; max-width: none; }
 .hero3d { overflow: hidden !important; margin-right: -14px !important; } .nl-4 .prop { width: 262px; height: 262px; margin: -12px 0 -14px; } @media (max-width: 640px) { .nl-4 .prop { width: 176px; height: 176px; margin: -12px 0 -8px; } }
@@ -39,4 +30,4 @@
 @media (max-width: 640px) { .hero3d:has(.prop-books) { width: 132px !important; height: 108px !important; } .hero3d .prop-books { width: 132px !important; height: 108px !important; } }
 
 @media (max-width: 1100px) { .hero3d { margin-right: 0 !important; } }
-@media print { :root[data-look="n"] .wallframe, .bulbs, .hero3d, :root[data-look="n"] body::after { display: none !important; } }
+@media print { .hero3d, :root[data-look="n"] body::after { display: none !important; } }

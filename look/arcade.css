@@ -37,16 +37,6 @@
 :root[data-look="n"] .mastery-bar { background: #d5ddee; } :root[data-look="n"] .mastery-seg.new { background: transparent; } :root[data-look="n"][data-theme="dark"] .mastery-bar { background: #43506f; }
 :root[data-look="n"] .mastery-labels { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 :root[data-look="n"] .due-badge.some { background: var(--pill); color: var(--accent); }
-.bulbs { display: none; } :root[data-look="n"] .bulbs { display: block; position: fixed; inset: 17px; z-index: 31; pointer-events: none; }
-.bulbs i { position: absolute; inset: 0; --b: radial-gradient(circle at 42% 36%, #fffbe9 0 2.5px, #ffd980 4.5px, #eda93a 6px, rgba(150,95,20,.55) 7px, rgba(255,205,110,.42) 8px, rgba(255,205,110,0) 14px); background: var(--b) 0 0 / 60px 24px repeat-x, var(--b) 30px 100% / 60px 24px repeat-x, var(--b) 0 30px / 24px 60px repeat-y, var(--b) 100% 0 / 24px 60px repeat-y; animation: bulbs 1.8s ease-in-out infinite alternate; }
-.bulbs i + i { background-position: 30px 0, 0 100%, 0 0, 100% 30px; animation-delay: -1.8s; } @keyframes bulbs { 0%, 25% { opacity: 1; } 75%, 100% { opacity: .38; } }
-@media (max-width: 999px) { .bulbs { display: none !important; } } @media (prefers-reduced-motion: reduce) { .bulbs i { animation: none; opacity: .9; } }
-:root[data-look="n"]:not([data-theme="dark"]) .bulbs i { --b: radial-gradient(circle at 42% 36%, #fff6d2 0 1.8px, #ffc548 4px, #e08a12 6.2px, #8a5710 7px, rgba(255,176,40,.38) 8px, rgba(255,176,40,0) 14px); }
-/* whole bulbs only: tiles are fitted to the wall, and the sides stop short of the corners */
-:root[data-look="n"] .bulbs i { background: none !important; --x: 25%; } :root[data-look="n"] .bulbs i + i { --x: 75%; }
-.bulbs i::before, .bulbs i::after { content: ""; position: absolute; --g: #fffbe9 0 2.5px, #ffd980 4.5px, #eda93a 6px, rgba(150,95,20,.55) 7px, rgba(255,205,110,.42) 8px, rgba(255,205,110,0) 14px; } :root[data-look="n"]:not([data-theme="dark"]) .bulbs i::before, :root[data-look="n"]:not([data-theme="dark"]) .bulbs i::after { --g: #fff6d2 0 1.8px, #ffc548 4px, #e08a12 6.2px, #8a5710 7px, rgba(255,176,40,.38) 8px, rgba(255,176,40,0) 14px; }
-.bulbs i::before { inset: 0; --h: radial-gradient(circle at var(--x) 50%, var(--g)); background: var(--h) 0 0 / 60px 24px round no-repeat, var(--h) 0 100% / 60px 24px round no-repeat; }
-.bulbs i::after { inset: 18px 0; --h: radial-gradient(circle at 50% var(--x), var(--g)); background: var(--h) 0 0 / 24px 60px no-repeat round, var(--h) 100% 0 / 24px 60px no-repeat round; }
 
 /* ----- the cabinet stands beside the games and stays in view while the list scrolls ----- */
 .hero3d { position: absolute; right: 0; pointer-events: none; margin-right: 0 !important; } .page-home .hero3d { overflow: visible !important; } .page-home .hero3d .prop { width: 100%; height: 100%; }
